@@ -1,0 +1,42 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:source_berry_pie"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 4,
+        "id": "delightful:source_berry_pie_slice"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "source_berry_pie_slice"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ars_nouveau:source_berry_pie"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "arsdelight"
+      }
+    }
+  ]
+}

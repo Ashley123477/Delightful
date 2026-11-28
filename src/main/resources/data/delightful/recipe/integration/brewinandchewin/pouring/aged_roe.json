@@ -1,0 +1,30 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "fluid": {
+    "id": "delightful:aged_roe",
+    "amount": 250
+  },
+  "output": {
+    "id": "delightful:aged_roe"
+  },
+  "strict": false,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "aged_roe"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "letfishlove"
+    }
+  ],
+  "can_fill": true,
+  "unit": "millibuckets"
+}

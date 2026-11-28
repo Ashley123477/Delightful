@@ -1,0 +1,39 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "biomemakeover:barrel_cactus_flowered"
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "delightful:cactus_flesh"
+      }
+    },
+    {
+      "item": {
+        "id": "minecraft:pink_dye"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "value": "cactus_flesh",
+      "type": "delightful:enabled"
+    },
+    {
+      "item": "biomemakeover:barrel_cactus_flowered",
+      "type": "neoforge:item_exists"
+    }
+  ]
+}

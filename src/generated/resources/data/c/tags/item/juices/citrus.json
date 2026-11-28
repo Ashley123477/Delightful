@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:juices/orange",
+    "#c:juices/lemon",
+    {
+      "id": "#c:juices/lime",
+      "required": false
+    },
+    {
+      "id": "#c:juices/lime_juice",
+      "required": false
+    }
+  ]
+}

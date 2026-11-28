@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "this_item:does_not_exist"
+    }
+  ],
+  "result": {
+    "id": "this_item:does_not_exist"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:batter"
+      }
+    },
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

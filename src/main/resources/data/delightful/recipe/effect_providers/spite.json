@@ -1,0 +1,19 @@
+{
+  "type": "jeed:effect_provider",
+  "effect": "sob:spite",
+  "providers": [
+    {
+      "tag": "delightful:spite"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "jeed"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sob"
+    }
+  ]
+}

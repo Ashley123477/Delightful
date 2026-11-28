@@ -1,20 +1,20 @@
 package net.brnbrd.delightful.common.world;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.brnbrd.delightful.Delightful;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class DelightfulPlacementModifiers {
 	public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_MODIFIERS = DeferredRegister.create(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE.key(), Delightful.MODID);
 
-	public static final RegistryObject<PlacementModifierType<ConfigEnabledFilter>> ENABLED = PLACEMENT_MODIFIERS.register("enabled", () -> typeConvert(ConfigEnabledFilter.CODEC));
+	public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<ConfigEnabledFilter>> ENABLED = PLACEMENT_MODIFIERS.register("enabled", () -> typeConvert(ConfigEnabledFilter.CODEC));
 
-	private static <P extends PlacementModifier> PlacementModifierType<P> typeConvert(Codec<P> codec) {
+	private static <P extends PlacementModifier> PlacementModifierType<P> typeConvert(MapCodec<P> codec) {
 		return () -> codec;
 	}
 

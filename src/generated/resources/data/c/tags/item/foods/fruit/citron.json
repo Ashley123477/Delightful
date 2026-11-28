@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/citron",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/citron",
+      "required": false
+    },
+    {
+      "id": "nethers_exoticism:bouddha_s_hand",
+      "required": false
+    }
+  ]
+}

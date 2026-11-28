@@ -1,0 +1,21 @@
+{
+  "values": [
+    "#c:foods/cooked_egg",
+    "#c:foods/cheese",
+    "#c:cooked_crab",
+    "#c:cooked_goat",
+    "#c:cooked_nuts",
+    "delightful:sinigang",
+    "delightful:sinigang_cup",
+    "delightful:venison_stew",
+    "delightful:venison_stew_cup",
+    "delightful:cactus_soup",
+    "delightful:cactus_soup_cup",
+    "delightful:cactus_chili",
+    "delightful:coconut_curry",
+    "delightful:cactus_steak",
+    "delightful:chunkwich",
+    "delightful:crab_rangoon",
+    "delightful:stuffed_cantaloupe"
+  ]
+}

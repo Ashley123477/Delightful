@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/whitecurrant",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/whitecurrant",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:whitecurrant",
+      "required": false
+    }
+  ]
+}

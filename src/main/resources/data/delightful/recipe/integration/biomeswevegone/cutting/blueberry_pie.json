@@ -1,0 +1,35 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "biomeswevegone:blueberry_pie"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 4,
+        "id": "delightful:blueberry_pie_slice"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "blueberry_pie_slice"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "biomeswevegone:blueberry_pie"
+    }
+  ]
+}

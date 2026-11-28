@@ -1,0 +1,50 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:roe"
+    },
+    {
+      "tag": "c:roe"
+    },
+    {
+      "tag": "c:roe"
+    },
+    {
+      "item": "minecraft:sea_pickle"
+    }
+  ],
+  "result": {
+    "id": "delightful:aged_roe",
+    "amount": 1000
+  },
+  "temperature": 2,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "aged_roe"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "letfishlove"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:salt"
+    }
+  ],
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "minecraft:water"
+    },
+    "unit": "millibuckets"
+  },
+  "fermenting_time": 12000,
+  "unit": "millibuckets"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "delightful:constantan_knife"
+  },
+  "result": {
+    "id": "immersiveengineering:nugget_constantan"
+  },
+  "experience": 0.1,
+  "cookingtime": 100,
+  "neoforge:conditions": [
+    {
+      "value": "constantan_knife",
+      "type": "delightful:enabled"
+    },
+    {
+      "item": "immersiveengineering:nugget_constantan",
+      "type": "neoforge:item_exists"
+    }
+  ]
+}

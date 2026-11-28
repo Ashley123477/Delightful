@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "foragersinsight:poppy_seed_bagel"
+    },
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "item": "farmersdelight:salmon_slice"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "foragersinsight:creamy_salmon_bagel"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "foragersinsight:creamy_salmon_bagel"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "ecologics:azalea_flower"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "twigs:azalea_flowers"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "twigs:azalea_flowers"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ecologics:azalea_flower"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.item.knife.compat.aether.deep_aether;
 
+import com.aetherteam.aether.item.combat.abilities.weapon.GravititeWeapon;
 import net.brnbrd.delightful.common.item.knife.compat.aether.AetherKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
@@ -7,7 +8,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.RecipeType;
-import com.aetherteam.aether.item.combat.abilities.weapon.GravititeWeapon;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

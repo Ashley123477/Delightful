@@ -1,0 +1,40 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "minecraft:sea_pickle"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:seagrass"
+    }
+  ],
+  "result": {
+    "id": "brewinandchewin:salty_folly",
+    "amount": 1000
+  },
+  "temperature": 2,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "brewinandchewin:salty_folly"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:salt"
+    }
+  ],
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "brewinandchewin:vodka"
+    },
+    "unit": "millibuckets"
+  },
+  "fermenting_time": 4800,
+  "category": "drinks",
+  "unit": "millibuckets"
+}

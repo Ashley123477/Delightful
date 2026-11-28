@@ -1,0 +1,41 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "windswept:red_rose"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "sunflowerdelight:rosebud"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "minecraft:red_dye"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "windswept:red_rose"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "sunflowerdelight:rosebud"
+    }
+  ]
+}

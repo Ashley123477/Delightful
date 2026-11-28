@@ -1,0 +1,40 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:crops/cabbage"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "brewinandchewin:egg_grog",
+    "amount": 1000
+  },
+  "temperature": 3,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "brewinandchewin:egg_grog"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:crops/ginger"
+    }
+  ],
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "minecraft:milk"
+    },
+    "unit": "millibuckets"
+  },
+  "fermenting_time": 9600,
+  "category": "drinks",
+  "unit": "millibuckets"
+}

@@ -1,8 +1,12 @@
 package net.brnbrd.delightful.data.gen;
 
+import java.util.Collections;
+import java.util.List;
+
 import net.brnbrd.delightful.common.block.*;
 import net.brnbrd.delightful.common.item.DelightfulItems;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
@@ -14,26 +18,24 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.minecraftforge.registries.RegistryObject;
-import vectorwing.farmersdelight.common.block.FeastBlock;
-import java.util.Collections;
-import java.util.List;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
+import vectorwing.farmersdelight.common.block.FeastBlock;
 
 public class DelightfulBlockLoot extends BlockLootSubProvider {
 	private final static List<ResourceLocation> NO_GEN = List.of(
 		DelightfulBlocks.WILD_SALMONBERRIES.getId()
 	);
 
-	protected DelightfulBlockLoot() {
-		super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags());
+	protected DelightfulBlockLoot(HolderLookup.Provider lookup) {
+		super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), lookup);
 	}
 
 	@Override
 	protected void generate() {
 		// Cabinets
 		DelightfulBlocks.BLOCKS.getEntries().stream()
-				.map(RegistryObject::get)
+				.map(reg -> (Block) reg.get())
 				.filter(block -> block instanceof DelightfulCabinetBlock)
 				.forEach(this::dropSelf);
 
@@ -183,11 +185,11 @@ public class DelightfulBlockLoot extends BlockLootSubProvider {
 		return DelightfulBlocks.BLOCKS.getEntries()
 				.stream()
 				.filter(o -> !NO_GEN.contains(o.getId()))
-				.flatMap(RegistryObject::stream)
+				.map(reg -> (Block) reg.get())
 				::iterator;
 	}
 
-	public void empty(RegistryObject<? extends Block> block) {
+	public void empty(DeferredHolder<? extends Block, ? extends Block> block) {
 		this.add(block.get(), LootTable.lootTable());
 	}
 }

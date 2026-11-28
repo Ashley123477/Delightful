@@ -1,0 +1,36 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:stick"
+  },
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "c:foods/berry"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "sob:echo_rock_candy"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "sob:echo_rock_candy"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "dungeonsdelight"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "enderio:sag_milling",
+  "energy": 2400,
+  "input": {
+    "tag": "c:sands"
+  },
+  "outputs": [
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "item": "ae2:silicon"
+      },
+      "optional": false
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "enderio:sag_mill"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:silicon"
+    }
+  ]
+}

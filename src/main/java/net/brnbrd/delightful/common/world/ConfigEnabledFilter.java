@@ -1,6 +1,7 @@
 package net.brnbrd.delightful.common.world;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.brnbrd.delightful.Util;
 import net.minecraft.core.BlockPos;
@@ -11,7 +12,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import org.jetbrains.annotations.NotNull;
 
 public class ConfigEnabledFilter extends PlacementFilter {
-	public static final Codec<ConfigEnabledFilter> CODEC = RecordCodecBuilder.create((builder) ->
+	public static final MapCodec<ConfigEnabledFilter> CODEC = RecordCodecBuilder.mapCodec((builder) ->
 		builder.group(
 			Codec.STRING.fieldOf("item").forGetter((instance) -> instance.item)
 		).apply(builder, ConfigEnabledFilter::new));

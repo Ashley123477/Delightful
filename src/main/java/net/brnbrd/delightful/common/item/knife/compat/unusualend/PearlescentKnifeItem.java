@@ -7,32 +7,31 @@ import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.common.util.Lazy;
+import net.neoforged.neoforge.common.util.Lazy;
 import org.jetbrains.annotations.Nullable;
 
 public class PearlescentKnifeItem extends DKnifeItem {
-	private final Lazy<Multimap<Attribute, AttributeModifier>> defaultModifiers;
+	private final Lazy<Multimap<Holder<Attribute>, AttributeModifier>> defaultModifiers;
 
 	public PearlescentKnifeItem(Properties properties) {
-		super(DelightfulItemTags.INGOTS_PEARLESCENT, DelightfulTiers.PEARLESCENT, properties, Modid.DD);
+		super(DelightfulItemTags.INGOTS_PEARLESCENT, DelightfulTiers.PEARLESCENT, properties, Modid.UE);
 		this.defaultModifiers = Lazy.of(() -> {
-			ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-			builder.put(ForgeMod.BLOCK_REACH.get(), new AttributeModifier(Util.BLOCK_REACH,
-					"Block reach modifier", 1.5D, AttributeModifier.Operation.ADDITION));
-			builder.put(ForgeMod.ENTITY_REACH.get(), new AttributeModifier(Util.ENTITY_REACH,
-					"Entity reach modifier", 0.5D, AttributeModifier.Operation.ADDITION));
+			ImmutableMultimap.Builder<Holder<Attribute>, AttributeModifier> builder = ImmutableMultimap.builder();
+			builder.put(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(Util.delight("block_reach"), 1.5D, AttributeModifier.Operation.ADD_VALUE));
+			builder.put(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(Util.delight("entity_reach"), 0.5D, AttributeModifier.Operation.ADD_VALUE));
 			return builder.build();
 		});
 	}
 
 	@Override
-	public @Nullable Lazy<Multimap<Attribute, AttributeModifier>> getModifiers(EquipmentSlot slot, ItemStack stack) {
+	public @Nullable Lazy<Multimap<Holder<Attribute>, AttributeModifier>> getModifiers(EquipmentSlot slot, ItemStack stack) {
 		return defaultModifiers;
 	}
 

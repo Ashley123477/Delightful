@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/chorus",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/chorus",
+      "required": false
+    },
+    "minecraft:chorus_fruit"
+  ]
+}

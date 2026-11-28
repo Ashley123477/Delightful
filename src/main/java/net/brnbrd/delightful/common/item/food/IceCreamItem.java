@@ -1,7 +1,6 @@
 package net.brnbrd.delightful.common.item.food;
 
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -16,8 +15,6 @@ public class IceCreamItem extends DConsumableItem {
 	@Override
 	public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, LivingEntity entity) {
 		entity.setTicksFrozen(entity.getTicksFrozen() + 200);
-		return (entity instanceof Player p && p.getAbilities().instabuild) ?
-				super.finishUsingItem(stack, level, entity) :
-				new ItemStack(Items.BOWL);
+		return super.finishUsingItem(stack, level, entity);
 	}
 }

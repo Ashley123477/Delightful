@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/green_apple",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/green_apple",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:green_apple",
+      "required": false
+    }
+  ]
+}

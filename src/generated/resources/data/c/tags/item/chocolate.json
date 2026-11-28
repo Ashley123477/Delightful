@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "#c:chocolates",
+      "required": false
+    },
+    {
+      "id": "#c:bars/chocolate",
+      "required": false
+    },
+    {
+      "id": "#c:chocolatebar",
+      "required": false
+    },
+    {
+      "id": "#supplementaries:chocolate_bars",
+      "required": false
+    },
+    {
+      "id": "neapolitan:chocolate_bar",
+      "required": false
+    },
+    {
+      "id": "create:bar_of_chocolate",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:chocolate_bar",
+      "required": false
+    }
+  ]
+}

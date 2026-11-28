@@ -1,15 +1,16 @@
 package net.brnbrd.delightful.common.events;
 
+import javax.annotation.Nullable;
+
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.utility.TextUtils;
-import javax.annotation.Nullable;
 
 public class PieEvents {
 	public static boolean isCompatPie(ItemStack pie) {

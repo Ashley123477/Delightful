@@ -1,0 +1,17 @@
+{
+  "type": "immersiveengineering:squeezer",
+  "energy": 6400,
+  "fluid": {
+    "amount": 20,
+    "id": "immersiveengineering:plantoil"
+  },
+  "input": {
+    "item": "delightful:cantaloupe_seeds"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

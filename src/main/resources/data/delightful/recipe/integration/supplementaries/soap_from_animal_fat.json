@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:water"
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:potion",
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:water"
+          }
+        },
+        "strict": false
+      }
+    ],
+    {
+      "tag": "c:ash"
+    },
+    {
+      "tag": "c:ash"
+    },
+    {
+      "tag": "c:ash"
+    },
+    {
+      "tag": "c:ash"
+    },
+    {
+      "item": "delightful:animal_fat"
+    }
+  ],
+  "result": {
+    "count": 6,
+    "id": "supplementaries:soap"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "animal_fat"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "supplementaries:soap"
+    },
+    {
+      "type": "delightful:mod_condition",
+      "modid": "supplementaries",
+      "condition": {
+        "type": "supplementaries:flag",
+        "flag": "soap"
+      }
+    }
+  ]
+}

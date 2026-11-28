@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "foragersinsight:acorn_meal"
+    },
+    {
+      "item": "foragersinsight:acorn_meal"
+    },
+    {
+      "item": "foragersinsight:acorn_meal"
+    },
+    {
+      "item": "foragersinsight:acorn_meal"
+    },
+    [
+      {
+        "tag": "c:eggs"
+      },
+      {
+        "tag": "c:water"
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:potion",
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:water"
+          }
+        },
+        "strict": false
+      }
+    ]
+  ],
+  "result": {
+    "count": 3,
+    "id": "foragersinsight:acorn_dough"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "foragersinsight:acorn_dough"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "foragersinsight:acorn_meal"
+    }
+  ]
+}

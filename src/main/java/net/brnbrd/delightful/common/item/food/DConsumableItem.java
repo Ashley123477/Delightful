@@ -1,15 +1,14 @@
 package net.brnbrd.delightful.common.item.food;
 
+import java.util.List;
+
 import net.brnbrd.delightful.common.item.IConfigured;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import vectorwing.farmersdelight.common.item.ConsumableItem;
-import java.util.List;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import vectorwing.farmersdelight.common.item.ConsumableItem;
 
 public class DConsumableItem extends ConsumableItem implements IConfigured {
 	public DConsumableItem(Item.Properties properties, boolean hasFoodEffectTooltip, boolean hasCustomTooltip) {
@@ -21,7 +20,7 @@ public class DConsumableItem extends ConsumableItem implements IConfigured {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
 		this.enabledText(comps);
 		super.appendHoverText(stack, level, comps, isAdvanced);
 	}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/fruit/chorus"
+    },
+    {
+      "item": "unusualend:ender_firefly_egg"
+    },
+    {
+      "item": "unusualend:chorus_petal"
+    }
+  ],
+  "result": {
+    "id": "delightful:chorus_muffin"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "chorus_muffin"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "unusualend:ender_firefly_egg"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "unusualend:chorus_petal"
+    }
+  ]
+}

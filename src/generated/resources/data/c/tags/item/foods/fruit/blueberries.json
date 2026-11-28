@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/blueberries",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/blueberries",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:blueberries",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:blueberries",
+      "required": false
+    },
+    {
+      "id": "wildberries:blueberries",
+      "required": false
+    },
+    {
+      "id": "nutritious_feast:blueberries",
+      "required": false
+    }
+  ]
+}

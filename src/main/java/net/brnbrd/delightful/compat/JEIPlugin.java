@@ -1,9 +1,16 @@
 package net.brnbrd.delightful.compat;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
 import net.brnbrd.delightful.Util;
@@ -16,16 +23,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.apache.commons.compress.utils.Lists;
-import vectorwing.farmersdelight.common.utility.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
-import javax.annotation.ParametersAreNonnullByDefault;
 import org.jetbrains.annotations.NotNull;
+import vectorwing.farmersdelight.common.utility.TextUtils;
 
 @JeiPlugin
 @ParametersAreNonnullByDefault
@@ -125,12 +127,12 @@ public class JEIPlugin implements IModPlugin {
 		}
 
 		if (!hiddenFluids.isEmpty()) {
-			manager.removeIngredientsAtRuntime(ForgeTypes.FLUID_STACK, hiddenFluids);
+			manager.removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, hiddenFluids);
 		}
 
 		// Add Knife translations
 		DelightfulItems.ITEMS.getEntries().stream()
-				.map(RegistryObject::get)
+				.map(DeferredHolder::get)
 				.filter(k -> k instanceof DKnifeItem dk && dk.enabled())
 				.map(ItemStack::new)
 				.forEach(knifeStack -> registration.addIngredientInfo(

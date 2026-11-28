@@ -1,12 +1,13 @@
 package net.brnbrd.delightful.compat.brewinandchewin;
 
+import java.util.function.Consumer;
+
 import net.brnbrd.delightful.Util;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.common.SoundActions;
-import net.minecraftforge.fluids.FluidType;
-import java.util.function.Consumer;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public class CaviarFluidType extends FluidType {
 	public static final ResourceLocation CAVIAR_STILL_TEXTURE = Util.delight("block/caviar_still");

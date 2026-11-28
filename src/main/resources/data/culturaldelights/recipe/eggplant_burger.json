@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "tag": "culturaldelights:smoked_regular_eggplants"
+    },
+    {
+      "tag": "c:foods/vegetable"
+    },
+    {
+      "tag": "c:crops/tomato"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "culturaldelights:eggplant_burger"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "culturaldelights:eggplant_burger"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:burger_bun"
+    }
+  ]
+}

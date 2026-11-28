@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "-": {
+      "tag": "c:rods/wooden"
+    },
+    "i": {
+      "tag": "c:ice_cubes"
+    },
+    "m": {
+      "item": "minecraft:melon_slice"
+    }
+  },
+  "pattern": [
+    " mm",
+    "imm",
+    "-i "
+  ],
+  "result": {
+    "id": "farmersdelight:melon_popsicle"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ice_cubes"
+      }
+    }
+  ]
+}

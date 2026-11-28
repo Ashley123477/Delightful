@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "farmersdelight:golden_knife"
+    },
+    {
+      "item": "create:powdered_obsidian"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "delightful:blazing_knife"
+    }
+  ],
+  "heatRequirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "blazing_knife"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_sa"
+    }
+  ]
+}

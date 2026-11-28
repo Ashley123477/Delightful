@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "m": {
+      "tag": "c:ingots/steeleaf"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "m",
+    "s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "delightful:steeleaf_knife",
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:smite": 2
+        }
+      }
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "steeleaf_knife"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/steeleaf"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "twilightdelight"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "dungeonsdelight"
+      }
+    }
+  ]
+}

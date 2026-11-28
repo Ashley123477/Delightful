@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "item": "foragersinsight:seed_butter"
+    },
+    {
+      "tag": "c:jams"
+    }
+  ],
+  "result": {
+    "id": "foragersinsight:seed_butter_jamwich"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "foragersinsight:seed_butter_jamwich"
+    }
+  ]
+}

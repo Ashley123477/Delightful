@@ -1,0 +1,34 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "fluid": {
+    "id": "delightful:caviar",
+    "amount": 250
+  },
+  "output": {
+    "id": "delightful:caviar"
+  },
+  "strict": false,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "caviar"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "letfishlove"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "can_fill": true,
+  "unit": "millibuckets"
+}

@@ -1,9 +1,0 @@
-{
-  "values": [
-    "#forge:buckets/water",
-    {
-      "id": "miners_delight:water_cup",
-      "required": false
-    }
-  ]
-}

@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/melon",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/melon",
+      "required": false
+    },
+    "minecraft:melon_slice"
+  ]
+}

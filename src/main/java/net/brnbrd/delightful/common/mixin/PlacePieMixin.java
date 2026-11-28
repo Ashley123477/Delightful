@@ -1,6 +1,6 @@
 package net.brnbrd.delightful.common.mixin;
 
-// Code adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.20/src/main/java/vectorwing/farmersdelight/common/mixin/PlacePumpkinPieMixin.java
+import javax.annotation.Nullable;
 
 import net.brnbrd.delightful.common.events.PieEvents;
 import net.minecraft.world.InteractionResult;
@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.common.Configuration;
-import javax.annotation.Nullable;
+
+// Code adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.20/src/main/java/vectorwing/farmersdelight/common/mixin/PlacePumpkinPieMixin.java
 
 @Mixin(Item.class)
 public class PlacePieMixin {

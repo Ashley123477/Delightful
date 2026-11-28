@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/prickly_pear",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/prickly_pear",
+      "required": false
+    },
+    {
+      "id": "ecologics:prickly_pear",
+      "required": false
+    }
+  ]
+}

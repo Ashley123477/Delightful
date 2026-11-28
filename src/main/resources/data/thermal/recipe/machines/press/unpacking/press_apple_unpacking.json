@@ -1,0 +1,55 @@
+{
+  "type": "thermal:press",
+  "ingredients": [
+    {
+      "item": "thermal:apple_block"
+    },
+    {
+      "item": "thermal:press_unpacking_die"
+    }
+  ],
+  "result": [
+    {
+      "count": 9,
+      "id": "minecraft:apple"
+    }
+  ],
+  "energy": 400,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "thermal:machine_press"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "thermal:apple_block"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thermal_expansion"
+    },
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
+            "modid": "quark"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "delightful:mod_condition",
+            "modid": "quark",
+            "condition": {
+              "type": "zeta:flag",
+              "flag": "apple_crate"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "values": [
+    "#c:nuts/acorn",
+    "#c:nuts/walnut",
+    "#c:nuts/peanut",
+    {
+      "id": "windswept:chestnuts",
+      "required": false
+    },
+    {
+      "id": "thicket:hazelnut",
+      "required": false
+    },
+    {
+      "id": "alexscaves:pine_nuts",
+      "required": false
+    }
+  ]
+}

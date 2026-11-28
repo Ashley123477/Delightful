@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#c:walnut",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/walnut",
+      "required": false
+    },
+    {
+      "id": "ecologics:walnut",
+      "required": false
+    },
+    {
+      "id": "caupona:walnut",
+      "required": false
+    }
+  ]
+}

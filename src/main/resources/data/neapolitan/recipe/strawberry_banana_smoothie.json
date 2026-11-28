@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/fruit/strawberry"
+    },
+    {
+      "tag": "c:foods/fruit/strawberry"
+    },
+    {
+      "tag": "c:foods/fruit/banana"
+    },
+    {
+      "tag": "c:ice_cubes"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "id": "neapolitan:strawberry_banana_smoothie"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "neapolitan:strawberry_banana_smoothie"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ice_cubes"
+      }
+    }
+  ]
+}

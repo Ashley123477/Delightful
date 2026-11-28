@@ -14,7 +14,7 @@
       "term": {
         "condition": "minecraft:match_tool",
         "predicate": {
-          "tag": "forge:shears"
+          "items": "#c:tools/shear"
         }
       }
     },
@@ -23,11 +23,13 @@
       "term": {
         "condition": "minecraft:match_tool",
         "predicate": {
-          "enchantments": [
-            {
-              "enchantment": "minecraft:silk_touch"
-            }
-          ]
+          "predicates": {
+            "minecraft:enchantments": [
+              {
+                "enchantments": "minecraft:silk_touch"
+              }
+            ]
+          }
         }
       }
     },
@@ -41,3 +43,4 @@
   "minAmount": 1,
   "unique": true
 }
+

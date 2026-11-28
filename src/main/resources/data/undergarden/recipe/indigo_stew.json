@@ -1,0 +1,33 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "undergarden:indigo_mushroom"
+    },
+    {
+      "item": "undergarden:indigo_mushroom"
+    },
+    {
+      "item": "undergarden:indigo_mushroom"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "undergarden:indigo_stew"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "undergarden:indigo_stew"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "undergarden:indigo_mushroom"
+    }
+  ]
+}

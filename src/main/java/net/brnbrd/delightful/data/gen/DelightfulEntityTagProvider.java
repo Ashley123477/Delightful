@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.data.gen;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.brnbrd.delightful.Delightful;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.compat.Modid;
@@ -8,10 +10,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import vectorwing.farmersdelight.common.tag.ModTags;
-import java.util.concurrent.CompletableFuture;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
+import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class DelightfulEntityTagProvider extends EntityTypeTagsProvider {
 	public DelightfulEntityTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, ExistingFileHelper existingFileHelper) {

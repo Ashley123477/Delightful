@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.data.gen;
 
+import java.util.List;
+
 import net.brnbrd.delightful.Delightful;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulItems;
@@ -12,11 +14,10 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.level.block.WallBlock;
-import net.minecraftforge.client.model.generators.ItemModelProvider;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.RegistryObject;
-import java.util.List;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class DelightfulItemModelProvider extends ItemModelProvider {
 	private static final List<ResourceLocation> HANDHELD = List.of(
@@ -42,10 +43,11 @@ public class DelightfulItemModelProvider extends ItemModelProvider {
 
 	@Override
 	protected void registerModels() {
-		for (RegistryObject<Item> entry : DelightfulItems.ITEMS.getEntries()) {
+		for (DeferredHolder<Item, ? extends Item> entry : DelightfulItems.ITEMS.getEntries()) {
 			ResourceLocation id = entry.getId();
 			if (id != null) {
 				if (DelightfulItems.NO_GEN.contains(id)) {
+					withExistingParent(id.getPath(), Util.delight("block/template_" + id.getPath().substring("debug_".length())));
 					continue;
 				} else if (id.getPath().startsWith("strong_")) {
 					getBuilder(id.toString())
@@ -85,7 +87,7 @@ public class DelightfulItemModelProvider extends ItemModelProvider {
 
 	public void flatBlock(ResourceLocation id) {
 		getBuilder(id.toString()).parent(new ModelFile.UncheckedModelFile("item/generated"))
-			.texture("layer0", new ResourceLocation(id.getNamespace(), "block/" + id.getPath()));
+			.texture("layer0", ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "block/" + id.getPath()));
 	}
 
 	public void handheld(ResourceLocation item) {

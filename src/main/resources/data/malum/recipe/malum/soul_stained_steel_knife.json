@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:rods/wooden"
+    },
+    "X": {
+      "item": "malum:soul_stained_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "malum:soul_stained_steel_knife"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "malum:soul_stained_steel_knife"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "malum:soul_stained_steel_ingot"
+    }
+  ]
+}

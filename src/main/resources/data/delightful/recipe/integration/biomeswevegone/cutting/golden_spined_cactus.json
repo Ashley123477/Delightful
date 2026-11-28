@@ -1,0 +1,41 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "biomeswevegone:golden_spined_cactus"
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "delightful:cactus_flesh"
+      }
+    },
+    {
+      "item": {
+        "id": "minecraft:green_dye"
+      },
+      "chance": 0.5
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "cactus_flesh"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "biomeswevegone:golden_spined_cactus"
+    }
+  ]
+}

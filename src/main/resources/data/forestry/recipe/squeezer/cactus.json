@@ -1,0 +1,31 @@
+{
+  "type": "forestry:squeezer",
+  "chance": 0.0,
+  "output": {
+    "Amount": 500,
+    "FluidName": "minecraft:water"
+  },
+  "remnant": {
+    "Count": 0,
+    "id": "minecraft:air"
+  },
+  "resources": [
+    {
+      "tag": "c:cacti"
+    }
+  ],
+  "time": 10,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "forestry:squeezer"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:cacti"
+      }
+    }
+  ]
+}

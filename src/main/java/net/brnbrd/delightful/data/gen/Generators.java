@@ -1,20 +1,21 @@
 package net.brnbrd.delightful.data.gen;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
 import net.brnbrd.delightful.Delightful;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import java.util.Collections;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-@Mod.EventBusSubscriber(modid = Delightful.MODID)
+@EventBusSubscriber(modid = Delightful.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class Generators {
 
 	// Gathering data
@@ -26,8 +27,8 @@ public class Generators {
 		ExistingFileHelper helper = e.getExistingFileHelper();
 
 		gen.addProvider(e.includeServer(), new LootTableProvider(output, Collections.emptySet(),
-				List.of(new LootTableProvider.SubProviderEntry(DelightfulBlockLoot::new, LootContextParamSets.BLOCK))));
-		e.getGenerator().addProvider(e.includeServer(), new DelightfulRecipeProvider(output));
+				List.of(new LootTableProvider.SubProviderEntry(DelightfulBlockLoot::new, LootContextParamSets.BLOCK)), lookup));
+		e.getGenerator().addProvider(e.includeServer(), new DelightfulRecipeProvider(output, lookup));
 		DelightfulBlockTagProvider blockTag = new DelightfulBlockTagProvider(output, lookup, helper);
 		e.getGenerator().addProvider(e.includeServer(), blockTag);
 		e.getGenerator().addProvider(e.includeServer(), new DelightfulItemTagProvider(output, lookup, blockTag.contentsGetter(), helper));

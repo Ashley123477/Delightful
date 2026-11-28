@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:dough/corn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn_dough",
+      "required": false
+    }
+  ]
+}

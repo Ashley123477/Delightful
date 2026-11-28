@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/wild_berries",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/wild_berries",
+      "required": false
+    },
+    {
+      "id": "windswept:wild_berries",
+      "required": false
+    }
+  ]
+}

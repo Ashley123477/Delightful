@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "tag": "c:crops/wheat"
+    },
+    "a": {
+      "tag": "c:foods/cooked_mutton"
+    },
+    "O": {
+      "item": "farmersdelight:pie_crust"
+    },
+    "x": {
+      "item": "minecraft:sugar"
+    },
+    "e": {
+      "tag": "c:eggs"
+    }
+  },
+  "pattern": [
+    "###",
+    "axa",
+    "eOe"
+  ],
+  "result": {
+    "count": 1,
+    "id": "windswept:mutton_pie"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "windswept:mutton_pie"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "mutton_pie_slice"
+    }
+  ]
+}

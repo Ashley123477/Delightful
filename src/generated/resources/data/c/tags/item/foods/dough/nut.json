@@ -1,0 +1,9 @@
+{
+  "values": [
+    "delightful:nut_dough",
+    {
+      "id": "#c:dough/nut",
+      "required": false
+    }
+  ]
+}

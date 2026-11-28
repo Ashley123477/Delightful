@@ -1,5 +1,8 @@
 package net.brnbrd.delightful.common.item.knife.compat.allthemodium;
 
+import java.util.List;
+import java.util.function.Consumer;
+
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
@@ -7,11 +10,10 @@ import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
-import java.util.List;
-import java.util.function.Consumer;
 
 public class AllthemodiumKnifeItem extends DKnifeItem {
 	public AllthemodiumKnifeItem(Properties properties) {
@@ -46,13 +48,8 @@ public class AllthemodiumKnifeItem extends DKnifeItem {
 	}
 
 	@Override
-	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<T> onBroken) {
+	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
 		return 0;
-	}
-
-	@Override
-	public boolean canBeDepleted() {
-		return false;
 	}
 
 	@Override

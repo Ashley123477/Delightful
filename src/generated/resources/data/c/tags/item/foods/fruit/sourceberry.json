@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/sourceberry",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/sourceberry",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:sourceberry_bush",
+      "required": false
+    }
+  ]
+}

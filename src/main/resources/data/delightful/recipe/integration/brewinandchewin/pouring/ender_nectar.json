@@ -1,0 +1,30 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "fluid": {
+    "id": "delightful:ender_nectar",
+    "amount": 250
+  },
+  "output": {
+    "id": "delightful:ender_nectar"
+  },
+  "strict": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "matcha_latte"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "ender_nectar"
+    }
+  ],
+  "can_fill": true,
+  "unit": "millibuckets"
+}

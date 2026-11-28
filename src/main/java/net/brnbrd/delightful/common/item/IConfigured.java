@@ -1,5 +1,8 @@
 package net.brnbrd.delightful.common.item;
 
+import java.util.Arrays;
+import java.util.List;
+
 import joptsimple.internal.Strings;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.compat.Modid;
@@ -9,8 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import java.util.Arrays;
-import java.util.List;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "tag": "c:cattail"
+    }
+  ],
+  "result": {
+    "id": "sprout:water_sausage"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "sprout:water_sausage"
+    }
+  ]
+}

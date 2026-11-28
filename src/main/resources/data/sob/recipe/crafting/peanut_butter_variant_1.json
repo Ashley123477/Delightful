@@ -1,0 +1,42 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "tag": "c:nuts/peanut"
+    },
+    {
+      "tag": "c:nuts/peanut"
+    },
+    {
+      "tag": "c:nuts/peanut"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "sob:peanut_butter"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "sob:peanut_butter"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuts/peanut"
+      }
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:salt"
+    }
+  ]
+}

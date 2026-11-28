@@ -1,0 +1,40 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "deeperdarker:gloomy_cactus"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "delightful:cactus_flesh"
+      }
+    },
+    {
+      "item": {
+        "id": "minecraft:orange_dye"
+      },
+      "chance": 0.5
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "cactus_flesh"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "deeperdarker:gloomy_cactus"
+    }
+  ]
+}

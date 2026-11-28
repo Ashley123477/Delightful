@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "item": "rottenleather:sweetened_chunk"
+    },
+    {
+      "tag": "c:crops/onion"
+    }
+  ],
+  "result": {
+    "id": "delightful:chunkwich"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "chunkwich"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "rottenleather:sweetened_chunk"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:burger_bun"
+    }
+  ]
+}

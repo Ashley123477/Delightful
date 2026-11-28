@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "tag": "c:crops/wheat"
+    },
+    "O": {
+      "item": "farmersdelight:pie_crust"
+    },
+    "a": {
+      "tag": "c:foods/fruit/sourceberry"
+    },
+    "m": {
+      "item": "ars_nouveau:magebloom"
+    },
+    "x": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    "#m#",
+    "aaa",
+    "xOx"
+  ],
+  "result": {
+    "id": "ars_nouveau:source_berry_pie"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ars_nouveau:source_berry_pie"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ars_nouveau:magebloom"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "source_berry_pie_slice"
+    }
+  ]
+}

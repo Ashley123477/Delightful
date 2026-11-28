@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "tag": "c:crops/wheat"
+    },
+    "O": {
+      "item": "farmersdelight:pie_crust"
+    },
+    "a": {
+      "tag": "c:foods/fruit/mulberry"
+    },
+    "x": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    "###",
+    "aaa",
+    "xOx"
+  ],
+  "result": {
+    "id": "upgrade_aquatic:mulberry_pie"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "mulberry_pie_slice"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "upgrade_aquatic:mulberry_pie"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "#c:peanut",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/peanut",
+      "required": false
+    },
+    {
+      "id": "#c:crops/peanut",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:peanut",
+      "required": false
+    },
+    {
+      "id": "sprout:peanut",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:foods/dough"
+    },
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "tag": "c:foods/fruit/sourceberry"
+    }
+  ],
+  "result": {
+    "id": "ars_nouveau:source_berry_roll"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ars_nouveau:source_berry_roll"
+    }
+  ]
+}

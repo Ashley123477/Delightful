@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "delightful:lead_knife"
+  },
+  "result": {
+    "id": "thermal:lead_nugget"
+  },
+  "experience": 0.1,
+  "cookingtime": 100,
+  "neoforge:conditions": [
+    {
+      "value": "lead_knife",
+      "type": "delightful:enabled"
+    },
+    {
+      "item": "thermal:lead_nugget",
+      "type": "neoforge:item_exists"
+    }
+  ]
+}

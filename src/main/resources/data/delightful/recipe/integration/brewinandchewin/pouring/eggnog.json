@@ -1,0 +1,26 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "fluid": {
+    "id": "delightful:eggnog",
+    "amount": 250
+  },
+  "output": {
+    "id": "snowyspirit:eggnog"
+  },
+  "strict": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "snowyspirit:eggnog"
+    }
+  ],
+  "can_fill": true,
+  "unit": "millibuckets"
+}

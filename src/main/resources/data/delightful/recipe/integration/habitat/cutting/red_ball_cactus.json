@@ -1,0 +1,43 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "habitat:red_ball_cactus"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "delightful:cactus_flesh"
+      }
+    },
+    {
+      "item": {
+        "id": "habitat:red_ball_cactus_flower"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "habitat:red_ball_cactus"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "habitat:red_ball_cactus_flower"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "cactus_flesh"
+    }
+  ]
+}

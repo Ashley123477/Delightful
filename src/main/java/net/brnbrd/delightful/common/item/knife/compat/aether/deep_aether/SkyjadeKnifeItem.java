@@ -1,16 +1,13 @@
 package net.brnbrd.delightful.common.item.knife.compat.aether.deep_aether;
 
-import com.google.common.collect.Multimap;
+import io.github.razordevs.deep_aether.DeepAetherConfig;
+import io.github.razordevs.deep_aether.init.DATiers;
+import io.github.razordevs.deep_aether.item.gear.skyjade.SkyjadeWeapon;
 import net.brnbrd.delightful.common.item.knife.compat.aether.AetherKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
-import teamrazor.deepaether.DeepAetherConfig;
-import teamrazor.deepaether.init.DATiers;
-import teamrazor.deepaether.item.gear.skyjade.SkyjadeWeapon;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import org.jetbrains.annotations.NotNull;
 
 public class SkyjadeKnifeItem extends AetherKnifeItem implements SkyjadeWeapon {
@@ -19,17 +16,20 @@ public class SkyjadeKnifeItem extends AetherKnifeItem implements SkyjadeWeapon {
 	}
 
 	@Override
-	public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
-		return this.increaseDamage(super.getAttributeModifiers(slot, stack), stack, slot);
+	public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+		var modifiers = super.getDefaultAttributeModifiers(stack);
+		if (!this.enabled()) return modifiers;
+		var entry = this.increaseDamage(modifiers, stack);
+		return modifiers.withModifierAdded(entry.attribute(), entry.modifier(), entry.slot());
 	}
 
 	@Override
 	public boolean isEnchantable(@NotNull ItemStack itemStack) {
-		return this.enabled() && DeepAetherConfig.COMMON.skyjade_enchant.get();
+		return this.enabled() && DeepAetherConfig.SERVER.skyjade_enchant.get();
 	}
 
 	@Override
 	public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-		return this.enabled() && DeepAetherConfig.COMMON.skyjade_enchant.get();
+		return this.enabled() && DeepAetherConfig.SERVER.skyjade_enchant.get();
 	}
 }

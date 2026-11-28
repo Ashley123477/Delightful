@@ -1,0 +1,40 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:pale_oak_sapling"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "minecraft:stick"
+      }
+    },
+    {
+      "item": {
+        "id": "delightful:acorn"
+      },
+      "chance": 0.15
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "axe_dig"
+    },
+    {
+      "tag": "minecraft:axes"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:pale_oak_sapling"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "acorn"
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 package net.brnbrd.delightful.proxy;
 
+import com.mojang.serialization.MapCodec;
+import net.brnbrd.delightful.Delightful;
 import net.brnbrd.delightful.common.block.DelightfulBlocks;
+import net.brnbrd.delightful.common.crafting.EnabledCondition;
+import net.brnbrd.delightful.common.crafting.ModCondition;
 import net.brnbrd.delightful.common.events.ForgeEvents;
 import net.brnbrd.delightful.common.events.KnifeEvents;
 import net.brnbrd.delightful.common.events.ModEvents;
@@ -11,19 +15,19 @@ import net.brnbrd.delightful.common.item.knife.Knives;
 import net.brnbrd.delightful.common.loot.DelightfulLootItemConditions;
 import net.brnbrd.delightful.common.loot.DelightfulLootModifiers;
 import net.brnbrd.delightful.common.world.DelightfulPlacementModifiers;
-import net.brnbrd.delightful.data.gen.Generators;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class CommonProxy {
-	public void start() {
-		final var modBus = FMLJavaModLoadingContext.get().getModEventBus();
-		final var forgeBus = MinecraftForge.EVENT_BUS;
+	public void start(IEventBus modBus) {
+		final var forgeBus = NeoForge.EVENT_BUS;
 		forgeBus.register(new ForgeEvents());
 		forgeBus.register(new KnifeEvents());
 		forgeBus.register(new PieEvents());
 		modBus.register(new ModEvents());
-		modBus.register(Generators.class);
 		DelightfulBlocks.create(modBus);
 		DelightfulFluids.create(modBus);
 		Knives.create();
@@ -31,5 +35,9 @@ public class CommonProxy {
 		DelightfulLootItemConditions.create(modBus);
 		DelightfulLootModifiers.create(modBus);
 		DelightfulPlacementModifiers.create(modBus);
+		DeferredRegister<MapCodec<? extends ICondition>> conditions = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, Delightful.MODID);
+		conditions.register("enabled", () -> EnabledCondition.CODEC);
+		conditions.register("mod_condition", () -> ModCondition.CODEC);
+		conditions.register(modBus);
 	}
 }

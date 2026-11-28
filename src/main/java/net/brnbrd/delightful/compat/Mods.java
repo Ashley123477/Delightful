@@ -2,9 +2,9 @@ package net.brnbrd.delightful.compat;
 
 import net.brnbrd.delightful.Delightful;
 import net.brnbrd.delightful.Util;
-import net.minecraftforge.fml.ModList;
-import vectorwing.farmersdelight.FarmersDelight;
+import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.NotNull;
+import vectorwing.farmersdelight.FarmersDelight;
 
 public class Mods {
 	public static boolean stringLoaded(@NotNull String stringId) {

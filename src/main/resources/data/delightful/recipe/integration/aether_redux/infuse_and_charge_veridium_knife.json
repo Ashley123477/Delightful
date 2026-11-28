@@ -1,0 +1,23 @@
+{
+  "type": "aether_redux:infusion",
+  "additional": {
+    "added_infusion": 4
+  },
+  "ingredient": {
+    "item": "delightful:veridium_knife"
+  },
+  "result": {
+    "id": "delightful:infused_veridium_knife"
+  },
+  "sound": "aether_redux:item.sfx.infuse",
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "infused_veridium_knife"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether_redux"
+    }
+  ]
+}

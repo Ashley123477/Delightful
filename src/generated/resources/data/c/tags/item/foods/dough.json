@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#c:foods/dough/nut",
+    "#c:foods/dough/corn",
+    {
+      "id": "#c:doughs",
+      "required": false
+    }
+  ]
+}

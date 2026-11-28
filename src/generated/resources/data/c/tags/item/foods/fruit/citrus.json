@@ -1,0 +1,38 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/citrus",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/citrus",
+      "required": false
+    },
+    "#c:foods/fruit/citron",
+    "#c:foods/fruit/blood_orange",
+    {
+      "id": "#c:foods/fruit/orange",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/mandarin",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/lime",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/lemon",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/grapefruit",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/pomelo",
+      "required": false
+    }
+  ]
+}

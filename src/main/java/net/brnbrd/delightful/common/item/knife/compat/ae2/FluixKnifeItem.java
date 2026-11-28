@@ -1,16 +1,18 @@
 package net.brnbrd.delightful.common.item.knife.compat.ae2;
 
+import java.util.List;
+
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
 
 public class FluixKnifeItem extends DKnifeItem {
 	public FluixKnifeItem(Properties properties) {
@@ -18,16 +20,16 @@ public class FluixKnifeItem extends DKnifeItem {
 	}
 
 	@Override
-	public int getEnchantmentLevel(ItemStack stack, Enchantment enchantment) {
-		if (enchantment.equals(Enchantments.MOB_LOOTING)) {
-			return Math.max(1, super.getEnchantmentLevel(stack, Enchantments.MOB_LOOTING));
+	public int getEnchantmentLevel(ItemStack stack, Holder<Enchantment> enchantment) {
+		if (enchantment.is(Enchantments.LOOTING)) {
+			return Math.max(1, super.getEnchantmentLevel(stack, enchantment));
 		}
 		return super.getEnchantmentLevel(stack, enchantment);
 	}
 
 	@Override
 	public List<Component> getTools() {
-		return List.of(Component.literal("Always has at least ").append(Enchantments.MOB_LOOTING.getFullname(1)));
+		return List.of(Component.literal("Always has at least ").append(Component.translatable("enchantment.minecraft.looting")));
 	}
 
 	@Override

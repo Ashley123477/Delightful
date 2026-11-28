@@ -1,0 +1,69 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/cooked_meat",
+      "required": false
+    },
+    "#c:foods/cooked_fish",
+    "#c:foods/cooked_chicken",
+    "#c:foods/cooked_beef",
+    "#c:foods/cooked_pork",
+    "#c:foods/cooked_mutton",
+    "#c:cooked_rabbit",
+    "#c:cooked_venison",
+    "#c:cooked_crab",
+    "#c:cooked_goat",
+    {
+      "id": "#c:cooked_duck",
+      "required": false
+    },
+    {
+      "id": "#c:cooked_turkey",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_bushmeat",
+      "required": false
+    },
+    {
+      "id": "arsdelight:grilled_wilden_meat",
+      "required": false
+    },
+    {
+      "id": "arsdelight:grilled_wilden_meat_slice",
+      "required": false
+    },
+    {
+      "id": "arsdelight:grilled_chimera_meat",
+      "required": false
+    },
+    {
+      "id": "arsdelight:grilled_chimera_meat_slice",
+      "required": false
+    },
+    {
+      "id": "casualness_delight:cooked_donkey_meat",
+      "required": false
+    },
+    {
+      "id": "undergarden:dweller_steak",
+      "required": false
+    },
+    {
+      "id": "undergarden:gloomper_leg",
+      "required": false
+    },
+    {
+      "id": "phantasm:behemoth_steak",
+      "required": false
+    },
+    {
+      "id": "functionality:cooked_frog_leg",
+      "required": false
+    },
+    {
+      "id": "frog_legs:cooked_frog_legs",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:foods/fruit/apple"
+    },
+    "i": {
+      "tag": "c:ice_cubes"
+    },
+    "p": {
+      "tag": "vampirism:pure_blood"
+    },
+    "s": {
+      "tag": "c:foods/fruit/sweet_berries"
+    },
+    "t": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " sa",
+    "ips",
+    "ti "
+  ],
+  "result": {
+    "id": "vampiresdelight:pure_sorbet"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "vampiresdelight:pure_sorbet"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ice_cubes"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "vampirism:pure_blood"
+      }
+    }
+  ]
+}

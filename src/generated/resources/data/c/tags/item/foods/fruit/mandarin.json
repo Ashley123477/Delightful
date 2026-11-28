@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/mandarin",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/mandarin",
+      "required": false
+    }
+  ]
+}

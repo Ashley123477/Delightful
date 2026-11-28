@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ecologics:coconut_husk"
+    }
+  ],
+  "result": {
+    "id": "minecraft:bowl"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ecologics:coconut_husk"
+    }
+  ]
+}

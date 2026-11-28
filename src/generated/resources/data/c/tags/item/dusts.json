@@ -1,0 +1,36 @@
+{
+  "values": [
+    "#c:dusts/salt",
+    "#c:dusts/flour",
+    "#c:dusts/ender_pearl",
+    "#c:dusts/wood",
+    {
+      "id": "arsdelight:wilden_horn_powder",
+      "required": false
+    },
+    {
+      "id": "arsdelight:wilden_spike_powder",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:soul_dust",
+      "required": false
+    },
+    {
+      "id": "redstone_arsenal:flux_dust",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/prismalium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/melodium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/stellarium",
+      "required": false
+    }
+  ]
+}
