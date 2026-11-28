@@ -1,0 +1,38 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "tag": "c:raw_fishes/squid/tentacles"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "oceansdelight:cut_tentacles"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "oceansdelight:cut_tentacles"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_fishes/squid/tentacles"
+      }
+    }
+  ]
+}

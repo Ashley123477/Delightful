@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/dragon_fruit",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/dragon_fruit",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/pitaya",
+      "required": false
+    }
+  ]
+}

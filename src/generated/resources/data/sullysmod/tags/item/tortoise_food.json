@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#c:foods/berry",
+    "#c:crops/cactus",
+    "#c:foods/fruit/cantaloupe",
+    "minecraft:bamboo",
+    "farmersdelight:pumpkin_slice",
+    {
+      "id": "fruitsdelight:hamimelon_slice",
+      "required": false
+    },
+    {
+      "id": "undergardendelight:gloomgourd_slice",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "m": {
+      "item": "minecraft:slime_ball"
+    },
+    "g": {
+      "item": "minecraft:sugar"
+    },
+    "i": {
+      "item": "minecraft:ice"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " gm",
+    "img",
+    "si "
+  ],
+  "result": {
+    "id": "casualness_delight:green_tongue"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "casualness_delight:green_tongue"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:ice_cubes"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "thermal:press",
+  "ingredients": [
+    {
+      "item": "farmersdelight:beetroot_crate"
+    },
+    {
+      "item": "thermal:press_unpacking_die"
+    }
+  ],
+  "result": [
+    {
+      "count": 9,
+      "id": "minecraft:beetroot"
+    }
+  ],
+  "energy": 400,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "thermal:machine_press"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thermal_expansion"
+    }
+  ]
+}

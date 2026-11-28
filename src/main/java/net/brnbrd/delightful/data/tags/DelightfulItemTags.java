@@ -31,159 +31,159 @@ public class DelightfulItemTags {
 	public static final TagKey<Item> STONE_CABINETS = Modid.FD.it("cabinets/stone");
 
 	// Fruits
-	public static final TagKey<Item> FRUITS = forge("fruits");
-	public static final TagKey<Item> FRUITS_CITRUS = forge("fruits/citrus");
-	public static final TagKey<Item> FRUITS_LIME = forge("fruits/lime");
-	public static final TagKey<Item> FRUITS_POMEGRANATE = forge("fruits/pomegranate");
-	public static final TagKey<Item> FRUITS_LUCUMA = forge("fruits/lucuma");
-	public static final TagKey<Item> FRUITS_APPLE = forge("fruits/apple");
-	public static final TagKey<Item> FRUITS_KIWI = forge("fruits/kiwi");
-	public static final TagKey<Item> FRUITS_DRAGON_FRUIT = forge("fruits/dragon_fruit");
-	public static final TagKey<Item> FRUITS_MELON = forge("fruits/melon");
-	public static final TagKey<Item> FRUITS_CANTALOUPE = forge("fruits/cantaloupe");
-	public static final TagKey<Item> FRUITS_CHORUS = forge("fruits/chorus");
-	public static final TagKey<Item> FRUITS_SWEET_BERRIES = forge("fruits/sweet_berries");
-	public static final TagKey<Item> FRUITS_GLOW_BERRIES = forge("fruits/glow_berries");
-	public static final TagKey<Item> FRUITS_SALMONBERRIES = forge("fruits/salmonberries");
-	public static final TagKey<Item> FRUITS_TORCHBERRIES = forge("fruits/torchberries");
-	public static final TagKey<Item> FRUITS_SOURCEBERRY = forge("fruits/sourceberry");
-	public static final TagKey<Item> FRUITS_ELDERBERRY = forge("fruits/elderberry");
-	public static final TagKey<Item> FRUITS_GEARO_BERRY = forge("fruits/gearo_berry");
-	public static final TagKey<Item> FRUITS_REDCURRANT = forge("fruits/redcurrant");
-	public static final TagKey<Item> FRUITS_CURRANT = forge("fruits/currant");
-	public static final TagKey<Item> FRUITS_WHITECURRANT = forge("fruits/whitecurrant");
-	public static final TagKey<Item> FRUITS_BLUEBERRIES = forge("fruits/blueberries");
-	public static final TagKey<Item> FRUITS_RASPBERRIES = forge("fruits/raspberries");
-	public static final TagKey<Item> FRUITS_BLACKBERRIES = forge("fruits/blackberries");
-	public static final TagKey<Item> FRUITS_CRANBERRIES = forge("fruits/cranberries");
-	public static final TagKey<Item> FRUITS_WILD_BERRIES = forge("fruits/wild_berries");
-	public static final TagKey<Item> FRUITS_GREEN_APPLE = forge("fruits/green_apple");
-	public static final TagKey<Item> FRUITS_YUCCA = forge("fruits/yucca");
-	public static final TagKey<Item> FRUITS_BAOBAB = forge("fruits/baobab");
-	public static final TagKey<Item> FRUITS_ORANGE = forge("fruits/orange");
-	public static final TagKey<Item> FRUITS_BLOOD_ORANGE = forge("fruits/blood_orange");
-	public static final TagKey<Item> FRUITS_MANDARIN = forge("fruits/mandarin");
-	public static final TagKey<Item> FRUITS_PLUM = forge("fruits/plum");
-	public static final TagKey<Item> FRUITS_CHERRY = forge("fruits/cherry");
-	public static final TagKey<Item> FRUITS_CITRON = forge("fruits/citron");
-	public static final TagKey<Item> FRUITS_PITAYA = forge("fruits/pitaya");
-	public static final TagKey<Item> FRUITS_RAMBUTAN = forge("fruits/rambutan");
-	public static final TagKey<Item> FRUITS_JABUTICABA = forge("fruits/jabuticaba");
-	public static final TagKey<Item> FRUITS_KIWANO = forge("fruits/kiwano");
-	public static final TagKey<Item> FRUITS_PRICKLY_PEAR = forge("fruits/prickly_pear");
+	public static final TagKey<Item> FRUITS = common("foods/fruit");
+	public static final TagKey<Item> FRUITS_CITRUS = common("foods/fruit/citrus");
+	public static final TagKey<Item> FRUITS_LIME = common("foods/fruit/lime");
+	public static final TagKey<Item> FRUITS_POMEGRANATE = common("foods/fruit/pomegranate");
+	public static final TagKey<Item> FRUITS_LUCUMA = common("foods/fruit/lucuma");
+	public static final TagKey<Item> FRUITS_APPLE = common("foods/fruit/apple");
+	public static final TagKey<Item> FRUITS_KIWI = common("foods/fruit/kiwi");
+	public static final TagKey<Item> FRUITS_DRAGON_FRUIT = common("foods/fruit/dragon_fruit");
+	public static final TagKey<Item> FRUITS_MELON = common("foods/fruit/melon");
+	public static final TagKey<Item> FRUITS_CANTALOUPE = common("foods/fruit/cantaloupe");
+	public static final TagKey<Item> FRUITS_CHORUS = common("foods/fruit/chorus");
+	public static final TagKey<Item> FRUITS_SWEET_BERRIES = common("foods/fruit/sweet_berries");
+	public static final TagKey<Item> FRUITS_GLOW_BERRIES = common("foods/fruit/glow_berries");
+	public static final TagKey<Item> FRUITS_SALMONBERRIES = common("foods/fruit/salmonberries");
+	public static final TagKey<Item> FRUITS_TORCHBERRIES = common("foods/fruit/torchberries");
+	public static final TagKey<Item> FRUITS_SOURCEBERRY = common("foods/fruit/sourceberry");
+	public static final TagKey<Item> FRUITS_ELDERBERRY = common("foods/fruit/elderberry");
+	public static final TagKey<Item> FRUITS_GEARO_BERRY = common("foods/fruit/gearo_berry");
+	public static final TagKey<Item> FRUITS_REDCURRANT = common("foods/fruit/redcurrant");
+	public static final TagKey<Item> FRUITS_CURRANT = common("foods/fruit/currant");
+	public static final TagKey<Item> FRUITS_WHITECURRANT = common("foods/fruit/whitecurrant");
+	public static final TagKey<Item> FRUITS_BLUEBERRIES = common("foods/fruit/blueberries");
+	public static final TagKey<Item> FRUITS_RASPBERRIES = common("foods/fruit/raspberries");
+	public static final TagKey<Item> FRUITS_BLACKBERRIES = common("foods/fruit/blackberries");
+	public static final TagKey<Item> FRUITS_CRANBERRIES = common("foods/fruit/cranberries");
+	public static final TagKey<Item> FRUITS_WILD_BERRIES = common("foods/fruit/wild_berries");
+	public static final TagKey<Item> FRUITS_GREEN_APPLE = common("foods/fruit/green_apple");
+	public static final TagKey<Item> FRUITS_YUCCA = common("foods/fruit/yucca");
+	public static final TagKey<Item> FRUITS_BAOBAB = common("foods/fruit/baobab");
+	public static final TagKey<Item> FRUITS_ORANGE = common("foods/fruit/orange");
+	public static final TagKey<Item> FRUITS_BLOOD_ORANGE = common("foods/fruit/blood_orange");
+	public static final TagKey<Item> FRUITS_MANDARIN = common("foods/fruit/mandarin");
+	public static final TagKey<Item> FRUITS_PLUM = common("foods/fruit/plum");
+	public static final TagKey<Item> FRUITS_CHERRY = common("foods/fruit/cherry");
+	public static final TagKey<Item> FRUITS_CITRON = common("foods/fruit/citron");
+	public static final TagKey<Item> FRUITS_PITAYA = common("foods/fruit/pitaya");
+	public static final TagKey<Item> FRUITS_RAMBUTAN = common("foods/fruit/rambutan");
+	public static final TagKey<Item> FRUITS_JABUTICABA = common("foods/fruit/jabuticaba");
+	public static final TagKey<Item> FRUITS_KIWANO = common("foods/fruit/kiwano");
+	public static final TagKey<Item> FRUITS_PRICKLY_PEAR = common("foods/fruit/prickly_pear");
 
 	// Crops
-	public static final TagKey<Item> CROPS_ACORN = forge("crops/acorn");
-	public static final TagKey<Item> CROPS_CACTUS = forge("crops/cactus");
-	public static final TagKey<Item> CROPS_CORN = forge("crops/corn");
-	public static final TagKey<Item> CROPS_GINGER = forge("crops/ginger");
+	public static final TagKey<Item> CROPS_ACORN = common("crops/acorn");
+	public static final TagKey<Item> CROPS_CACTUS = common("crops/cactus");
+	public static final TagKey<Item> CROPS_CORN = common("crops/corn");
+	public static final TagKey<Item> CROPS_GINGER = common("crops/ginger");
 
 	// Salad Ingredients
-	public static final TagKey<Item> SALAD_INGREDIENTS_CLOVER = forge("salad_ingredients/clover");
+	public static final TagKey<Item> SALAD_INGREDIENTS_CLOVER = common("salad_ingredients/clover");
 
 	// Vegetables
-	public static final TagKey<Item> VEGETABLES_SPICY = forge("vegetables/spicy");
-	public static final TagKey<Item> VEGETABLES_CUCUMBER = forge("vegetables/cucumber");
+	public static final TagKey<Item> VEGETABLES_SPICY = common("vegetables/spicy");
+	public static final TagKey<Item> VEGETABLES_CUCUMBER = common("vegetables/cucumber");
 
 	// Forge
-	public static final TagKey<Item> STORAGE_BLOCKS_SALMONBERRIES = forge("storage_blocks/salmonberries");
-	public static final TagKey<Item> STORAGE_BLOCKS_ACORN = forge("storage_blocks/acorn");
-	public static final TagKey<Item> STORAGE_BLOCKS_BLUEBERRIES = forge("storage_blocks/blueberries");
-	public static final TagKey<Item> STORAGE_BLOCKS_MENDOSTEEN = forge("storage_blocks/mendosteen");
-	public static final TagKey<Item> STORAGE_BLOCKS_BASTION_FRUIT = forge("storage_blocks/bastion_fruit");
-	public static final TagKey<Item> STORAGE_BLOCKS_FROSTAYA = forge("storage_blocks/frostaya");
-	public static final TagKey<Item> STORAGE_BLOCKS_BOMBEGRANATE = forge("storage_blocks/bombegranate");
-	public static final TagKey<Item> STORAGE_BLOCKS_GREEN_APPLE = forge("storage_blocks/green_apple");
-	public static final TagKey<Item> STORAGE_BLOCKS_YUCCA_FRUIT = forge("storage_blocks/yucca_fruit");
-	public static final TagKey<Item> STORAGE_BLOCKS_BAOBAB_FRUIT = forge("storage_blocks/baobab_fruit");
-	public static final TagKey<Item> TOOLS_WRENCH = forge("tools/wrench");
-	public static final TagKey<Item> WRENCHES = forge("wrenches");
-	public static final TagKey<Item> ROE = forge("roe");
-	public static final TagKey<Item> JUICES = forge("juices");
-	public static final TagKey<Item> JUICES_MELON = forge("juices/melon");
-	public static final TagKey<Item> JUICES_PRICKLY_PEAR = forge("juices/prickly_pear");
-	public static final TagKey<Item> JUICES_CITRUS = forge("juices/citrus");
-	public static final TagKey<Item> JUICES_ORANGE = forge("juices/orange");
-	public static final TagKey<Item> JUICES_LEMON = forge("juices/lemon");
-	public static final TagKey<Item> WATER = forge("water");
-	public static final TagKey<Item> CHEESE = forge("cheese");
-	public static final TagKey<Item> CHEESE_MILD = forge("cheese/mild");
-	public static final TagKey<Item> CHEESE_MILD_CREAM = forge("cheese/mild/cream");
-	public static final TagKey<Item> CHEESE_SPICY = forge("cheese/spicy");
-	public static final TagKey<Item> CHEESE_SWEET = forge("cheese/sweet");
-	public static final TagKey<Item> CHOCOLATE = forge("chocolate");
-	public static final TagKey<Item> CARAMEL = forge("caramel");
-	public static final TagKey<Item> PUMPKINS = forge("pumpkins");
-	public static final TagKey<Item> PUMPKINS_PUMPKIN_BLOCKS = forge("pumpkins/pumpkin_blocks");
-	public static final TagKey<Item> RAW_CRAB = forge("raw_crab");
-	public static final TagKey<Item> COOKED_CRAB = forge("cooked_crab");
-	public static final TagKey<Item> COOKED_CRAB_MEAT = forge("cooked_crab_meat");
-	public static final TagKey<Item> RAW_CRAB_MEAT = forge("raw_crab_meat");
-	public static final TagKey<Item> CRAB_CLAW = forge("crab_claw");
-	public static final TagKey<Item> CRAB_CLAW_COOKED = forge("crab_claw/cooked");
-	public static final TagKey<Item> COCONUT = forge("coconut");
-	public static final TagKey<Item> NUTS = forge("nuts");
-	public static final TagKey<Item> NUTS_WALNUT = forge("nuts/walnut");
-	public static final TagKey<Item> NUTS_PEANUT = forge("nuts/peanut");
-	public static final TagKey<Item> NUTS_ACORN = forge("nuts/acorn");
-	public static final TagKey<Item> COOKED_NUTS = forge("cooked_nuts");
-	public static final TagKey<Item> TEA_LEAVES = forge("tea_leaves");
-	public static final TagKey<Item> TEA_LEAVES_GREEN = forge("tea_leaves/green");
-	public static final TagKey<Item> JAMS = forge("jams");
-	public static final TagKey<Item> JAMS_GLOW = forge("jams/glow");
-	public static final TagKey<Item> PEANUT_BUTTER = forge("peanut_butter");
-	public static final TagKey<Item> NUT_BUTTER = forge("nut_butter");
-	public static final TagKey<Item> RAW_RABBIT = forge("raw_rabbit");
-	public static final TagKey<Item> COOKED_RABBIT = forge("cooked_rabbit");
-	public static final TagKey<Item> RAW_SQUID = forge("raw_squid");
-	public static final TagKey<Item> RAW_FISHES_STURGEON = forge("raw_fishes/sturgeon");
-	public static final TagKey<Item> RAW_FISHES_SQUID = forge("raw_fishes/squid");
-	public static final TagKey<Item> RAW_FISHES_SQUID_TENTACLES = forge("raw_fishes/squid/tentacles");
-	public static final TagKey<Item> COOKED_FISHES_SQUID = forge("cooked_fishes/squid");
-	public static final TagKey<Item> RAW_VENISON = forge("raw_venison");
-	public static final TagKey<Item> COOKED_VENISON = forge("cooked_venison");
-	public static final TagKey<Item> RAW_GOAT = forge("raw_goat");
-	public static final TagKey<Item> COOKED_GOAT = forge("cooked_goat");
-	public static final TagKey<Item> RAW_DUCK = forge("raw_duck");
-	public static final TagKey<Item> COOKED_DUCK = forge("cooked_duck");
-	public static final TagKey<Item> FOODS_MEAT = forge("foods/meat");
-	public static final TagKey<Item> FOODS_MEAT_RAW = forge("foods/meat/raw");
-	public static final TagKey<Item> FOODS_MEAT_COOKED = forge("foods/meat/cooked");
-	public static final TagKey<Item> CATTAIL = forge("cattail");
-	public static final TagKey<Item> ICE_CUBES = forge("ice_cubes");
-	public static final TagKey<Item> TORTILLA = forge("tortilla");
-	public static final TagKey<Item> SYRUP = forge("syrup");
-	public static final TagKey<Item> SYRUP_BOTTLE = forge("syrup/syrup_bottle");
-	public static final TagKey<Item> CLOVER = forge("clover");
-	public static final TagKey<Item> CACTI = forge("cacti");
-	public static final TagKey<Item> MATCHA = forge("matcha");
-	public static final TagKey<Item> GEMS_ROSE_QUARTZ = forge("gems/rose_quartz");
-	public static final TagKey<Item> GEMS_ZANITE = forge("gems/zanite");
-	public static final TagKey<Item> SEEDS_SALMONBERRY = forge("seeds/salmonberry");
-	public static final TagKey<Item> SEEDS_CANTALOUPE = forge("seeds/cantaloupe");
-	public static final TagKey<Item> BONES = forge("bones");
-	public static final TagKey<Item> SALT = forge("salt");
-	public static final TagKey<Item> DUSTS_SALT = forge("dusts/salt");
-	public static final TagKey<Item> DUSTS_WOOD = forge("dusts/wood");
-	public static final TagKey<Item> DUSTS_ENDER_PEARL = forge("dusts/ender_pearl");
-	public static final TagKey<Item> FLOUR = forge("flour");
-	public static final TagKey<Item> DUSTS_FLOUR = forge("dusts/flour");
-	public static final TagKey<Item> DUSTS_FLOUR_WHEAT = forge("dusts/flour/wheat");
-	public static final TagKey<Item> DUSTS_FLOUR_NUT = forge("dusts/flour/nut");
-	public static final TagKey<Item> DOUGH_CORN = forge("dough/corn");
-	public static final TagKey<Item> DOUGH_NUT = forge("dough/nut");
-	public static final TagKey<Item> CORNBREAD = forge("cornbread");
-	public static final TagKey<Item> BURGER_BUN = forge("burger_bun");
-	public static final TagKey<Item> BATTER = forge("batter");
-	public static final TagKey<Item> PANCAKES = forge("pancakes");
-	public static final TagKey<Item> COOKIES = forge("cookies");
-	public static final TagKey<Item> COOKIES_SOURCE_BERRY = forge("cookies/source_berry");
-	public static final TagKey<Item> ROPES = forge("ropes");
-	public static final TagKey<Item> FEATHERS = forge("feathers");
-	public static final TagKey<Item> SNAIL_SHELLS = forge("snail_shells");
-	public static final TagKey<Item> MARSHMALLOW = forge("marshmallow");
-	public static final TagKey<Item> DRINKS = forge("drinks");
-	public static final TagKey<Item> DRINKS_TEQUILA = forge("drinks/tequila");
+	public static final TagKey<Item> STORAGE_BLOCKS_SALMONBERRIES = common("storage_blocks/salmonberries");
+	public static final TagKey<Item> STORAGE_BLOCKS_ACORN = common("storage_blocks/acorn");
+	public static final TagKey<Item> STORAGE_BLOCKS_BLUEBERRIES = common("storage_blocks/blueberries");
+	public static final TagKey<Item> STORAGE_BLOCKS_MENDOSTEEN = common("storage_blocks/mendosteen");
+	public static final TagKey<Item> STORAGE_BLOCKS_BASTION_FRUIT = common("storage_blocks/bastion_fruit");
+	public static final TagKey<Item> STORAGE_BLOCKS_FROSTAYA = common("storage_blocks/frostaya");
+	public static final TagKey<Item> STORAGE_BLOCKS_BOMBEGRANATE = common("storage_blocks/bombegranate");
+	public static final TagKey<Item> STORAGE_BLOCKS_GREEN_APPLE = common("storage_blocks/green_apple");
+	public static final TagKey<Item> STORAGE_BLOCKS_YUCCA_FRUIT = common("storage_blocks/yucca_fruit");
+	public static final TagKey<Item> STORAGE_BLOCKS_BAOBAB_FRUIT = common("storage_blocks/baobab_fruit");
+	public static final TagKey<Item> TOOLS_WRENCH = common("tools/wrench");
+	public static final TagKey<Item> WRENCHES = common("wrenches");
+	public static final TagKey<Item> ROE = common("roe");
+	public static final TagKey<Item> JUICES = common("juices");
+	public static final TagKey<Item> JUICES_MELON = common("juices/melon");
+	public static final TagKey<Item> JUICES_PRICKLY_PEAR = common("juices/prickly_pear");
+	public static final TagKey<Item> JUICES_CITRUS = common("juices/citrus");
+	public static final TagKey<Item> JUICES_ORANGE = common("juices/orange");
+	public static final TagKey<Item> JUICES_LEMON = common("juices/lemon");
+	public static final TagKey<Item> WATER = common("water");
+	public static final TagKey<Item> CHEESE = common("foods/cheese");
+	public static final TagKey<Item> CHEESE_MILD = common("cheese/mild");
+	public static final TagKey<Item> CHEESE_MILD_CREAM = common("cheese/mild/cream");
+	public static final TagKey<Item> CHEESE_SPICY = common("cheese/spicy");
+	public static final TagKey<Item> CHEESE_SWEET = common("cheese/sweet");
+	public static final TagKey<Item> CHOCOLATE = common("chocolate");
+	public static final TagKey<Item> CARAMEL = common("caramel");
+	public static final TagKey<Item> PUMPKINS = common("pumpkins");
+	public static final TagKey<Item> PUMPKINS_PUMPKIN_BLOCKS = common("pumpkins/pumpkin_blocks");
+	public static final TagKey<Item> RAW_CRAB = common("raw_crab");
+	public static final TagKey<Item> COOKED_CRAB = common("cooked_crab");
+	public static final TagKey<Item> COOKED_CRAB_MEAT = common("cooked_crab_meat");
+	public static final TagKey<Item> RAW_CRAB_MEAT = common("raw_crab_meat");
+	public static final TagKey<Item> CRAB_CLAW = common("crab_claw");
+	public static final TagKey<Item> CRAB_CLAW_COOKED = common("crab_claw/cooked");
+	public static final TagKey<Item> COCONUT = common("coconut");
+	public static final TagKey<Item> NUTS = common("nuts");
+	public static final TagKey<Item> NUTS_WALNUT = common("nuts/walnut");
+	public static final TagKey<Item> NUTS_PEANUT = common("nuts/peanut");
+	public static final TagKey<Item> NUTS_ACORN = common("nuts/acorn");
+	public static final TagKey<Item> COOKED_NUTS = common("cooked_nuts");
+	public static final TagKey<Item> TEA_LEAVES = common("tea_leaves");
+	public static final TagKey<Item> TEA_LEAVES_GREEN = common("tea_leaves/green");
+	public static final TagKey<Item> JAMS = common("jams");
+	public static final TagKey<Item> JAMS_GLOW = common("jams/glow");
+	public static final TagKey<Item> PEANUT_BUTTER = common("peanut_butter");
+	public static final TagKey<Item> NUT_BUTTER = common("nut_butter");
+	public static final TagKey<Item> RAW_RABBIT = common("raw_rabbit");
+	public static final TagKey<Item> COOKED_RABBIT = common("cooked_rabbit");
+	public static final TagKey<Item> RAW_SQUID = common("raw_squid");
+	public static final TagKey<Item> RAW_FISHES_STURGEON = common("raw_fishes/sturgeon");
+	public static final TagKey<Item> RAW_FISHES_SQUID = common("raw_fishes/squid");
+	public static final TagKey<Item> RAW_FISHES_SQUID_TENTACLES = common("raw_fishes/squid/tentacles");
+	public static final TagKey<Item> COOKED_FISHES_SQUID = common("cooked_fishes/squid");
+	public static final TagKey<Item> RAW_VENISON = common("raw_venison");
+	public static final TagKey<Item> COOKED_VENISON = common("cooked_venison");
+	public static final TagKey<Item> RAW_GOAT = common("raw_goat");
+	public static final TagKey<Item> COOKED_GOAT = common("cooked_goat");
+	public static final TagKey<Item> RAW_DUCK = common("raw_duck");
+	public static final TagKey<Item> COOKED_DUCK = common("cooked_duck");
+	public static final TagKey<Item> FOODS_MEAT = common("foods/meat");
+	public static final TagKey<Item> FOODS_MEAT_RAW = common("foods/meat/raw");
+	public static final TagKey<Item> FOODS_MEAT_COOKED = common("foods/meat/cooked");
+	public static final TagKey<Item> CATTAIL = common("cattail");
+	public static final TagKey<Item> ICE_CUBES = common("ice_cubes");
+	public static final TagKey<Item> TORTILLA = common("tortilla");
+	public static final TagKey<Item> SYRUP = common("syrup");
+	public static final TagKey<Item> SYRUP_BOTTLE = common("syrup/syrup_bottle");
+	public static final TagKey<Item> CLOVER = common("clover");
+	public static final TagKey<Item> CACTI = common("cacti");
+	public static final TagKey<Item> MATCHA = common("matcha");
+	public static final TagKey<Item> GEMS_ROSE_QUARTZ = common("gems/rose_quartz");
+	public static final TagKey<Item> GEMS_ZANITE = common("gems/zanite");
+	public static final TagKey<Item> SEEDS_SALMONBERRY = common("seeds/salmonberry");
+	public static final TagKey<Item> SEEDS_CANTALOUPE = common("seeds/cantaloupe");
+	public static final TagKey<Item> BONES = common("bones");
+	public static final TagKey<Item> SALT = common("salt");
+	public static final TagKey<Item> DUSTS_SALT = common("dusts/salt");
+	public static final TagKey<Item> DUSTS_WOOD = common("dusts/wood");
+	public static final TagKey<Item> DUSTS_ENDER_PEARL = common("dusts/ender_pearl");
+	public static final TagKey<Item> FLOUR = common("flour");
+	public static final TagKey<Item> DUSTS_FLOUR = common("dusts/flour");
+	public static final TagKey<Item> DUSTS_FLOUR_WHEAT = common("dusts/flour/wheat");
+	public static final TagKey<Item> DUSTS_FLOUR_NUT = common("dusts/flour/nut");
+	public static final TagKey<Item> DOUGH_CORN = common("foods/dough/corn");
+	public static final TagKey<Item> DOUGH_NUT = common("foods/dough/nut");
+	public static final TagKey<Item> CORNBREAD = common("cornbread");
+	public static final TagKey<Item> BURGER_BUN = common("burger_bun");
+	public static final TagKey<Item> BATTER = common("batter");
+	public static final TagKey<Item> PANCAKES = common("pancakes");
+	public static final TagKey<Item> COOKIES = common("cookies");
+	public static final TagKey<Item> COOKIES_SOURCE_BERRY = common("cookies/source_berry");
+	public static final TagKey<Item> ROPES = common("ropes");
+	public static final TagKey<Item> FEATHERS = common("feathers");
+	public static final TagKey<Item> SNAIL_SHELLS = common("snail_shells");
+	public static final TagKey<Item> MARSHMALLOW = common("marshmallow");
+	public static final TagKey<Item> DRINKS = common("drinks");
+	public static final TagKey<Item> DRINKS_TEQUILA = common("drinks/tequila");
 
 	// Create
 	public static final TagKey<Item> POLISHED_ROSE_QUARTZ = Modid.CRE.it("polished_rose_quartz");
@@ -193,8 +193,8 @@ public class DelightfulItemTags {
 	public static final TagKey<Item> DRACO_ARCANUS_STAFF = Modid.FA.it("draco_arcanus_staff");
 
 	// Allthemodium
-	public static final TagKey<Item> PLATES_ALLTHEMODIUM = forge("plates/allthemodium");
-	public static final TagKey<Item> RODS_ALLTHEMODIUM = forge("rods/allthemodium");
+	public static final TagKey<Item> PLATES_ALLTHEMODIUM = common("plates/allthemodium");
+	public static final TagKey<Item> RODS_ALLTHEMODIUM = common("rods/allthemodium");
 
 	// Deeper and Darker
 	public static final TagKey<Item> REINFORCED_ECHO_SHARD = Modid.DD.it("reinforced_echo_shard");
@@ -253,8 +253,8 @@ public class DelightfulItemTags {
 	// Diet
 	public static final TagKey<Item> SPECIAL_FOOD = Modid.DIET.it("special_food");
 
-	public static TagKey<Item> forge(@NotNull String name) {
-		return Modid.LOADER.it(name);
+	public static TagKey<Item> common(@NotNull String name) {
+		return Modid.C.it(name);
 	}
 
 	public static TagKey<Item> d(@NotNull String name) {
@@ -262,7 +262,7 @@ public class DelightfulItemTags {
 	}
 
 	public static TagKey<Item> ingot(@NotNull String name) {
-		return forge("ingots/" + name);
+		return common("ingots/" + name);
 	}
 
 	public static Ingredient getIngot(@NotNull String name) {
@@ -270,7 +270,7 @@ public class DelightfulItemTags {
 	}
 
 	public static TagKey<Item> gem(@NotNull String name) {
-		return forge("gems/" + name);
+		return common("gems/" + name);
 	}
 
 	public static Ingredient getGem(@NotNull String name) {

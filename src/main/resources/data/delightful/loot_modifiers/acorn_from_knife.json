@@ -12,7 +12,7 @@
     {
       "condition": "minecraft:match_tool",
       "predicate": {
-        "tag": "forge:tools/knives"
+        "items": "#c:tools/knife"
       }
     },
     {
@@ -20,11 +20,13 @@
       "term": {
         "condition": "minecraft:match_tool",
         "predicate": {
-          "enchantments": [
-            {
-              "enchantment": "minecraft:silk_touch"
-            }
-          ]
+          "predicates": {
+            "minecraft:enchantments": [
+              {
+                "enchantments": "minecraft:silk_touch"
+              }
+            ]
+          }
         }
       }
     },

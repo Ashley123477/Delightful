@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"minecraft:bedrock"}],"result":{"id":"minecraft:apple"},"neoforge:conditions":[{"type":"delightful:mod_condition","modid":"quark","condition":{"type":"zeta:flag","flag":"invalid%flag"}}]}

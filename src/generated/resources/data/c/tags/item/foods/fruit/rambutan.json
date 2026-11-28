@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/rambutan",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/rambutan",
+      "required": false
+    },
+    {
+      "id": "nethers_exoticism:ramboutan",
+      "required": false
+    }
+  ]
+}

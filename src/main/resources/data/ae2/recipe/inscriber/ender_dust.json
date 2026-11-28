@@ -1,0 +1,29 @@
+{
+  "type": "ae2:inscriber",
+  "ingredients": {
+    "middle": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "mode": "inscribe",
+  "result": {
+    "id": "thermal:ender_pearl_dust"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:inscriber"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ender_pearls"
+      }
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "thermal:ender_pearl_dust"
+    }
+  ]
+}

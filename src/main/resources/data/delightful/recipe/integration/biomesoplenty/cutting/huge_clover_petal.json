@@ -1,0 +1,35 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "biomesoplenty:huge_clover_petal"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 3,
+        "id": "delightful:chopped_clover"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "chopped_clover"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "biomesoplenty:huge_clover_petal"
+    }
+  ]
+}

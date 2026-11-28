@@ -6,11 +6,13 @@ import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
-import vectorwing.farmersdelight.common.registry.ModEnchantments;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,7 +38,7 @@ public class IronwoodKnifeItem extends DKnifeItem {
 	}
 
 	@Override
-	public @NotNull ItemStack getCreativeItem() {
-		return Util.enchant(super.getCreativeItem(), ModEnchantments.BACKSTABBING.get(), 1);
+	public @NotNull ItemStack getCreativeItem(HolderLookup.Provider lookup) {
+		return Util.enchant(super.getCreativeItem(lookup), lookup, ResourceKey.create(Registries.ENCHANTMENT, Util.rl("farmersdelight", "backstabbing")), 1);
 	}
 }

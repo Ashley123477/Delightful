@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.common.item.knife.compat.twilightforest;
 
+import java.util.List;
+
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.common.item.knife.Knives;
@@ -11,14 +13,13 @@ import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import java.util.List;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 public class KnightmetalKnifeItem extends DKnifeItem {
 	public KnightmetalKnifeItem(Properties properties) {
 		super(DelightfulItemTags.ingot("knightmetal"), DelightfulTiers.KNIGHTMETAL, properties, Modid.TF);
-		MinecraftForge.EVENT_BUS.addListener(this::onHurt);
+		NeoForge.EVENT_BUS.addListener(this::onHurt);
 	}
 
 	@Override
@@ -26,7 +27,7 @@ public class KnightmetalKnifeItem extends DKnifeItem {
 		return new Modid[]{Modid.TFD, Modid.DUNG};
 	}
 
-	private void onHurt(LivingHurtEvent e) {
+	private void onHurt(LivingIncomingDamageEvent e) {
 		LivingEntity target = e.getEntity();
 		if (!target.level().isClientSide() && e.getSource().getDirectEntity() instanceof LivingEntity attacker) {
 			ItemStack weapon = attacker.getMainHandItem();

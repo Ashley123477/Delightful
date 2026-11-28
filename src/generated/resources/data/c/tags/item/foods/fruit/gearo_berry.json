@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/gearo_berry",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/gearo_berry",
+      "required": false
+    },
+    {
+      "id": "vintagedelight:gearo_berry",
+      "required": false
+    }
+  ]
+}

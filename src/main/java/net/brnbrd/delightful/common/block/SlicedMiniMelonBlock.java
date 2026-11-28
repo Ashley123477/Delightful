@@ -1,6 +1,7 @@
 package net.brnbrd.delightful.common.block;
 
-import com.mojang.datafixers.util.Pair;
+import java.util.function.Supplier;
+
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.DelightfulConfig;
 import net.minecraft.core.BlockPos;
@@ -9,7 +10,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -18,8 +21,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.MelonBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -29,19 +32,18 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.items.ItemHandlerHelper;
-import java.util.function.Supplier;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import vectorwing.farmersdelight.common.tag.ModTags;
 
-public class SlicedMiniMelonBlock extends MelonBlock implements ISliceable {
+public class SlicedMiniMelonBlock extends Block implements ISliceable {
 	public static final Integer MAX_BITES = 3;
 	public static final IntegerProperty BITES = IntegerProperty.create("bites", 1, MAX_BITES);
 	private final Supplier<Item> sliceItem;
-	private final Supplier<Item> juiceItem;
+	@Nullable private final Supplier<Item> juiceItem;
 
-	public SlicedMiniMelonBlock(Properties pProperties, Supplier<Item> sliceItem, Supplier<Item> juiceItem) {
+	public SlicedMiniMelonBlock(Properties pProperties, Supplier<Item> sliceItem, @Nullable Supplier<Item> juiceItem) {
 		super(pProperties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(BITES, 1));
 		this.sliceItem = sliceItem;
@@ -49,7 +51,7 @@ public class SlicedMiniMelonBlock extends MelonBlock implements ISliceable {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		return this.getSliceItem();
 	}
 
@@ -87,9 +89,9 @@ public class SlicedMiniMelonBlock extends MelonBlock implements ISliceable {
 		return Util.getStack(this.sliceItem, 1);
 	}
 
-	@Nullable
+	@NotNull
 	public ItemStack getJuiceItem() {
-		return new ItemStack(this.juiceItem.get());
+		return Util.getStack(this.juiceItem);
 	}
 
 	@Override
@@ -97,12 +99,12 @@ public class SlicedMiniMelonBlock extends MelonBlock implements ISliceable {
 		return this.defaultBlockState();
 	}
 
-	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+	public @NotNull InteractionResult interact(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+		Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
 		ItemStack heldStack = player.getItemInHand(hand);
 		if (heldStack.is(ModTags.Items.KNIVES)) {
 			return this.cutSlice(level, pos, state, player, hand, hit);
-		} else if (heldStack.is(Items.GLASS_BOTTLE) && this.juiceItem.get() != null && DelightfulConfig.MELON_JUICING.get()) {
+		} else if (heldStack.is(Items.GLASS_BOTTLE) && DelightfulConfig.MELON_JUICING.get() && !this.getJuiceItem().isEmpty()) {
 			return this.bottleJuice(level, pos, state, player, hand);
 		}
 		return this.consumeBite(level, pos, state, player);
@@ -114,12 +116,12 @@ public class SlicedMiniMelonBlock extends MelonBlock implements ISliceable {
 		} else if (!level.isClientSide()) {
 			ItemStack sliceStack = this.getSliceItem();
 			Item slice = sliceStack.getItem();
-			FoodProperties sliceFood = slice.getFoodProperties(sliceStack, playerIn);
-			playerIn.getFoodData().eat(slice, sliceStack, playerIn);
-			if (slice.isEdible() && sliceFood != null) {
-				for (Pair<MobEffectInstance, Float> pair : sliceFood.getEffects()) {
-					var effect = pair.getFirst();
-					if (effect != null && level.random.nextFloat() < pair.getSecond()) {
+			FoodProperties sliceFood = sliceStack.getFoodProperties(playerIn);
+			if (sliceFood != null) playerIn.getFoodData().eat(sliceFood);
+			if (sliceFood != null) {
+				for (FoodProperties.PossibleEffect pair : sliceFood.effects()) {
+					var effect = pair.effect();
+					if (effect != null && level.random.nextFloat() < pair.probability()) {
 						playerIn.addEffect(new MobEffectInstance(effect));
 					}
 				}
@@ -136,6 +138,7 @@ public class SlicedMiniMelonBlock extends MelonBlock implements ISliceable {
 	}
 
 	protected InteractionResult cutSlice(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (!Util.canSliceBlock(level, pos, player, player.getItemInHand(hand))) return InteractionResult.FAIL;
 		if (!level.isClientSide()) {
 			int bites = state.getValue(BITES);
 			if (bites == this.getMaxBites()) {
@@ -152,24 +155,21 @@ public class SlicedMiniMelonBlock extends MelonBlock implements ISliceable {
 				player
 			);
 			level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 1F, 1F);
-			player.getItemInHand(hand).hurtAndBreak(1, player, onBroken -> onBroken.broadcastBreakEvent(hand));
+			player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 		}
 		return InteractionResult.sidedSuccess(level.isClientSide());
 	}
 
 	protected InteractionResult bottleJuice(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand) {
-		if (!level.isClientSide() && this.getJuiceItem() != null) {
-			int bites = state.getValue(BITES);
-			int bites_left = ((this.getMaxBites() + 1) - bites);
-			if (bites_left == 4) {
-				level.removeBlock(pos, false);
-			} else if (bites_left > 4) {
-				level.setBlock(pos, state.setValue(BITES, bites + 4), 3);
-			} else {
-				return InteractionResult.FAIL;
+		ItemStack juice = this.getJuiceItem();
+		// The first slice has already been cut; a fresh mini melon has three left.
+		if (juice.isEmpty() || state.getValue(BITES) != 1) return InteractionResult.FAIL;
+		if (!level.isClientSide()) {
+			if (!level.removeBlock(pos, false)) return InteractionResult.FAIL;
+			if (!player.getAbilities().instabuild) {
+				player.getItemInHand(hand).shrink(1);
 			}
-			player.getItemInHand(hand).shrink(1);
-			ItemHandlerHelper.giveItemToPlayer(player, this.getJuiceItem(), 0);
+			ItemHandlerHelper.giveItemToPlayer(player, juice, 0);
 			level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1F, 1F);
 		}
 		return InteractionResult.sidedSuccess(level.isClientSide());
@@ -191,7 +191,18 @@ public class SlicedMiniMelonBlock extends MelonBlock implements ISliceable {
 	}
 
 	@Override
-	public boolean isPathfindable(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull PathComputationType type) {
+	public boolean isPathfindable(@NotNull BlockState state, @NotNull PathComputationType type) {
 		return false;
+	}
+
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+		Player player, InteractionHand hand, BlockHitResult hit) {
+		return Util.itemInteraction(interact(state, level, pos, player, hand, hit));
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		return interact(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
 	}
 }

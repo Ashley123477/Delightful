@@ -1,0 +1,41 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "buzzier_bees:pink_clover"
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "delightful:chopped_clover"
+      }
+    },
+    {
+      "item": {
+        "count": 2,
+        "id": "minecraft:pink_dye"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "chopped_clover"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "buzzier_bees:pink_clover"
+    }
+  ]
+}

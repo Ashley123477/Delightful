@@ -1,13 +1,17 @@
 package net.brnbrd.delightful.common.item;
 
+import java.util.Locale;
+
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.common.Tags;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
-import java.util.Locale;
 
 public enum DelightfulTiers implements Tier {
 	BONE(1, 190, 5F, 1.5F, 9, Ingredient.of(Tags.Items.BONES)),
@@ -40,10 +44,10 @@ public enum DelightfulTiers implements Tier {
 	KNIGHTMETAL(3, 512, 8F, 3, 8, DelightfulItemTags.getIngot("knightmetal")),
 	LIVING(2, 192, 6F, 2F, 18, Ingredient.EMPTY),
 	DRACO_ARCANUS(4, 2661, 12F, 7F, 20, Ingredient.of(DelightfulItemTags.DRAGON_SCALE)),
-	MYTHRIL(Tiers.IRON.getLevel(), 800, 8F, 3F, 12, DelightfulItemTags.getIngot("mythril")),
-	ADAMANTIUM(Tiers.IRON.getLevel(), 1150, 14F, 3F, 3, DelightfulItemTags.getIngot("adamantium")),
-	ONYX(Tiers.NETHERITE.getLevel(), 3280, 10F, 5F, 15, DelightfulItemTags.getIngot("onyx")),
-	THYRIUM(Tiers.DIAMOND.getLevel(), 2000, 22F, 6F, 28, DelightfulItemTags.getIngot("thyrium")),
+	MYTHRIL(2, 800, 8F, 3F, 12, DelightfulItemTags.getIngot("mythril")),
+	ADAMANTIUM(2, 1150, 14F, 3F, 3, DelightfulItemTags.getIngot("adamantium")),
+	ONYX(4, 3280, 10F, 5F, 15, DelightfulItemTags.getGem("onyx")),
+	THYRIUM(3, 2000, 22F, 6F, 28, DelightfulItemTags.getIngot("thyrium")),
 	SINISITE(5, 4100, 18F, 8F, 11, DelightfulItemTags.getIngot("sinisite")),
 	PEARLESCENT(3, 1024, 8F, 3F, 16, Ingredient.of(DelightfulItemTags.INGOTS_PEARLESCENT)),
 	ALLTHEMODIUM(5, 15000, 10, 11F, 85, Ingredient.of(DelightfulItemTags.PLATES_ALLTHEMODIUM)),
@@ -62,7 +66,7 @@ public enum DelightfulTiers implements Tier {
 	NECRONIUM(3, 956, 7F, 2F, 2, DelightfulItemTags.getIngot("necronium")),
 	CLOGGRUM(2, 286, 6F, 3F, 8, DelightfulItemTags.getIngot("cloggrum")),
 	FROSTSTEEL(2, 575, 7F, 2F, 20, DelightfulItemTags.getIngot("froststeel")),
-	UTHERIUM(3, 1279, 8.5F, 3.5F, 17, DelightfulItemTags.getIngot("utherium")),
+	UTHERIUM(3, 1279, 8.5F, 3.5F, 17, DelightfulItemTags.getGem("utherium")),
 	FORGOTTEN(4, 1876, 8F, 3F, 2, DelightfulItemTags.getIngot("forgotten_metal")),
 	SKYROOT(0, 59, 2F, 0F, 15, Ingredient.of(Modid.AE.it("skyroot_repairing"))),
 	HOLYSTONE(1, 131, 4F, 1F, 5, Ingredient.of(Modid.AE.it("holystone_repairing"))),
@@ -73,26 +77,26 @@ public enum DelightfulTiers implements Tier {
 	INFUSED_VERIDIUM(2, 750, 7F, 1F, 0, Ingredient.of(DelightfulItemTags.INGOTS_VERIDIUM)),
 	VALKYRUM(5, 2031, 9F, 4F, 15, Ingredient.of(Modid.AAE.it("valkyrum_repairing"))),
 	NETHER_QUARTZ(
-			Tiers.IRON.getLevel(),
+			2,
 			Tiers.IRON.getUses(),
 			Tiers.IRON.getSpeed(),
 			Tiers.IRON.getAttackDamageBonus(),
 			Tiers.IRON.getEnchantmentValue(),
 			Ingredient.of(Tags.Items.GEMS_QUARTZ)),
 	CERTUS_QUARTZ(
-			Tiers.IRON.getLevel(),
+			2,
 			Tiers.IRON.getUses(),
 			Tiers.IRON.getSpeed(),
 			Tiers.IRON.getAttackDamageBonus(),
 			Tiers.IRON.getEnchantmentValue(),
 			Ingredient.of(DelightfulItemTags.CERTUS_QUARTZ)),
 	FLUIX(
-			Tiers.IRON.getLevel(),
+			2,
 			Tiers.IRON.getUses() * 3,
 			Tiers.IRON.getSpeed() * 1.2F,
 			Tiers.IRON.getAttackDamageBonus() * 1.2F,
 			Tiers.IRON.getEnchantmentValue(),
-			Ingredient.of(DelightfulItemTags.forge("gems/fluix")));
+			Ingredient.of(DelightfulItemTags.common("gems/fluix")));
 
 	private final int level;
 	private final int uses;
@@ -112,6 +116,17 @@ public enum DelightfulTiers implements Tier {
 
 	public static Tier get(String name) {
 		return valueOf(name.toUpperCase(Locale.ROOT));
+	}
+
+	@Override
+	public TagKey<Block> getIncorrectBlocksForDrops() {
+		return switch (this.level) {
+			case 0 -> BlockTags.INCORRECT_FOR_WOODEN_TOOL;
+			case 1 -> BlockTags.INCORRECT_FOR_STONE_TOOL;
+			case 2 -> BlockTags.INCORRECT_FOR_IRON_TOOL;
+			case 3 -> BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
+			default -> BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
+		};
 	}
 
 	public int getLevel() {

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/jabuticaba",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/jabuticaba",
+      "required": false
+    },
+    {
+      "id": "nethers_exoticism:jaboticaba",
+      "required": false
+    }
+  ]
+}

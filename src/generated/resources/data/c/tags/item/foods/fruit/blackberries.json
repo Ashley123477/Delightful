@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/blackberries",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/blackberries",
+      "required": false
+    },
+    {
+      "id": "wildberries:blackberry",
+      "required": false
+    }
+  ]
+}

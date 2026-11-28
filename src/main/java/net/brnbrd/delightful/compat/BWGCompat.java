@@ -1,9 +1,10 @@
 package net.brnbrd.delightful.compat;
 
+import java.util.function.Supplier;
+
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
-import java.util.function.Supplier;
 
 public class BWGCompat {
 	public static final String green_apple = "green_apple";
@@ -17,7 +18,7 @@ public class BWGCompat {
 
 	public static final Supplier<FoodProperties> GREEN_APPLE_PIE_SLICE = () -> (new FoodProperties.Builder())
 		.nutrition(3)
-		.saturationMod(0.3F)
+		.saturationModifier(0.3F)
 		.fast()
 		.effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 600, 0, false, true), 1F)
 		.build();

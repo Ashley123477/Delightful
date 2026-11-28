@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/sweet_berries",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/sweet_berries",
+      "required": false
+    },
+    "minecraft:sweet_berries"
+  ]
+}

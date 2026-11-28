@@ -1,0 +1,48 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 400,
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:crops/wheat"
+    },
+    {
+      "tag": "c:crops/wheat"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "count": 6,
+    "id": "supplementaries:pancake"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "delightful:mod_condition",
+      "modid": "supplementaries",
+      "condition": {
+        "type": "supplementaries:flag",
+        "flag": "pancake"
+      }
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "supplementaries:pancake"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:batter"
+    }
+  ]
+}

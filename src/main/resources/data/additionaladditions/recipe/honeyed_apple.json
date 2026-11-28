@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "tag": "c:foods/fruit/apple"
+    }
+  ],
+  "result": {
+    "id": "additionaladditions:honeyed_apple"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "additionaladditions:honeyed_apple"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "buzzier_bees"
+      }
+    }
+  ]
+}

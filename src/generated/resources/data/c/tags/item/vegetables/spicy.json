@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/vegetable/ghost_pepper",
+      "required": false
+    },
+    {
+      "id": "#c:chilipepper",
+      "required": false
+    },
+    {
+      "id": "#c:chile_peppers",
+      "required": false
+    },
+    {
+      "id": "#c:crops/chile_pepper",
+      "required": false
+    },
+    {
+      "id": "#collectorsreap:hot_nether_fruits",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:bullet_pepper",
+      "required": false
+    }
+  ]
+}

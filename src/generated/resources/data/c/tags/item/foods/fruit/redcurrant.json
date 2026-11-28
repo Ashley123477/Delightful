@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/redcurrant",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/redcurrant",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:redcurrant",
+      "required": false
+    }
+  ]
+}

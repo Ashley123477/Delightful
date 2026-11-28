@@ -1,0 +1,80 @@
+{
+  "values": [
+    "#c:foods/fruit/sweet_berries",
+    "#c:foods/fruit/glow_berries",
+    "#c:foods/fruit/salmonberries",
+    "#c:foods/fruit/torchberries",
+    "#c:foods/fruit/sourceberry",
+    "#c:foods/fruit/elderberry",
+    "#c:foods/fruit/currant",
+    "#c:foods/fruit/redcurrant",
+    "#c:foods/fruit/whitecurrant",
+    "#c:foods/fruit/blueberries",
+    "#c:foods/fruit/raspberries",
+    "#c:foods/fruit/blackberries",
+    "#c:foods/fruit/cranberries",
+    "#c:foods/fruit/cherry",
+    "#c:foods/fruit/wild_berries",
+    "#c:foods/fruit/gearo_berry",
+    {
+      "id": "#c:foods/fruit/strawberry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/mulberry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/hawberry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/bayberry",
+      "required": false
+    },
+    {
+      "id": "frightsdelight:soul_berry",
+      "required": false
+    },
+    {
+      "id": "frightsdelight:wither_berry",
+      "required": false
+    },
+    {
+      "id": "undergarden:blisterberry",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:bloom_berries",
+      "required": false
+    },
+    {
+      "id": "enlightened_end:zure_berry",
+      "required": false
+    },
+    {
+      "id": "phantasm:pream_berry",
+      "required": false
+    },
+    {
+      "id": "unusualend:warped_berries",
+      "required": false
+    },
+    {
+      "id": "aether:blue_berry",
+      "required": false
+    },
+    {
+      "id": "aether_redux:zanberry",
+      "required": false
+    },
+    {
+      "id": "deep_aether:goldenleaf_berries",
+      "required": false
+    },
+    {
+      "id": "exquisito:midnight_berries",
+      "required": false
+    }
+  ]
+}

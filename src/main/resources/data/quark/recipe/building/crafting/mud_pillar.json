@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:packed_mud"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "quark:mud_pillar"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "quark:mud_pillar"
+    },
+    {
+      "type": "delightful:mod_condition",
+      "modid": "quark",
+      "condition": {
+        "type": "zeta:flag",
+        "flag": "more_mud_blocks"
+      }
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "environmental:chiseled_mud_bricks"
+    }
+  ]
+}

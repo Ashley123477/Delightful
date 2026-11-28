@@ -7,32 +7,35 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.common.Tags;
+import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.block.WildCropBlock;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 
 public class WildSalmonberriesBlock extends WildCropBlock {
 	public WildSalmonberriesBlock() {
-		super(MobEffects.REGENERATION, 6, BlockBehaviour.Properties.copy(ModBlocks.WILD_BEETROOTS.get()));
+		super(MobEffects.REGENERATION, 6, BlockBehaviour.Properties.ofFullCopy(ModBlocks.WILD_BEETROOTS.get()));
 	}
 
 	@SuppressWarnings("deprecation")
-	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+	public @NotNull InteractionResult interact(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+		Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
 		final ItemStack itemInHand = player.getItemInHand(hand);
-		final boolean isShears = itemInHand.is(Tags.Items.SHEARS);
+		final boolean isShears = itemInHand.is(Tags.Items.TOOLS_SHEAR);
 		popResource(level, pos, Util.getStack(DelightfulItems.SALMONBERRIES, isShears ? 2 : 1));
 		level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.8F + level.random.nextFloat() * 0.4F);
-		if (isShears) itemInHand.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(hand));
+		if (isShears) itemInHand.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 		final BlockState newState = this.getPickedBushState();
 		level.setBlock(pos, newState, 2);
 		level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
@@ -43,5 +46,20 @@ public class WildSalmonberriesBlock extends WildCropBlock {
 		return DelightfulBlocks.SALMONBERRY_BUSH.get()
 			.defaultBlockState()
 			.setValue(SalmonberryBushBlock.AGE, 1);
+	}
+
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+		Player player, InteractionHand hand, BlockHitResult hit) {
+		if (stack.is(Items.BONE_MEAL)) {
+			// Let bone meal spread the wild crop instead of harvesting it
+			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		}
+		return Util.itemInteraction(interact(state, level, pos, player, hand, hit));
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		return interact(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
 	}
 }

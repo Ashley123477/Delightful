@@ -213,7 +213,7 @@
   "jei.delightful.info.animal_fat": "脂肪分の多い動物（豚、牛、魚...）にナイフを使うと幸運が訪れる",
   "jei.delightful.info.animal_oil_bottle": "製錬ブロック（かまど、溶鉱炉...）にシフト右クリックで使用することで2アイテム分の燃焼時間を追加できる",
   "jei.delightful.info.cantaloupe": "砂浜などのバイオームで見つけることができる",
-  "jei.delightful.info.cantaloupe_seeds": "マスクメロンの種は砂の上に植えられます",
+  "jei.delightful.info.cantaloupe_seeds": "マスクメロンの種は、水に直接隣接する砂の上に植える必要があります。水は砂ブロックと同じ高さで、その側面に接している必要があります。",
   "jei.delightful.info.green_tea_leaf": "葉ブロックにナイフを使うと幸運が訪れる",
   "jei.delightful.info.matcha": "茶葉を粉状に加工したもの",
   "jei.delightful.info.mini_melon": "草原などのバイオームに自生している。そのまま成長させたり、ナイフでスライスできる（右クリック）",

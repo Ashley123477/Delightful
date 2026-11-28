@@ -1,0 +1,33 @@
+{
+  "type": "thermal:centrifuge",
+  "ingredient": {
+    "tag": "c:syrup/syrup_bottle"
+  },
+  "result": [
+    {
+      "id": "minecraft:glass_bottle"
+    },
+    {
+      "fluid": "thermal:syrup",
+      "amount": 250
+    }
+  ],
+  "energy": 400,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "thermal:machine_centrifuge"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thermal_expansion"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:syrup/syrup_bottle"
+      }
+    }
+  ]
+}

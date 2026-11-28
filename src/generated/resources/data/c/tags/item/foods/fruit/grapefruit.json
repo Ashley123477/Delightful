@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/grapefruit",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/grapefruit",
+      "required": false
+    }
+  ]
+}

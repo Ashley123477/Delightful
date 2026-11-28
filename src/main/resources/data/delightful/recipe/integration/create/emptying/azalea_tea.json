@@ -1,0 +1,38 @@
+{
+  "type": "create:emptying",
+  "ingredients": [
+    {
+      "item": "delightful:azalea_tea"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass_bottle"
+    },
+    {
+      "amount": 250,
+      "id": "delightful:azalea_tea"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "azalea_tea"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "minecraft:flowers/azalea"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersrespite"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

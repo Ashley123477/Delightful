@@ -1,0 +1,9 @@
+{
+  "values": [
+    "delightful:cactus_flesh",
+    {
+      "id": "#c:crops/cactus_paddle",
+      "required": false
+    }
+  ]
+}

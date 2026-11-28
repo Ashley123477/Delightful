@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/currant",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/currant",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit/blackcurrant",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:blackcurrant",
+      "required": false
+    }
+  ]
+}

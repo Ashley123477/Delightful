@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "phantasm:pream_berry"
+    },
+    {
+      "item": "phantasm:oblifruit"
+    },
+    {
+      "tag": "c:foods/fruit/chorus"
+    },
+    {
+      "tag": "c:foods/fruit/chorus"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "phantasm:chorus_fruit_salad"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "phantasm:chorus_fruit_salad"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "phantasm:pream_berry"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "phantasm:oblifruit"
+    }
+  ]
+}

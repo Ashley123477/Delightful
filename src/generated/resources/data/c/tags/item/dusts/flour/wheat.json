@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#c:flours/wheat",
+      "required": false
+    },
+    {
+      "id": "create:wheat_flour",
+      "required": false
+    },
+    {
+      "id": "pneumaticcraft:wheat_flour",
+      "required": false
+    },
+    {
+      "id": "enderio:flour",
+      "required": false
+    }
+  ]
+}

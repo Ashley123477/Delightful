@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/elderberry",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/elderberry",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:elderberry",
+      "required": false
+    }
+  ]
+}

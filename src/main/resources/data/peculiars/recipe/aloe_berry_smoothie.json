@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atmospheric:aloe_leaves"
+    },
+    {
+      "tag": "c:foods/fruit/strawberry"
+    },
+    {
+      "tag": "c:ice_cubes"
+    },
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "peculiars:aloe_berry_smoothie"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "peculiars:aloe_berry_smoothie"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ice_cubes"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "peculiars"
+    },
+    {
+      "type": "delightful:mod_condition",
+      "modid": "peculiars",
+      "condition": {
+        "type": "peculiars:config",
+        "value": "enable_atmospheric_food"
+      }
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "atmospheric:aloe_leaves"
+    }
+  ]
+}

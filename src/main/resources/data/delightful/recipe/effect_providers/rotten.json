@@ -1,0 +1,19 @@
+{
+  "type": "jeed:effect_provider",
+  "effect": "casualness_delight:rotten",
+  "providers": [
+    {
+      "tag": "delightful:rotten"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "jeed"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "casualness_delight"
+    }
+  ]
+}

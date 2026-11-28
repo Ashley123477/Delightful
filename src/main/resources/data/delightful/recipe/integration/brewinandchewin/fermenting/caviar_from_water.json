@@ -1,0 +1,50 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "delightful:sturgeon_roe"
+    },
+    {
+      "item": "delightful:sturgeon_roe"
+    },
+    {
+      "item": "delightful:sturgeon_roe"
+    },
+    {
+      "item": "minecraft:glow_ink_sac"
+    }
+  ],
+  "result": {
+    "id": "delightful:caviar",
+    "amount": 1000
+  },
+  "temperature": 2,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "caviar"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "letfishlove"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "minecraft:water"
+    },
+    "unit": "millibuckets"
+  },
+  "fermenting_time": 12000,
+  "unit": "millibuckets"
+}

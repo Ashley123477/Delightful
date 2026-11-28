@@ -3,10 +3,12 @@ package net.brnbrd.delightful;
 import net.brnbrd.delightful.common.DelightfulConfig;
 import net.brnbrd.delightful.proxy.ClientProxy;
 import net.brnbrd.delightful.proxy.CommonProxy;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLEnvironment;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -17,11 +19,11 @@ public class Delightful {
 	public static Delightful instance;
 	public static CommonProxy proxy;
 
-	public Delightful() {
+	public Delightful(IEventBus modBus, ModContainer container) {
 		instance = this;
-		proxy = DistExecutor.safeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
-		proxy.start();
-		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, DelightfulConfig.SPEC);
+		proxy = FMLEnvironment.dist == Dist.CLIENT ? new ClientProxy() : new CommonProxy();
+		proxy.start(modBus);
+		container.registerConfig(ModConfig.Type.COMMON, DelightfulConfig.SPEC);
 	}
 
 	public static Logger getLogger() {

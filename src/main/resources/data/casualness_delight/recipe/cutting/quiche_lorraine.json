@@ -1,0 +1,35 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "casualness_delight:quiche_lorraine"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 4,
+        "id": "casualness_delight:quiche_lorraine_slice"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "casualness_delight:quiche_lorraine"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "casualness_delight:quiche_lorraine_slice"
+    }
+  ]
+}

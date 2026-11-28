@@ -1,0 +1,44 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:cactus"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "delightful:cactus_flesh"
+      }
+    },
+    {
+      "item": {
+        "id": "minecraft:green_dye"
+      },
+      "chance": 0.5
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "cactus_flesh"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:item_exists",
+        "item": "sob:nopal"
+      }
+    }
+  ]
+}

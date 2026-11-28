@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "twigs:twig"
+    }
+  ],
+  "result": {
+    "id": "minecraft:stick"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "twigs:twig"
+    }
+  ]
+}

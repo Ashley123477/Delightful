@@ -1,17 +1,18 @@
 package net.brnbrd.delightful.common;
 
-import com.google.common.collect.ImmutableList;
-import net.brnbrd.delightful.Util;
-import net.brnbrd.delightful.common.item.DelightfulItems;
-import net.brnbrd.delightful.common.item.knife.Knives;
-import net.minecraftforge.common.ForgeConfigSpec;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.google.common.collect.ImmutableList;
+import net.brnbrd.delightful.Util;
+import net.brnbrd.delightful.common.item.DelightfulItems;
+import net.brnbrd.delightful.common.item.knife.Knives;
+import net.neoforged.neoforge.common.ModConfigSpec;
+
 public class DelightfulConfig {
 	public static final DelightfulConfig CONFIG;
-	public static final ForgeConfigSpec SPEC;
+	public static final ModConfigSpec SPEC;
 	private static final ImmutableList<String> DEFAULT_DISABLED = ImmutableList.of(
 			Util.name(Knives.COPPER),
 			Util.name(Knives.AMETHYST),
@@ -29,21 +30,21 @@ public class DelightfulConfig {
 		Util.name(DelightfulItems.PASSION_FRUIT_TART_SLICE),
 		Util.name(DelightfulItems.MUTTON_PIE_SLICE)
 	);
-	public static ForgeConfigSpec.BooleanValue CRAFT_NUT_MILK;
-	public static ForgeConfigSpec.BooleanValue COOK_CLOVER_HONEY;
-	public static ForgeConfigSpec.BooleanValue GIVE_SLICED_DIRECTLY;
-	public static ForgeConfigSpec.BooleanValue MELON_JUICING;
-	public static ForgeConfigSpec.BooleanValue PIE_EDIBLE_MIXIN;
+	public static ModConfigSpec.BooleanValue CRAFT_NUT_MILK;
+	public static ModConfigSpec.BooleanValue COOK_CLOVER_HONEY;
+	public static ModConfigSpec.BooleanValue GIVE_SLICED_DIRECTLY;
+	public static ModConfigSpec.BooleanValue MELON_JUICING;
+	public static ModConfigSpec.BooleanValue PIE_EDIBLE_MIXIN;
 
 	static {
-		var pair = new ForgeConfigSpec.Builder().configure(DelightfulConfig::new);
+		var pair = new ModConfigSpec.Builder().configure(DelightfulConfig::new);
 		SPEC = pair.getRight();
 		CONFIG = pair.getLeft();
 	}
 
-	private final Map<String, ForgeConfigSpec.BooleanValue> stuff = new HashMap<>();
+	private final Map<String, ModConfigSpec.BooleanValue> stuff = new HashMap<>();
 
-	DelightfulConfig(ForgeConfigSpec.Builder builder) {
+	DelightfulConfig(ModConfigSpec.Builder builder) {
 		List<String> items = DelightfulItems.ITEMS.getEntries().stream()
 				.map(obj -> obj.getId().getPath())
 				.sorted()
@@ -86,7 +87,7 @@ public class DelightfulConfig {
 		builder.pop();
 	}
 
-	private static void put(ForgeConfigSpec.Builder builder, Map<String, ForgeConfigSpec.BooleanValue> map, String name, boolean def) {
+	private static void put(ModConfigSpec.Builder builder, Map<String, ModConfigSpec.BooleanValue> map, String name, boolean def) {
 		map.put(name, builder.define(name, def));
 	}
 

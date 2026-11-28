@@ -1,8 +1,8 @@
 package net.brnbrd.delightful.compat;
 
 import net.brnbrd.delightful.common.events.PieEvents;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
 import squeek.appleskin.api.event.TooltipOverlayEvent;
 
 public class AppleSkinEventHandler {

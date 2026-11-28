@@ -10,9 +10,9 @@ import net.brnbrd.delightful.data.tags.DelightfulBlockTags;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
-import net.minecraftforge.common.data.LanguageProvider;
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.FarmersDelight;
 
@@ -159,6 +159,7 @@ public class DelightfulLanguageProvider extends LanguageProvider {
 		addBlock(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_SLAB, "Source Berry Cookie Tile Slab");
 		addBlock(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_WALL, "Source Berry Cookie Tile Wall");
 		addBlock(DelightfulBlocks.STURGEON_ROE, "Sturgeon Roe");
+		addItem(DelightfulItems.STURGEON_ROE, "Sturgeon Roe");
 	}
 
 	private void addTags() {
@@ -251,7 +252,7 @@ public class DelightfulLanguageProvider extends LanguageProvider {
 		addInfo("salmonberries", "Salmonberries can be commonly found as a wild plant in forests.");
 		addInfo("mini_melon", "Mini Melons can be commonly found in plains. Can grow into a big Melon or be sliced with a Knife.");
 		addInfo("cantaloupe", "Cantaloupes can be commonly found on beaches.");
-		addInfo("cantaloupe_seeds", "Cantaloupe Seeds will sprout when planted in sand.");
+		addInfo("cantaloupe_seeds", "Cantaloupe Seeds must be planted on sand directly next to water. The water must touch a side of the sand block at the same height.");
 		addInfo("sliceable", "Sliceable with a Knife.");
 
 		// Jade
@@ -279,7 +280,7 @@ public class DelightfulLanguageProvider extends LanguageProvider {
 		);
 	}
 
-	public void addFluidType(@NotNull RegistryObject<FluidType> fluid, String translation) {
+	public void addFluidType(@NotNull DeferredHolder<FluidType, FluidType> fluid, String translation) {
 		add("fluid_type." + Delightful.MODID + "." + fluid.getId().getPath(), translation);
 	}
 

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "delightful:tin_knife"
+  },
+  "result": {
+    "id": "mekanism:nugget_tin"
+  },
+  "experience": 0.1,
+  "cookingtime": 100,
+  "neoforge:conditions": [
+    {
+      "value": "tin_knife",
+      "type": "delightful:enabled"
+    },
+    {
+      "item": "mekanism:nugget_tin",
+      "type": "neoforge:item_exists"
+    }
+  ]
+}

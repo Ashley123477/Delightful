@@ -1,0 +1,44 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:rose_bush"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "farmersrespite:rose_hips"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "minecraft:red_dye"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:item_exists",
+        "item": "sunflowerdelight:rosebud"
+      }
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "farmersrespite:rose_hips"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "crab_rangoon"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:cooked_crab_meat"
+      }
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:foods/cheese"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "tag": "c:foods/dough"
+    },
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "tag": "c:cooked_crab_meat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "delightful:crab_rangoon"
+  }
+}

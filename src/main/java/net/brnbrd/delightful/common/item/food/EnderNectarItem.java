@@ -11,7 +11,6 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
 public class EnderNectarItem extends DrinkItem {
@@ -26,7 +25,7 @@ public class EnderNectarItem extends DrinkItem {
 	}
 
 	public static void openChest(ServerPlayer player) {
-		NetworkHooks.openScreen(player, new SimpleMenuProvider((i, inv, p) ->
+		player.openMenu( new SimpleMenuProvider((i, inv, p) ->
 			new ChestMenu(MenuType.GENERIC_9x3, i, inv, p.getEnderChestInventory(), 3) {
 				@Override
 				public boolean stillValid(@NotNull Player pPlayer) {

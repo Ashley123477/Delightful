@@ -1,11 +1,14 @@
 package net.brnbrd.delightful.common.item.food;
 
+import java.util.List;
+
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +21,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
@@ -27,12 +31,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.items.ItemHandlerHelper;
-import vectorwing.farmersdelight.common.registry.ModParticleTypes;
-import vectorwing.farmersdelight.common.utility.MathUtils;
-import java.util.List;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import vectorwing.farmersdelight.common.registry.ModParticleTypes;
+import vectorwing.farmersdelight.common.utility.MathUtils;
 
 public class RockCandyItem extends DConsumableItem {
 	private static final List<MobEffectInstance> FED_EFFECTS = ImmutableList.of(
@@ -54,16 +57,19 @@ public class RockCandyItem extends DConsumableItem {
 		return ALL_EFFECTS;
 	}
 
-	// Can be fed to tamed animals
-	@Override
-	public @NotNull InteractionResult interactLivingEntity(@NotNull ItemStack stack, @NotNull Player player, @NotNull LivingEntity target, @NotNull InteractionHand hand) {
-		if (
-			player.level() instanceof ServerLevel server &&
-			target.isAlive() &&
-			target.isAffectedByPotions() &&
+	// Can be fed to tamed animals, including the player's own pets.
+	// Called from an EntityInteract event so it runs before the pet's own interaction (e.g. sitting).
+	public boolean canFeed(@NotNull ItemStack stack, @NotNull Player player, @NotNull Entity target) {
+		return this.enabled() &&
+			!player.getCooldowns().isOnCooldown(this) &&
 			target instanceof TamableAnimal tame &&
-			tame.isTame()
-		) {
+			tame.isTame() &&
+			tame.isAlive() &&
+			tame.isAffectedByPotions();
+	}
+
+	public InteractionResult feed(@NotNull ItemStack stack, @NotNull Player player, @NotNull LivingEntity target) {
+		if (player.level() instanceof ServerLevel server) {
 			Util.addEffects(target, RockCandyItem.getFeedEffects());
 			server.playSound(null, target.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
 			for (int i = 0; i < 4; ++i) {
@@ -88,9 +94,17 @@ public class RockCandyItem extends DConsumableItem {
 		return InteractionResult.sidedSuccess(player.level().isClientSide());
 	}
 
+	@Override
+	public @NotNull InteractionResult interactLivingEntity(@NotNull ItemStack stack, @NotNull Player player, @NotNull LivingEntity target, @NotNull InteractionHand hand) {
+		if (this.canFeed(stack, player, target)) {
+			return this.feed(stack, player, target);
+		}
+		return InteractionResult.PASS;
+	}
+
 	// Code adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.20/src/main/java/vectorwing/farmersdelight/common/item/DogFoodItem.java
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
 		super.appendHoverText(stack, level, comps, isAdvanced);
 		if (this.enabled()) {
 			comps.add(Component.empty());
@@ -98,20 +112,20 @@ public class RockCandyItem extends DConsumableItem {
 			for (MobEffectInstance effectInstance : RockCandyItem.getFeedEffects()) {
 				MutableComponent effectDescription = Component.literal(" ");
 				effectDescription.append(Component.translatable(effectInstance.getDescriptionId()));
-				MobEffect effect = effectInstance.getEffect();
+				Holder<MobEffect> effect = effectInstance.getEffect();
 				if (effectInstance.getAmplifier() > 0) {
 					effectDescription.append(" ").append(Component.translatable("potion.potency." + effectInstance.getAmplifier()));
 				}
 				if (effectInstance.getDuration() > 20) {
-					effectDescription.append(" (").append(MobEffectUtil.formatDuration(effectInstance, 1.0F)).append(")");
+					effectDescription.append(" (").append(MobEffectUtil.formatDuration(effectInstance, 1.0F, level.tickRate())).append(")");
 				}
-				comps.add(effectDescription.withStyle(effect.getCategory().getTooltipFormatting()));
+				comps.add(effectDescription.withStyle(effect.value().getCategory().getTooltipFormatting()));
 			}
 		}
 	}
 
 	@Override
-	public int getUseDuration(@NotNull ItemStack stack) {
+	public int getUseDuration(@NotNull ItemStack stack, LivingEntity entity) {
 		return 48;
 	}
 

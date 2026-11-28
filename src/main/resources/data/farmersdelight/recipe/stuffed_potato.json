@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:baked_potato"
+    },
+    [
+      {
+        "tag": "c:foods/cooked_beef"
+      },
+      {
+        "tag": "delightful:patties"
+      }
+    ],
+    {
+      "tag": "c:drinks/milk"
+    }
+  ],
+  "result": {
+    "id": "farmersdelight:stuffed_potato"
+  }
+}

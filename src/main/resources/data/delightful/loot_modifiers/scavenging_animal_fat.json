@@ -6,17 +6,22 @@
       "item": "animal_fat"
     },
     {
-      "chance": 0.7,
-      "condition": "minecraft:random_chance_with_looting",
-      "looting_multiplier": 0.1
+      "condition": "minecraft:random_chance_with_enchanted_bonus",
+      "unenchanted_chance": 0.7,
+      "enchanted_chance": {
+        "type": "minecraft:linear",
+        "base": 0.7999999999999999,
+        "per_level_above_first": 0.1
+      },
+      "enchantment": "minecraft:looting"
     },
     {
       "condition": "minecraft:entity_properties",
-      "entity": "killer_player",
+      "entity": "attacking_player",
       "predicate": {
         "equipment": {
           "mainhand": {
-            "tag": "forge:tools/knives"
+            "items": "#c:tools/knife"
           }
         }
       }

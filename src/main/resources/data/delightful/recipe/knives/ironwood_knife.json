@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "m": {
+      "tag": "c:ingots/ironwood"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "m",
+    "s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "delightful:ironwood_knife",
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "farmersdelight:backstabbing": 1
+        }
+      }
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "ironwood_knife"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/ironwood"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "twilightdelight"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "dungeonsdelight"
+      }
+    }
+  ]
+}

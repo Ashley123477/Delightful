@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:foods/fruit/cantaloupe"
+    },
+    "i": {
+      "tag": "c:ice_cubes"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " cc",
+    "icc",
+    "si "
+  ],
+  "result": {
+    "id": "delightful:cantaloupe_popsicle"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "cantaloupe_popsicle"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "cantaloupe"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ice_cubes"
+      }
+    }
+  ]
+}

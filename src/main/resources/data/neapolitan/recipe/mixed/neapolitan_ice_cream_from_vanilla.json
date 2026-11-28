@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "neapolitan:vanilla_ice_cream"
+    },
+    {
+      "item": "neapolitan:chocolate_bar"
+    },
+    {
+      "tag": "c:foods/fruit/strawberry"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "neapolitan:neapolitan_ice_cream"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "neapolitan:neapolitan_ice_cream"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "neapolitan:vanilla_ice_cream"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:chocolate"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:foods/fruit/strawberry"
+      }
+    }
+  ]
+}

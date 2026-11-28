@@ -1,0 +1,45 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 400,
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "tag": "c:batter"
+    },
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "tag": "c:chocolate"
+    },
+    {
+      "tag": "c:chocolate"
+    },
+    {
+      "tag": "c:chocolate"
+    },
+    {
+      "tag": "c:chocolate"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "id": "rusticdelight:chocolate_pancakes"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "rusticdelight:chocolate_pancakes"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:chocolate"
+      }
+    }
+  ]
+}

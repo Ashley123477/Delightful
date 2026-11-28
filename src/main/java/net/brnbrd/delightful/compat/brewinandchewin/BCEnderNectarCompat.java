@@ -1,10 +1,11 @@
 package net.brnbrd.delightful.compat.brewinandchewin;
 
+import java.util.function.Supplier;
+
 import net.brnbrd.delightful.common.fluid.DelightfulFluids;
 import net.brnbrd.delightful.common.item.food.Nutrition;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import java.util.function.Supplier;
 
 public class BCEnderNectarCompat {
 	public static final Supplier<Item> ENDER_NECTAR = () ->

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atmospheric:blood_orange"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:red_dye"
+  },
+  "neoforge:conditions": [
+    {
+      "item": "atmospheric:blood_orange",
+      "type": "neoforge:item_exists"
+    }
+  ]
+}

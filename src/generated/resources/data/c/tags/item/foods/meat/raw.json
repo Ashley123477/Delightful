@@ -1,0 +1,69 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/raw_meat",
+      "required": false
+    },
+    "#c:foods/raw_fish",
+    "#c:foods/raw_chicken",
+    "#c:foods/raw_beef",
+    "#c:foods/raw_pork",
+    "#c:foods/raw_mutton",
+    "#c:raw_rabbit",
+    "#c:raw_venison",
+    "#c:raw_crab",
+    "#c:raw_goat",
+    {
+      "id": "#c:raw_duck",
+      "required": false
+    },
+    {
+      "id": "#c:raw_turkey",
+      "required": false
+    },
+    {
+      "id": "naturalist:bushmeat",
+      "required": false
+    },
+    {
+      "id": "arsdelight:wilden_meat",
+      "required": false
+    },
+    {
+      "id": "arsdelight:wilden_meat_slice",
+      "required": false
+    },
+    {
+      "id": "arsdelight:chimera_meat",
+      "required": false
+    },
+    {
+      "id": "arsdelight:chimera_meat_slice",
+      "required": false
+    },
+    {
+      "id": "casualness_delight:raw_donkey_meat",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_dweller_meat",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_gloomper_leg",
+      "required": false
+    },
+    {
+      "id": "phantasm:behemoth_meat",
+      "required": false
+    },
+    {
+      "id": "functionality:frog_leg",
+      "required": false
+    },
+    {
+      "id": "frog_legs:frog_legs",
+      "required": false
+    }
+  ]
+}

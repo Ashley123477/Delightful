@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:packed_mud"
+  },
+  "result": {
+    "id": "quark:mud_pillar"
+  },
+  "count": 1,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "quark:mud_pillar"
+    },
+    {
+      "type": "delightful:mod_condition",
+      "modid": "quark",
+      "condition": {
+        "type": "zeta:flag",
+        "flag": "more_mud_blocks"
+      }
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "environmental:chiseled_mud_bricks"
+    }
+  ]
+}

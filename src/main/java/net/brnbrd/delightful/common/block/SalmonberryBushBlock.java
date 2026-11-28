@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.block;
 
+import com.mojang.serialization.MapCodec;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulItems;
 import net.minecraft.core.BlockPos;
@@ -9,6 +10,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,11 +31,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.PlantType;
+import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.NotNull;
 
 public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock {
+	@Override
+	protected MapCodec<SalmonberryBushBlock> codec() {
+		return simpleCodec(SalmonberryBushBlock::new);
+	}
 	public static final int MAX_AGE = 4;
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_4;
 	private static final VoxelShape SAPLING_SHAPE = Block.box(3D, 0D, 3D, 13D, 8D, 13D);
@@ -45,7 +50,7 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		return state.getValue(AGE) <= 2 ? Util.getStack(DelightfulItems.SALMONBERRY_PIPS) : DelightfulItems.SALMONBERRIES.get().getDefaultInstance();
 	}
 
@@ -78,18 +83,18 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 			} else if (pLevel.isRaining()) { // Level just raining
 				speed -= 12;
 			}
-			if (ForgeHooks.onCropsGrowPre(pLevel, pPos, pState, pRandom.nextInt(speed) == 0)) {
+			if (CommonHooks.canCropGrow(pLevel, pPos, pState, pRandom.nextInt(speed) == 0)) {
 				BlockState blockstate = pState.setValue(AGE, i + 1);
 				pLevel.setBlock(pPos, blockstate, 2);
 				pLevel.gameEvent(GameEvent.BLOCK_CHANGE, pPos, GameEvent.Context.of(blockstate));
-				ForgeHooks.onCropsGrowPost(pLevel, pPos, pState);
+				CommonHooks.fireCropGrowPost(pLevel, pPos, pState);
 			}
 		}
 	}
 
 	@SuppressWarnings("deprecation")
-	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+	public @NotNull InteractionResult interact(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+		@NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
 		boolean maxAge = this.isMaxAge(state);
 		if (!maxAge && player.getItemInHand(hand).is(Items.BONE_MEAL)) {
 			return InteractionResult.PASS;
@@ -101,7 +106,7 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockstate));
 			return InteractionResult.sidedSuccess(level.isClientSide());
 		} else {
-			return super.use(state, level, pos, player, hand, hit);
+			return super.useWithoutItem(state, level, pos, player, hit);
 		}
 	}
 
@@ -111,7 +116,7 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState state, boolean pIsClient) {
+	public boolean isValidBonemealTarget(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState state) {
 		return !this.isMaxAge(state);
 	}
 
@@ -130,7 +135,13 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 	}
 
 	@Override
-	public PlantType getPlantType(BlockGetter world, BlockPos pos) {
-		return PlantType.CROP;
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+		Player player, InteractionHand hand, BlockHitResult hit) {
+		return Util.itemInteraction(interact(state, level, pos, player, hand, hit));
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		return interact(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
 	}
 }

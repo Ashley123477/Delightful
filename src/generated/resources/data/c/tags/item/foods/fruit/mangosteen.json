@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/mangosteen",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/mangosteen",
+      "required": false
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 package net.brnbrd.delightful.common.item.knife.compat.aether;
 
-import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulEntityTags;

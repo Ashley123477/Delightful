@@ -1,0 +1,59 @@
+{
+  "values": [
+    "#c:foods/fruit/banana",
+    "#c:foods/fruit/strawberry",
+    "#c:foods/fruit/fig",
+    "#c:foods/fruit/lemon",
+    "#c:foods/fruit/lime",
+    "#c:foods/fruit/mangosteen",
+    "#c:foods/fruit/mulberry",
+    "#c:foods/fruit/orange",
+    "#c:foods/fruit/passion_fruit",
+    "#c:foods/fruit/pomegranate",
+    "#c:foods/berry",
+    "#c:foods/fruit/citrus",
+    "#c:foods/fruit/chorus",
+    "#c:foods/fruit/green_apple",
+    "#c:foods/fruit/yucca",
+    {
+      "id": "#c:black_grapes",
+      "required": false
+    },
+    {
+      "id": "#c:green_grapes",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:mendosteen_pod",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:bombegranate_pod",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:frostaya_pod",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:bastion_pod",
+      "required": false
+    },
+    {
+      "id": "endergetic:bolloom_fruit",
+      "required": false
+    },
+    {
+      "id": "phantasm:oblifruit",
+      "required": false
+    },
+    {
+      "id": "undergarden:droopvine_item",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:flashpine_pod",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "farmersdelight:pie_crust"
+    },
+    "b": {
+      "item": "minecraft:brown_mushroom"
+    },
+    "c": {
+      "tag": "c:foods/cheese"
+    },
+    "e": {
+      "tag": "c:eggs"
+    },
+    "l": {
+      "tag": "c:crops/cabbage"
+    },
+    "m": {
+      "tag": "c:buckets/milk"
+    }
+  },
+  "pattern": [
+    "blb",
+    "mcm",
+    "eCe"
+  ],
+  "result": {
+    "id": "brewinandchewin:quiche"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "brewinandchewin:quiche"
+    }
+  ]
+}

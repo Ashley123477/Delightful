@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.common.item.knife.compat.undergarden;
 
+import java.util.List;
+
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
@@ -9,14 +11,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import java.util.List;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 public class FroststeelKnifeItem extends DKnifeItem {
 	public FroststeelKnifeItem(Properties properties) {
 		super(DelightfulItemTags.ingot("froststeel"), DelightfulTiers.FROSTSTEEL, properties, Modid.UG);
-		MinecraftForge.EVENT_BUS.addListener(this::onHurt);
+		NeoForge.EVENT_BUS.addListener(this::onHurt);
 	}
 
 	@Override
@@ -29,7 +30,7 @@ public class FroststeelKnifeItem extends DKnifeItem {
 		return List.of(Component.translatable("tooltip.froststeel_sword").withStyle(ChatFormatting.AQUA));
 	}
 
-	private void onHurt(LivingHurtEvent e) {
+	private void onHurt(LivingIncomingDamageEvent e) {
 		if (
 			this.enabled() &&
 			e.getSource().getEntity() instanceof Player player &&

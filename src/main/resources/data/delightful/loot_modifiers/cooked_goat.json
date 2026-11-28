@@ -6,13 +6,18 @@
       "item": "cooked_goat"
     },
     {
-      "condition": "forge:loot_table_id",
+      "condition": "neoforge:loot_table_id",
       "loot_table_id": "minecraft:entities/goat"
     },
     {
-      "chance": 1.0,
-      "condition": "minecraft:random_chance_with_looting",
-      "looting_multiplier": 0.1
+      "condition": "minecraft:random_chance_with_enchanted_bonus",
+      "unenchanted_chance": 1.0,
+      "enchanted_chance": {
+        "type": "minecraft:linear",
+        "base": 1.1,
+        "per_level_above_first": 0.1
+      },
+      "enchantment": "minecraft:looting"
     },
     {
       "condition": "minecraft:entity_properties",

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/banana",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/banana",
+      "required": false
+    },
+    {
+      "id": "neapolitan:banana",
+      "required": false
+    }
+  ]
+}

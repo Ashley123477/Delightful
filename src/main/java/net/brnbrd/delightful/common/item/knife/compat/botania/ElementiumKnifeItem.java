@@ -4,6 +4,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.brnbrd.delightful.compat.botania.BotaniaCompat;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
+import net.minecraft.core.Holder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -26,11 +27,11 @@ public class ElementiumKnifeItem extends ManasteelKnifeItem {
 
 	@NotNull
 	@Override
-	public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(@NotNull EquipmentSlot slot) {
+	public Multimap<Holder<Attribute>, AttributeModifier> getDefaultAttributeModifiers(@NotNull EquipmentSlot slot) {
 		var ret = super.getDefaultAttributeModifiers(slot);
 		if (enabled() && slot == EquipmentSlot.MAINHAND) {
 			ret = HashMultimap.create(ret);
-			BotaniaCompat.handlePixies(ret, slot);
+			BotaniaCompat.handlePixies(ret);
 		}
 		return ret;
 	}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:foods/fruit/passion_fruit"
+    },
+    "X": {
+      "tag": "c:eggs"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "atmospheric:passion_fruit_tart"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "atmospheric:passion_fruit_tart"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "delightful:enabled",
+        "value": "passion_fruit_tart_slice"
+      }
+    }
+  ]
+}

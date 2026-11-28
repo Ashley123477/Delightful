@@ -1,51 +1,21 @@
 package net.brnbrd.delightful.common.crafting;
 
-import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.brnbrd.delightful.Util;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
-public class EnabledCondition implements ICondition {
-	private static final ResourceLocation NAME = Util.delight("enabled");
-	private final String value;
-
-	public EnabledCondition(String value) {
-		this.value = value;
-	}
-
-	@Override
-	public ResourceLocation getID() {
-		return NAME;
-	}
+public record EnabledCondition(String value) implements ICondition {
+	public static final MapCodec<EnabledCondition> CODEC = Codec.STRING.fieldOf("value")
+		.xmap(EnabledCondition::new, EnabledCondition::value);
 
 	@Override
 	public boolean test(IContext context) {
-		return Util.configEnabled(this.value);
+		return Util.configEnabled(value);
 	}
 
 	@Override
-	public String toString() {
-		return "enabled(\"" + this.value + "\")";
-	}
-
-	public static class Serializer implements IConditionSerializer<EnabledCondition> {
-		public static final EnabledCondition.Serializer INSTANCE = new EnabledCondition.Serializer();
-
-		@Override
-		public void write(JsonObject json, EnabledCondition condition) {
-			json.addProperty("value", condition.value);
-		}
-
-		@Override
-		public EnabledCondition read(JsonObject json) {
-			return new EnabledCondition(GsonHelper.getAsString(json, "value"));
-		}
-
-		@Override
-		public ResourceLocation getID() {
-			return EnabledCondition.NAME;
-		}
+	public MapCodec<? extends ICondition> codec() {
+		return CODEC;
 	}
 }

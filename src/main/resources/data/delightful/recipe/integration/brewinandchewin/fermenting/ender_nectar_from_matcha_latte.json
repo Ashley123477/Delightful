@@ -1,0 +1,52 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "tag": "c:foods/fruit"
+    },
+    [
+      {
+        "item": "minecraft:warped_fungus"
+      },
+      {
+        "item": "minecraft:warped_roots"
+      }
+    ]
+  ],
+  "result": {
+    "id": "delightful:ender_nectar",
+    "amount": 1000
+  },
+  "temperature": 4,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "matcha_latte"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "ender_nectar"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ],
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "delightful:matcha_latte"
+    },
+    "unit": "millibuckets"
+  },
+  "fermenting_time": 12000,
+  "category": "drinks",
+  "unit": "millibuckets"
+}

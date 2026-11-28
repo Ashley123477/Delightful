@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "tag": "c:crops/wheat"
+    },
+    "O": {
+      "item": "farmersdelight:pie_crust"
+    },
+    "a": {
+      "tag": "c:foods/fruit/raspberries"
+    },
+    "e": {
+      "tag": "c:eggs"
+    },
+    "x": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    "###",
+    "aaa",
+    "xOe"
+  ],
+  "result": {
+    "id": "wildberries:raspberry_pie"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "wildberries:raspberry_pie"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/cranberries",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/cranberries",
+      "required": false
+    },
+    {
+      "id": "wildberries:cranberries",
+      "required": false
+    }
+  ]
+}

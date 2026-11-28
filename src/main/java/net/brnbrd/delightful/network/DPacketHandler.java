@@ -1,50 +1,44 @@
 package net.brnbrd.delightful.network;
 
 import net.brnbrd.delightful.Util;
-import net.brnbrd.delightful.compat.botania.BotaniaLCP;
+import net.brnbrd.delightful.common.item.knife.compat.botania.TerraKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
-import net.minecraft.server.MinecraftServer;
+import net.brnbrd.delightful.compat.botania.BotaniaCompat;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.simple.SimpleChannel;
-import java.util.Objects;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.HandlerThread;
 
 public class DPacketHandler {
-	private static final String PROTOCOL_VERSION = "1";
-	public static final SimpleChannel INSTANCE = NetworkRegistry.newSimpleChannel(
-			Util.delight("main"),
-			() -> PROTOCOL_VERSION,
-			PROTOCOL_VERSION::equals,
-			PROTOCOL_VERSION::equals
-	);
+	public record LeftClick() implements CustomPacketPayload {
+		public static final LeftClick INSTANCE = new LeftClick();
+		public static final Type<LeftClick> TYPE = new Type<>(Util.delight("terra_knife_left_click"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, LeftClick> CODEC = StreamCodec.unit(INSTANCE);
 
-	public static void init() {
-		// Serverbound
-		if (Modid.BTA.loaded()) {
-			INSTANCE.registerMessage(0, BotaniaLCP.class, BotaniaLCP::encode, BotaniaLCP::decode,
-					makeServerBoundHandler(BotaniaLCP::handle));
+		@Override
+		public Type<LeftClick> type() {
+			return TYPE;
 		}
 	}
 
-	private static <T> BiConsumer<T, Supplier<NetworkEvent.Context>> makeServerBoundHandler(TriConsumer<T, MinecraftServer, ServerPlayer> handler) {
-		return (m, ctx) -> {
-			handler.accept(m, Objects.requireNonNull(ctx.get().getSender()).getServer(), ctx.get().getSender());
-			ctx.get().setPacketHandled(true);
-		};
+	public static void register(RegisterPayloadHandlersEvent event) {
+		if (Modid.BTA.loaded() && BotaniaCompat.available()) {
+			event.registrar("1").executesOn(HandlerThread.NETWORK).playToServer(LeftClick.TYPE, LeftClick.CODEC, (payload, context) -> {
+				ServerPlayer player = (ServerPlayer) context.player();
+				// Read before the swing packet resets the cooldown.
+				float strength = player.getAttackStrengthScale(0F);
+				context.enqueueWork(() -> {
+					var stack = player.getMainHandItem();
+					if (stack.getItem() instanceof TerraKnifeItem knife) knife.handle(player, stack, strength);
+				});
+			});
+		}
 	}
 
-	private static <T> BiConsumer<T, Supplier<NetworkEvent.Context>> makeClientBoundHandler(Consumer<T> consumer) {
-		return (m, ctx) -> {
-			consumer.accept(m);
-			ctx.get().setPacketHandled(true);
-		};
-	}
-
-	interface TriConsumer<T, U, R> {
-		void accept(T var1, U var2, R var3);
+	public static void sendLeftClick() {
+		PacketDistributor.sendToServer(LeftClick.INSTANCE);
 	}
 }

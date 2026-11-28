@@ -6,6 +6,7 @@ import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -35,7 +36,7 @@ public class SteeleafKnifeItem extends DKnifeItem {
 	}
 
 	@Override
-	public @NotNull ItemStack getCreativeItem() {
-		return Util.enchant(super.getCreativeItem(), Enchantments.SMITE, 2);
+	public @NotNull ItemStack getCreativeItem(HolderLookup.Provider lookup) {
+		return Util.enchant(super.getCreativeItem(lookup), lookup, Enchantments.SMITE, 2);
 	}
 }

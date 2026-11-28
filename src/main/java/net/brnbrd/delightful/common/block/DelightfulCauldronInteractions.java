@@ -1,15 +1,13 @@
 package net.brnbrd.delightful.common.block;
 
-import com.teamabnormals.blueprint.core.api.BlueprintCauldronInteraction;
 import com.teamabnormals.neapolitan.core.other.NeapolitanCauldronInteractions;
-import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulItems;
 import net.minecraft.core.cauldron.CauldronInteraction;
 
 public class DelightfulCauldronInteractions {
-	public static BlueprintCauldronInteraction MATCHA_MILKSHAKE = BlueprintCauldronInteraction.register(Util.delight("matcha_milkshake"), CauldronInteraction.newInteractionMap());
-	public static BlueprintCauldronInteraction SALMONBERRY_MILKSHAKE = BlueprintCauldronInteraction.register(Util.delight("salmonberry_milkshake"), CauldronInteraction.newInteractionMap());
-	public static BlueprintCauldronInteraction SOURCE_BERRY_MILKSHAKE = BlueprintCauldronInteraction.register(Util.delight("source_berry_milkshake"), CauldronInteraction.newInteractionMap());
+	public static CauldronInteraction.InteractionMap MATCHA_MILKSHAKE = CauldronInteraction.newInteractionMap("delightful:matcha_milkshake");
+	public static CauldronInteraction.InteractionMap SALMONBERRY_MILKSHAKE = CauldronInteraction.newInteractionMap("delightful:salmonberry_milkshake");
+	public static CauldronInteraction.InteractionMap SOURCE_BERRY_MILKSHAKE = CauldronInteraction.newInteractionMap("delightful:source_berry_milkshake");
 
 	public static void registerCauldronInteractions() {
 		NeapolitanCauldronInteractions.addMilkshakeInteractions(DelightfulItems.MATCHA_MILKSHAKE.get(), DelightfulBlocks.MATCHA_MILKSHAKE_CAULDRON.get(), DelightfulItems.MATCHA_ICE_CREAM.get(), MATCHA_MILKSHAKE.map());

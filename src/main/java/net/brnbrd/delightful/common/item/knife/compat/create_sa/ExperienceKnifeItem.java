@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.common.item.knife.compat.create_sa;
 
+import java.util.List;
+
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
@@ -15,7 +17,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import java.util.List;
 
 public class ExperienceKnifeItem extends DKnifeItem {
 	public ExperienceKnifeItem(Properties properties) {

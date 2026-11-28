@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.common.item.knife.compat.seeds;
 
+import java.util.List;
+
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
@@ -8,7 +10,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import java.util.List;
 
 public class LeafKnifeItem extends DKnifeItem {
 	public LeafKnifeItem(Properties properties) {

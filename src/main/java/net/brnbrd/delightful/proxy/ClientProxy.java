@@ -2,22 +2,22 @@ package net.brnbrd.delightful.proxy;
 
 import net.brnbrd.delightful.compat.AppleSkinEventHandler;
 import net.brnbrd.delightful.compat.Modid;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 public class ClientProxy extends CommonProxy {
 	@Override
-	public void start() {
-		super.start();
-		FMLJavaModLoadingContext.get().getModEventBus().register(this);
+	public void start(IEventBus modBus) {
+		super.start(modBus);
+		modBus.register(this);
 	}
 
 	@SubscribeEvent
 	public void setupClient(FMLClientSetupEvent e) {
 		if (Modid.AS.loaded()) {
-			MinecraftForge.EVENT_BUS.register(new AppleSkinEventHandler());
+			NeoForge.EVENT_BUS.register(new AppleSkinEventHandler());
 		}
 	}
 }

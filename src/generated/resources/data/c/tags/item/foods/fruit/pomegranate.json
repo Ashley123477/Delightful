@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/pomegranate",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/pomegranate",
+      "required": false
+    }
+  ]
+}

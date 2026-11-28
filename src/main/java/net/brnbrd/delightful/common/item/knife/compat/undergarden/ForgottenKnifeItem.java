@@ -1,32 +1,33 @@
 package net.brnbrd.delightful.common.item.knife.compat.undergarden;
 
+import java.util.List;
+
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.IForgeRegistry;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
 
 public class ForgottenKnifeItem extends DKnifeItem {
 
 	public ForgottenKnifeItem(Properties properties) {
 		super(DelightfulItemTags.ingot("forgotten_metal"), DelightfulTiers.FORGOTTEN, properties, Modid.UG);
-		MinecraftForge.EVENT_BUS.addListener(this::onHurt);
-		MinecraftForge.EVENT_BUS.addListener(this::onDig);
+		NeoForge.EVENT_BUS.addListener(this::onHurt);
+		NeoForge.EVENT_BUS.addListener(this::onDig);
 	}
 
 	@Override
@@ -50,13 +51,13 @@ public class ForgottenKnifeItem extends DKnifeItem {
 		return RecipeType.SMITHING;
 	}
 
-	void onHurt(LivingHurtEvent e) {
+	void onHurt(LivingIncomingDamageEvent e) {
 		if (
 			this.enabled() &&
 			e.getSource().getEntity() instanceof Player player &&
 			player.getMainHandItem().is(this) &&
-			ForgeRegistries.ENTITY_TYPES.getKey(e.getEntity().getType()).getNamespace().equals(Modid.UG) &&
-			e.getEntity().canChangeDimensions()
+			BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).getNamespace().equals(Modid.UG.get()) &&
+			e.getEntity().canChangeDimensions(e.getEntity().level(), e.getEntity().level())
 		) {
 			e.setAmount(e.getAmount() * 1.5F);
 		}
@@ -64,12 +65,12 @@ public class ForgottenKnifeItem extends DKnifeItem {
 
 	void onDig(PlayerEvent.BreakSpeed e) {
 		BlockState state = e.getState();
-		IForgeRegistry<Block> blocks = ForgeRegistries.BLOCKS;
+		Registry<Block> blocks = BuiltInRegistries.BLOCK;
 		if (
 			this.enabled() &&
 			e.getEntity().getMainHandItem().is(this) &&
 			state != null &&
-			Util.nameSpace(state.getBlock()).equals(Modid.UG)
+			Util.nameSpace(state.getBlock()).equals(Modid.UG.get())
 		) {
 			e.setNewSpeed(e.getOriginalSpeed() * 1.5F);
 		}

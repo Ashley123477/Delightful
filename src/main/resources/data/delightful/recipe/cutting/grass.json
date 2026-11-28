@@ -1,0 +1,26 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:short_grass"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "minecraft:wheat_seeds"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "farmersdelight:straw"
+      },
+      "chance": 0.2
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  }
+}

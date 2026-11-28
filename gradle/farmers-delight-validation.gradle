@@ -1,0 +1,54 @@
+// Test-only snapshots of the actual FD dependency and every effective recipe.
+def auditDirectory = layout.buildDirectory.dir('generated/recipeAudit')
+def farmersDelightJar = providers.provider {
+    configurations.compileClasspath.files.find { it.name.startsWith('farmers-delight-') && it.name.endsWith('.jar') }
+}
+def audit = tasks.register('generateRecipeAuditInputs') {
+    inputs.file(farmersDelightJar)
+    inputs.files(fileTree('src/main/resources/data'), fileTree('src/generated/resources/data'))
+    outputs.dir(auditDirectory)
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        def original = [:]
+        def tags = [:]
+        def production = [:]
+        new java.util.zip.ZipFile(farmersDelightJar.get()).withCloseable { zip ->
+            zip.entries().each { entry ->
+                def recipe = entry.name =~ /^data\/farmersdelight\/recipe\/(.+)\.json$/
+                def tag = entry.name =~ /^data\/([^\/]+)\/tags\/item\/(.+)\.json$/
+                if (recipe.matches()) original["farmersdelight:${recipe[0][1]}"] = parser.parse(zip.getInputStream(entry))
+                if (tag.matches()) tags["${tag[0][1]}:${tag[0][2]}"] = parser.parse(zip.getInputStream(entry))
+            }
+        }
+        ['src/main/resources', 'src/generated/resources'].each { source ->
+            def root = file(source)
+            fileTree(new File(root, 'data')).matching { include '**/recipe/**/*.json' }.each { resource ->
+                def relative = root.toPath().relativize(resource.toPath()).toString().replace('\\', '/')
+                def match = relative =~ /^data\/([^\/]+)\/recipe\/(.+)\.json$/
+                if (match.matches()) production["${match[0][1]}:${match[0][2]}"] = parser.parse(resource)
+            }
+        }
+        def output = new File(auditDirectory.get().asFile, 'recipe-audit-inputs.json')
+        output.parentFile.mkdirs()
+        output.setText(groovy.json.JsonOutput.toJson([original: original, tags: tags, production: production]), 'UTF-8')
+    }
+}
+sourceSets.gameTest.resources.srcDir(auditDirectory)
+tasks.named('processGameTestResources') { dependsOn audit }
+
+if (providers.gradleProperty('fdSubstitutionTest').isPresent()) {
+    sourceSets.gameTest.resources.srcDir('src/recipeSubstitutionTest/resources')
+    neoForge.runs.gameTestServer {
+        gameDirectory = file('run/fd-recipe-substitutions')
+        systemProperty 'delightful.fdSubstitutionTest', 'true'
+    }
+}
+
+if (providers.gradleProperty('hearthHarvestTest').isPresent()) {
+    dependencies {
+        localRuntime files('validation/mods/hearthandharvest-1.21.1-1.4.1.jar')
+    }
+    neoForge.runs.gameTestServer {
+        gameDirectory = file('run/hearth-harvest-recipes')
+    }
+}

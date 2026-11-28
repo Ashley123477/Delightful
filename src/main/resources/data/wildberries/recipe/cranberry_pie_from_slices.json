@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "wildberries:cranberry_pie_slice"
+    },
+    {
+      "item": "wildberries:cranberry_pie_slice"
+    },
+    {
+      "item": "wildberries:cranberry_pie_slice"
+    },
+    {
+      "item": "wildberries:cranberry_pie_slice"
+    }
+  ],
+  "result": {
+    "id": "wildberries:cranberry_pie"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "wildberries:cranberry_pie"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "wildberries:cranberry_pie_slice"
+    }
+  ]
+}

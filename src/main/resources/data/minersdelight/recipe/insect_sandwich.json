@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "tag": "minersdelight:cooked_insect_meat"
+    },
+    [
+      {
+        "tag": "c:mushrooms"
+      },
+      {
+        "tag": "c:vegetables/cave_carrot"
+      }
+    ]
+  ],
+  "result": {
+    "id": "minersdelight:insect_sandwich"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minersdelight:insect_sandwich"
+    }
+  ]
+}

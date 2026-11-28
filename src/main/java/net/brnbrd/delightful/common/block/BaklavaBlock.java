@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.common.block;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
@@ -9,7 +11,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.block.PieBlock;
-import java.util.function.Supplier;
 
 public class BaklavaBlock extends PieBlock {
 	private static final VoxelShape BAKLAVA_SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 5.0, 15.0);

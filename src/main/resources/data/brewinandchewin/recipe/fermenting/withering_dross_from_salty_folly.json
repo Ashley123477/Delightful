@@ -1,0 +1,39 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "item": "minecraft:wither_rose"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "tag": "c:bones"
+    }
+  ],
+  "result": {
+    "id": "brewinandchewin:withering_dross",
+    "amount": 1000
+  },
+  "temperature": 5,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "brewinandchewin:withering_dross"
+    }
+  ],
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "brewinandchewin:salty_folly"
+    },
+    "unit": "millibuckets"
+  },
+  "fermenting_time": 9600,
+  "category": "drinks",
+  "unit": "millibuckets"
+}

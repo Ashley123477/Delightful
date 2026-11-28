@@ -1,0 +1,18 @@
+{
+  "type": "aether:repairing",
+  "group": "altar_sword_repair",
+  "ingredient": {
+    "item": "delightful:zanite_knife"
+  },
+  "repairTime": 750,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "zanite_knife"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ]
+}

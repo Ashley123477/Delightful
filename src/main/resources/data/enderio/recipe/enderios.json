@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "tag": "c:crops/wheat"
+    },
+    [
+      {
+        "tag": "c:foods/berry"
+      },
+      {
+        "tag": "c:foods/fruit/banana"
+      }
+    ],
+    {
+      "tag": "c:dusts/ender_pearl"
+    }
+  ],
+  "result": {
+    "id": "enderio:enderios"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "enderio:enderios"
+    }
+  ]
+}

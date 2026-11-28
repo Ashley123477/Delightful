@@ -1,183 +1,214 @@
-buildscript {
-    repositories {
-        maven { url = 'https://files.minecraftforge.net' }
-        maven { url = 'https://maven.parchmentmc.org' }
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        maven { url = 'https://maven.ryanliptak.com/' }
-        mavenCentral()
-    }
-    dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath group: 'org.spongepowered', name: 'mixingradle', version: '0.7-SNAPSHOT'
-        classpath 'org.parchmentmc:librarian:1.+'
-    }
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'idea'
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
 
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'org.parchmentmc.librarian.forgegradle'
-apply plugin: 'eclipse'
-apply plugin: 'idea'
-apply plugin: 'maven-publish'
-apply plugin: "org.spongepowered.mixin"
-
-mixin {
-    add sourceSets.main, "delightful.refmap.json"
-}
-
-version = "${mc_version}-${mod_version}"
+version = "${minecraft_version}-${mod_version}"
 group = 'net.brnbrd.delightful'
-archivesBaseName = 'Delightful'
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-minecraft {
-    mappings channel: 'parchment', version: "${parchment_version}-${mc_version}"
-
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
-
-    runs {
-        client {
-            workingDirectory project.file('run')
-            arg '-mixin.config=delightful.mixins.json'
-
-            // Recommended logging data for a userdev environment
-            property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
-
-            // Recommended logging level for the console
-            property 'forge.logging.console.level', 'debug'
-
-            mods {
-                delightful {
-                    source sourceSets.main
-                }
-            }
-        }
-        server {
-            workingDirectory project.file('run')
-            arg "-mixin.config=delightful.mixins.json"
-
-            // Recommended logging data for a userdev environment
-            property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
-
-            // Recommended logging level for the console
-            property 'forge.logging.console.level', 'debug'
-
-            mods {
-                delightful {
-                    source sourceSets.main
-                }
-            }
-        }
-        data {
-            workingDirectory project.file('run')
-
-            // Recommended logging data for a userdev environment
-            property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
-
-            // Recommended logging level for the console
-            property 'forge.logging.console.level', 'debug'
-
-            args '--mod', 'delightful', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/'), '--existing-mod', 'farmersdelight', '--existing-mod', 'undergarden'
-
-            environment 'target', 'fmluserdevdata'
-
-            mods {
-                delightful {
-                    source sourceSets.main
-                }
-            }
-        }
-    }
-}
+base.archivesName = 'Delightful'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
-    maven {
-        url "https://cursemaven.com"
-        content {
-            includeGroup "curse.maven"
-        }
+    mavenCentral()
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://api.modrinth.com/maven' }
+    exclusiveContent {
+        forRepository { maven { url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
     }
-    maven {
-        url = "https://maven.blamejared.com/"
-    }
-    maven {
-        url = "https://maven.tterrag.com/"
-    }
-    maven { url "https://maven.ryanliptak.com/" }
 }
 
 sourceSets.main.resources {
-    exclude(".cache")
-    srcDirs += 'src/generated/resources'
+    srcDir 'src/generated/resources'
+    exclude '**/.cache/**', '**/*.bbmodel'
+}
+
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+configurations {
+    gameTestImplementation.extendsFrom implementation
+    gameTestCompileOnly.extendsFrom compileOnly
+    gameTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+}
+
+neoForge {
+    version = project.neo_version
+    runs {
+        client {
+            client()
+            if (providers.gradleProperty('conditionClient').isPresent()) {
+                systemProperty 'delightful.conditionClient', 'true'
+                gameDirectory = file('run/conditions-client')
+            }
+            if (providers.gradleProperty('clientSmoke').isPresent()) {
+                systemProperty 'delightful.clientSmoke', 'true'
+                gameDirectory = file('run/client-smoke')
+            }
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file(providers.gradleProperty('compatTest').isPresent() ? 'run/gametest-compat' : 'run/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', providers.gradleProperty('recipeTagTest').isPresent() ? 'delightful_recipe_tags' : 'delightful,delightful_recipe_tags'
+            if (providers.gradleProperty('recipeTagTest').isPresent()) {
+                gameDirectory = file(providers.gradleProperty('compatTest').isPresent() ? 'run/recipe-tags-compat' : 'run/recipe-tags-base')
+            }
+            if (providers.gradleProperty('conditionTest').isPresent()) {
+                gameDirectory = file(providers.gradleProperty('quarkTest').isPresent() ? 'run/conditions-quark' : 'run/conditions-absent')
+            }
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', 'delightful', '--all', '--output', file('src/generated/resources').absolutePath, '--existing', file('src/main/resources').absolutePath, '--existing-mod', 'farmersdelight', '--existing-mod', 'undergarden'
+        }
+    }
+    mods {
+        delightful {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gameTest
+        }
+    }
+}
+
+if (providers.gradleProperty('quarkTest').isPresent()) {
+    dependencies {
+        localRuntime files('validation/mods/Quark-4.1-486.jar', 'validation/mods/Zeta-1.1-40.jar',
+            'validation/mods/supplementaries-1.21.1-3.9.9-neoforge.jar', 'validation/mods/moonlight-1.21.1-3.7.0-neoforge.jar')
+    }
+}
+
+if (providers.gradleProperty('foodTagTest').isPresent()) {
+    dependencies {
+        localRuntime files('validation/mods/culturaldelights-1.21.1-0.18.1.jar', 'validation/mods/cookscollection-0.6.1.jar',
+            'validation/mods/croptopia-neoforge-1.21.1-4.2.4.jar', 'validation/mods/EpheroLib-1.21.1-NEO-FORGE-1.2.0.jar')
+    }
+}
+
+if (providers.gradleProperty('fruitTagTest').isPresent()) {
+    dependencies {
+        localRuntime files('validation/mods/atmospheric-1.21.1-7.0.1.jar')
+        localRuntime 'maven.modrinth:blueprint:FHOjk8Ez'
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${mc_version}-${forge_version}"
-
-    implementation fg.deobf("curse.maven:farmers-delight-398521:${farmers_delight_version}")
-    compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${jei_version}")
-    compileOnly fg.deobf("mezz.jei:jei-${mc_version}-forge-api:${jei_version}")
-    runtimeOnly fg.deobf("mezz.jei:jei-${mc_version}-forge:${jei_version}")
-    compileOnly fg.deobf("vazkii.botania:Botania:${botania_version}")
-    compileOnly fg.deobf("curse.maven:miners-delight-plus-689630:${miners_delight_version}")
-    implementation fg.deobf("curse.maven:jade-324717:${jade_version}")
-    implementation fg.deobf("curse.maven:brewin-and-chewin-637808:${brewin_and_chewin_version}")
-    implementation fg.deobf("curse.maven:let-fish-love-941186:${let_fish_love_version}")
-    compileOnly fg.deobf("curse.maven:spirit-495509:${spirit_version}")
-    compileOnly fg.deobf("curse.maven:aether-255308:${aether_version}")
-    compileOnly fg.deobf("curse.maven:aether-redux-867237:${aether_redux_version}")
-    compileOnly fg.deobf("curse.maven:deep-aether-852465:${deep_aether_version}")
-    implementation fg.deobf("curse.maven:the-undergarden-379849:${undergarden_version}")
-    implementation fg.deobf("curse.maven:blueprint-382216:${blueprint_version}")
-    compileOnly fg.deobf("curse.maven:neapolitan-382016:${neapolitan_version}")
-    compileOnly fg.deobf("squeek.appleskin:appleskin-forge:${appleskin_version}:api")
-    runtimeOnly fg.deobf("squeek.appleskin:appleskin-forge:${appleskin_version}")
-    runtimeOnly fg.deobf("curse.maven:collectors-reap-807101:${collectors_reap_version}")
-
-    // Mixin
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixin_extras_version}"))
-    implementation(jarJar("io.github.llamalad7:mixinextras-forge:${mixin_extras_version}")) {
-        jarJar.ranged(it, "[${mixin_extras_version},)")
-    }
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly('vazkii.botania:botania-neoforge-1.21.1:457-20260922.100929-7') { transitive = false }
+    // Botania Revived (VelronDevs' NeoForge port): same 'botania' mod id, but its classes are under velrondevs.botania
+    compileOnly('curse.maven:botania-revived-1725641:9695259') { transitive = false }
+    implementation 'maven.modrinth:farmers-delight:XTVZDOol'
+    compileOnly 'maven.modrinth:jei:Tn0dgwL0'
+    compileOnly 'maven.modrinth:jade:eYz2YBGT'
+    compileOnly 'maven.modrinth:appleskin:uAKA6Laj'
+    compileOnly 'maven.modrinth:aether:K5X5qMwG'
+    compileOnly 'maven.modrinth:deep-aether:MSW5emg8'
+    compileOnly 'maven.modrinth:the-undergarden:sY4KZ9q3'
+    compileOnly 'maven.modrinth:blueprint:FHOjk8Ez'
+    compileOnly 'maven.modrinth:neapolitan:RQ5qgaUC'
+    compileOnly 'maven.modrinth:brewin-and-chewin:MbcR48Ou'
+    compileOnly 'maven.modrinth:miners-delight:YUHbwbgQ'
+    localRuntime 'maven.modrinth:jei:Tn0dgwL0'
 }
 
-jarJar.enable()
+if (providers.gradleProperty('botaniaRevivedTest').isPresent()) {
+    dependencies {
+        localRuntime('curse.maven:botania-revived-1725641:9695259') { transitive = false }
+        localRuntime 'vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE'
+        localRuntime 'maven.modrinth:curios:yohfFbgD'
+    }
+} else if (providers.gradleProperty('botaniaTest').isPresent() || providers.gradleProperty('compatTest').isPresent()) {
+    dependencies {
+        localRuntime('vazkii.botania:botania-neoforge-1.21.1:457-20260922.100929-7') { transitive = false }
+        localRuntime 'vazkii.patchouli:Patchouli:1.21.1-92-NEOFORGE'
+        localRuntime 'maven.modrinth:curios:yohfFbgD'
+    }
+}
 
-tasks.jarJar.configure {
-    classifier ''
+if (providers.gradleProperty('compatTest').isPresent()) {
+    apply from: 'gradle/compatibility.gradle'
+}
+
+apply from: 'gradle/farmers-delight-validation.gradle'
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
 }
 
 jar {
-    manifest {
-        attributes([
-                "Specification-Title"     : "delightful",
-                "Specification-Vendor"    : "brnbrd",
-                "Specification-Version"   : "1",
-                "Implementation-Title"    : project.name,
-                "Implementation-Version"  : "${mod_version}",
-                "Implementation-Vendor"   : "brnbrd",
-                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                "MixinConfigs"            : "delightful.mixins.json"
-        ])
+    includeEmptyDirs = false
+    from('LICENSE')
+    manifest.attributes 'Implementation-Version': project.version
+}
+
+// Optional: set delightful_latest_build_dir in your user-level ~/.gradle/gradle.properties to copy
+// each built jar to that folder (older Delightful jars there are removed). Unset = no copy.
+tasks.named('build') {
+    doLast {
+        def latestBuildDir = providers.gradleProperty('delightful_latest_build_dir').getOrNull()
+        if (latestBuildDir == null) return
+        def destination = file(latestBuildDir)
+        def latestJar = tasks.named('jar', Jar).get().archiveFile.get().asFile
+        copy {
+            from latestJar
+            into destination
+        }
+        delete fileTree(destination) {
+            include "${base.archivesName.get()}-*.jar"
+            exclude latestJar.name
+        }
+        logger.lifecycle("Latest build copied to ${new File(destination, latestJar.name)}")
     }
 }
 
-jar.finalizedBy('reobfJar')
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            artifact jar
-        }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/mcmodsrepo"
-        }
-    }
+// CurseForge upload: set the CURSEFORGE_TOKEN environment variable, then run `./gradlew publishMods`.
+// Without the token it only does a dry run. Release type: -PreleaseType=release|beta|alpha (default release).
+// The changelog is the "**Delightful <version>**" section of changelog-neoforge.md, matching the earlier CurseForge files.
+def changelogFor = { String ver ->
+    def heading = { String line -> line.startsWith('**Delightful ') && line.trim().endsWith('**') }
+    def lines = file('changelog-neoforge.md').readLines('UTF-8')
+    def display = ver.replace('-', '\u2013')
+    def start = lines.findIndexOf { heading(it) && (it.trim() == "**Delightful ${ver}**" || it.trim() == "**Delightful ${display}**") }
+    if (start < 0) throw new GradleException("changelog-neoforge.md has no '**Delightful ${display}**' section; add one before publishing")
+    def end = (start + 1..<lines.size()).find { heading(lines[it]) } ?: lines.size()
+    return lines.subList(start, end).join(System.lineSeparator()).trim()
 }
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+publishMods {
+    file = jar.archiveFile
+    displayName = "Delightful-${project.version}"
+    version = project.version.toString()
+    changelog = providers.provider { changelogFor(project.version.toString()) }
+    def releaseType = providers.gradleProperty('releaseType').getOrElse('release')
+    type = releaseType == 'release' ? STABLE : releaseType == 'alpha' ? ALPHA : BETA
+    modLoaders.add('neoforge')
+    dryRun = providers.environmentVariable('CURSEFORGE_TOKEN').getOrNull() == null
+    curseforge {
+        projectId = '1725251'
+        accessToken = providers.environmentVariable('CURSEFORGE_TOKEN')
+        minecraftVersions.add(project.minecraft_version)
+        javaVersions.add(JavaVersion.VERSION_21)
+        client = true
+        server = true
+        changelogType = 'markdown'
+        requires('farmers-delight')
+    }
 }

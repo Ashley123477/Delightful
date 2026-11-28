@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:dusts/flour/wheat",
+    {
+      "id": "#c:dusts/flour/nut",
+      "required": false
+    }
+  ]
+}

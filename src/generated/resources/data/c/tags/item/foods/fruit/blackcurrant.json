@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/blackcurrant",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/blackcurrant",
+      "required": false
+    }
+  ]
+}

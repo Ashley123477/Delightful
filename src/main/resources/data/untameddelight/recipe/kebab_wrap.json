@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "item": "untameddelight:doner_kebab"
+    },
+    {
+      "tag": "c:foods/vegetable"
+    },
+    {
+      "tag": "c:crops/onion"
+    }
+  ],
+  "result": {
+    "id": "untameddelight:kebab_wrap"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "untameddelight:kebab_wrap"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:tortilla"
+    }
+  ]
+}

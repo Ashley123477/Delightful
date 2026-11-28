@@ -1,0 +1,23 @@
+{
+  "type": "ars_nouveau:imbuement",
+  "count": 1,
+  "input": {
+    "tag": "c:foods/fruit/pomegranate"
+  },
+  "output": "ars_nouveau:bombegranate_pod",
+  "pedestalItems": [],
+  "source": 500,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:foods/fruit/pomegranate"
+      }
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ars_nouveau:bombegranate_pod"
+    }
+  ]
+}

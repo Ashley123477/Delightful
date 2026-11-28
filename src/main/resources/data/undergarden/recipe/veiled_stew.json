@@ -1,0 +1,33 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "undergarden:veil_mushroom"
+    },
+    {
+      "item": "undergarden:veil_mushroom"
+    },
+    {
+      "item": "undergarden:veil_mushroom"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "undergarden:veiled_stew"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "undergarden:veiled_stew"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "undergarden:veil_mushroom"
+    }
+  ]
+}

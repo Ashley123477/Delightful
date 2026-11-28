@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "delightful:electrum_knife"
+  },
+  "result": {
+    "id": "thermal:electrum_nugget"
+  },
+  "experience": 0.1,
+  "cookingtime": 100,
+  "neoforge:conditions": [
+    {
+      "value": "electrum_knife",
+      "type": "delightful:enabled"
+    },
+    {
+      "item": "thermal:electrum_nugget",
+      "type": "neoforge:item_exists"
+    }
+  ]
+}

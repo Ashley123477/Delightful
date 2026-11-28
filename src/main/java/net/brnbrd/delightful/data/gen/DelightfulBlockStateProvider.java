@@ -1,30 +1,37 @@
 package net.brnbrd.delightful.data.gen;
 
+import java.util.Objects;
+
 import net.brnbrd.delightful.Delightful;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.block.*;
 import net.brnbrd.delightful.compat.Modid;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraftforge.client.model.generators.BlockStateProvider;
-import net.minecraftforge.client.model.generators.ConfiguredModel;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.CabinetBlock;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
-import java.util.Objects;
 
 public class DelightfulBlockStateProvider extends BlockStateProvider {
 	public DelightfulBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
 		super(output, Delightful.MODID, exFileHelper);
+		if (!Modid.UG.loaded()) {
+		// Undergarden textures may be absent during datagen.
+			exFileHelper.trackGenerated(Modid.UG.rl("block/gloomgourd_side"), PackType.CLIENT_RESOURCES, ".png", "textures");
+			exFileHelper.trackGenerated(Modid.UG.rl("block/gloomgourd_top"), PackType.CLIENT_RESOURCES, ".png", "textures");
+		}
 	}
 
 	@Override
@@ -38,15 +45,15 @@ public class DelightfulBlockStateProvider extends BlockStateProvider {
 				this.resourceBlock("cantaloupe_side_small"), this.resourceBlock("cantaloupe_top"));
 		this.miniBlock((MiniBlock) DelightfulBlocks.MINI_MELON.get(),
 				Modid.MC.rl("block/melon_side"), Modid.MC.rl("block/melon_top"));
-		this.slicedMiniMelonBlock((SlicedMiniMelonBlock) DelightfulBlocks.SLICED_MINI_MELON.get(),
+		this.slicedMiniBlock((SlicedMiniMelonBlock) DelightfulBlocks.SLICED_MINI_MELON.get(),
 				"melon", Modid.MC.rl("block/melon_side"), Modid.MC.rl("block/melon_top"));
-		this.slicedMiniMelonBlock((SlicedMiniMelonBlock) DelightfulBlocks.SLICED_CANTALOUPE.get(),
+		this.slicedMiniBlock((SlicedMiniMelonBlock) DelightfulBlocks.SLICED_CANTALOUPE.get(),
 				"cantaloupe", this.resourceBlock("cantaloupe_side_small"), this.resourceBlock("cantaloupe_top"));
-		this.bigSlicedBlock(DelightfulBlocks.SLICED_MELON.get(),
+		this.bigSlicedMelonBlock(DelightfulBlocks.SLICED_MELON.get(),
 				this.resourceBlock("melon_inside_rind"), Modid.MC.rl("block/melon_side"), Modid.MC.rl("block/melon_top"));
-		this.bigSlicedBlock(DelightfulBlocks.SLICED_PUMPKIN.get(),
+		this.bigSlicedMelonBlock(DelightfulBlocks.SLICED_PUMPKIN.get(),
 				this.resourceBlock("pumpkin_inside_rind"), Modid.MC.rl("block/pumpkin_side"), Modid.MC.rl("block/pumpkin_top"));
-		this.bigSlicedBlock(DelightfulBlocks.SLICED_GLOOMGOURD.get(),
+		this.bigSlicedMelonBlock(DelightfulBlocks.SLICED_GLOOMGOURD.get(),
 				this.resourceBlock("gloomgourd_inside_rind"), Modid.UG.rl("block/gloomgourd_side"), Modid.UG.rl("block/gloomgourd_top"));
 		this.pieBlock(DelightfulBlocks.SALMONBERRY_PIE);
 		this.pieBlock(DelightfulBlocks.SOURCE_BERRY_PIE);
@@ -192,9 +199,9 @@ public class DelightfulBlockStateProvider extends BlockStateProvider {
 		);
 	}
 
-	public void bigSlicedBlock(Block block, ResourceLocation inside, ResourceLocation side, ResourceLocation top) {
+	public void bigSlicedMelonBlock(Block block, ResourceLocation inside, ResourceLocation side, ResourceLocation top) {
 		if (block instanceof ISliceable slice) {
-			String name = Objects.requireNonNull(ForgeRegistries.BLOCKS.getKey(block)).getPath();
+			String name = Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(block)).getPath();
 			getVariantBuilder(block).forAllStates(state -> {
 						int bites = state.getValue(slice.getBitesProperty());
 						return ConfiguredModel.builder().modelFile(models().getBuilder(name + "_bite" + bites)
@@ -216,8 +223,8 @@ public class DelightfulBlockStateProvider extends BlockStateProvider {
 		}
 	}
 
-	public void slicedMiniMelonBlock(SlicedMiniMelonBlock block, String alias, ResourceLocation side, ResourceLocation top) {
-		String name = Objects.requireNonNull(ForgeRegistries.BLOCKS.getKey(block)).getPath();
+	public void slicedMiniBlock(SlicedMiniMelonBlock block, String alias, ResourceLocation side, ResourceLocation top) {
+		String name = Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(block)).getPath();
 		getVariantBuilder(block).forAllStates(state -> {
 					int bites = state.getValue(block.getBitesProperty());
 					return ConfiguredModel.builder().modelFile(models().getBuilder(name + "_bite" + bites)
@@ -258,7 +265,7 @@ public class DelightfulBlockStateProvider extends BlockStateProvider {
 	}
 
 	// Adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.19/src/main/java/vectorwing/farmersdelight/data/BlockStates.java
-	public void pieBlock(RegistryObject<? extends Block> block) {
+	public void pieBlock(DeferredHolder<? extends Block, ? extends Block> block) {
 		getVariantBuilder(block.get()).forAllStates(state -> {
 					int bites = state.getValue(PieBlock.BITES);
 					String name = Util.name(block);

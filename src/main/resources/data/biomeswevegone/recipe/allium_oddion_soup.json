@@ -1,0 +1,30 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "biomeswevegone:oddion_bulb"
+    },
+    {
+      "item": "biomeswevegone:oddion_bulb"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "biomeswevegone:allium_oddion_soup"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "biomeswevegone:allium_oddion_soup"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "biomeswevegone:oddion_bulb"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "cosmopolitan:llama_marshmallow"
+  },
+  "result": {
+    "id": "delightful:cooked_marshmallow_stick"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "cosmopolitan:llama_marshmallow"
+    }
+  ]
+}

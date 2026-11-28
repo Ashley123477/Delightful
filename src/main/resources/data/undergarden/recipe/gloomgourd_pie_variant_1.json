@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:crops/wheat"
+    },
+    "a": {
+      "item": "undergarden:gloomgourd"
+    },
+    "O": {
+      "item": "farmersdelight:pie_crust"
+    },
+    "m": {
+      "tag": "undergarden:mushrooms"
+    },
+    "g": {
+      "item": "undergarden:glitterkelp"
+    },
+    "x": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    "###",
+    "mag",
+    "xOx"
+  ],
+  "result": {
+    "id": "undergarden:gloomgourd_pie"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "gloomgourd_pie_slice"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "undergarden:gloomgourd_pie"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:item_exists",
+        "item": "undergardendelight:gloomgourd_slice"
+      }
+    }
+  ]
+}

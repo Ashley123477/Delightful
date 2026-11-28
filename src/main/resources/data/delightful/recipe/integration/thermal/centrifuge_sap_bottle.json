@@ -1,0 +1,30 @@
+{
+  "type": "thermal:centrifuge",
+  "ingredient": {
+    "item": "autumnity:sap_bottle"
+  },
+  "result": [
+    {
+      "id": "minecraft:glass_bottle"
+    },
+    {
+      "fluid": "thermal:sap",
+      "amount": 250
+    }
+  ],
+  "energy": 400,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "thermal:machine_centrifuge"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thermal_expansion"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "autumnity:sap_bottle"
+    }
+  ]
+}

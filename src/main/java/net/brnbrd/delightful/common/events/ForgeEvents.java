@@ -1,79 +1,46 @@
 package net.brnbrd.delightful.common.events;
 
-import net.brnbrd.delightful.Delightful;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.brnbrd.delightful.common.item.food.RockCandyItem;
+import java.util.List;
+import java.util.Objects;
+
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.block.DelightfulBlocks;
 import net.brnbrd.delightful.common.block.ISliceable;
-import net.brnbrd.delightful.common.fluid.DelightfulFluids;
 import net.brnbrd.delightful.common.item.DelightfulItems;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.compat.SOBCompat;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.village.WandererTradesEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.MissingMappingsEvent;
-import java.util.List;
-import java.util.Objects;
-import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.registry.ModItems;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
+import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class ForgeEvents {
-	private final ResourceLocation crystalline = Util.rl(Modid.EP, "crystalline_knife");
-	@SubscribeEvent
-	void onMissingMappings(MissingMappingsEvent e) {
-		// Item
-		for (var map : e.getMappings(Registries.ITEM, Delightful.MODID)) {
-			if (checkRoeMap(map)) {
-				map.remap(DelightfulItems.AGED_ROE.get());
-			} else if (map.getKey().getPath().equals("crystalline_knife") && Util.itemExists(crystalline)) {
-				map.remap(Util.item(crystalline));
-			} else if (map.getKey().getPath().equals("pumpkin_pie_slice")) {
-				map.remap(ModItems.PUMPKIN_PIE_SLICE.get());
-			}
-		}
-		// Block
-		for (var map : e.getMappings(Registries.BLOCK, Delightful.MODID)) {
-			if (map.getKey().getPath().equals("pumpkin_pie")) {
-				map.remap(ModBlocks.PUMPKIN_PIE.get());
-			}
-		}
-		// Fluid
-		e.getMappings(Registries.FLUID, Delightful.MODID).stream()
-			.filter(this::checkRoeMap)
-			.forEach(map -> map.remap(DelightfulFluids.AGED_ROE.get()));
-	}
-
-	private boolean checkRoeMap(final MissingMappingsEvent.Mapping<?> mapping) {
-		final String path = mapping.getKey().getPath();
-		return path.equals("aged_fish_roe") || path.equals("aged_prawn_roe");
-	}
-
 	@SubscribeEvent
 	void onEatEffectProvider(LivingEntityUseItemEvent.Finish e) {
-		if (e.getResult() != Event.Result.DENY) {
+		// Effects are applied on the server only, like vanilla food effects
+		if (!e.getItem().isEmpty() && !e.getEntity().level().isClientSide()) {
 			final ItemStack stack = e.getItem();
 			final LivingEntity entity = e.getEntity();
 			if (
@@ -100,29 +67,47 @@ public class ForgeEvents {
 	}
 
 	@SubscribeEvent
+	void onFeedRockCandy(PlayerInteractEvent.EntityInteract e) {
+		final ItemStack stack = e.getItemStack();
+		if (
+			stack.getItem() instanceof RockCandyItem candy &&
+			e.getTarget() instanceof LivingEntity target &&
+			candy.canFeed(stack, e.getEntity(), target)
+		) {
+			e.setCancellationResult(candy.feed(stack, e.getEntity(), target));
+			e.setCanceled(true);
+		}
+	}
+
+	@SubscribeEvent
 	void onWanderingTrader(WandererTradesEvent e) {
 		final List<VillagerTrades.ItemListing> trades = e.getGenericTrades();
 		if (Util.enabled(DelightfulItems.SALMONBERRIES) && Util.enabled(DelightfulItems.SALMONBERRY_PIPS)) {
-			trades.add((ent, r) -> new MerchantOffer(new ItemStack(Items.EMERALD, 2), Util.getStack(DelightfulItems.SALMONBERRY_PIPS), 5, 1, 1));
+			trades.add((ent, r) -> new MerchantOffer(new ItemCost(Items.EMERALD, 2), Util.getStack(DelightfulItems.SALMONBERRY_PIPS), 5, 1, 1));
 		}
 		if (Util.enabled(DelightfulItems.CANTALOUPE) && Util.enabled(DelightfulItems.CANTALOUPE_SLICE)) {
-			trades.add((ent, r) -> new MerchantOffer(new ItemStack(Items.EMERALD, 3), Util.getStack(DelightfulItems.CANTALOUPE_SLICE, 8), 5, 1, 1));
+			trades.add((ent, r) -> new MerchantOffer(new ItemCost(Items.EMERALD, 3), Util.getStack(DelightfulItems.CANTALOUPE_SLICE, 8), 5, 1, 1));
 		}
 		if (
 			Util.enabled(DelightfulItems.CANTALOUPE) &&
 			Util.enabled(DelightfulItems.STUFFED_CANTALOUPE_BLOCK) &&
 			Util.enabled(DelightfulItems.STUFFED_CANTALOUPE)
 		) {
-			trades.add((ent, r) -> new MerchantOffer(new ItemStack(Items.EMERALD, 5), Util.getStack(DelightfulItems.STUFFED_CANTALOUPE_BLOCK, 1), 3, 1, 1));
+			trades.add((ent, r) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), Util.getStack(DelightfulItems.STUFFED_CANTALOUPE_BLOCK, 1), 3, 1, 1));
 		}
 	}
 
-	// Crouch right-click slicing
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
-	void onInteract(PlayerInteractEvent.RightClickBlock e) {
+	// Run after RightClickBlock protection checks and other block-use handlers.
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	void onInteract(UseItemOnBlockEvent e) {
 		Level level = e.getLevel();
 		BlockPos pos = e.getPos();
-		if (e.getItemStack().is(ModTags.Items.KNIVES) && !e.getEntity().isCrouching()) {
+		Player player = e.getPlayer();
+		if (e.isCanceled() || e.getUsePhase() != UseItemOnBlockEvent.UsePhase.BLOCK
+			|| player == null || !Util.canSliceBlock(level, pos, player, e.getItemStack())) {
+			return;
+		}
+		if (e.getItemStack().is(ModTags.Items.KNIVES) && !player.isCrouching()) {
 			Block current = level.getBlockState(pos).getBlock();
 			Block newBlock;
 			if (current == Blocks.MELON) {
@@ -130,7 +115,7 @@ public class ForgeEvents {
 			} else if (current == Blocks.PUMPKIN) {
 				newBlock = DelightfulBlocks.SLICED_PUMPKIN.get();
 			} else if (
-				Objects.equals(ForgeRegistries.BLOCKS.getKey(current), Modid.UG.rl("carved_gloomgourd"))
+				Objects.equals(BuiltInRegistries.BLOCK.getKey(current), Modid.UG.rl("carved_gloomgourd"))
 			) {
 				newBlock = DelightfulBlocks.SLICED_GLOOMGOURD.get();
 			} else {
@@ -138,10 +123,9 @@ public class ForgeEvents {
 			}
 			if (newBlock instanceof ISliceable slice) {
 				boolean client = level.isClientSide();
-				e.setCancellationResult(InteractionResult.sidedSuccess(client));
-				e.setCanceled(true);
+				e.cancelWithResult(ItemInteractionResult.sidedSuccess(client));
 				if (!client) {
-					slice(newBlock.defaultBlockState(), slice.getSliceItem(), level, pos, e.getEntity(), e.getHand());
+					slice(newBlock.defaultBlockState(), slice.getSliceItem(), level, pos, player, e.getHand());
 				}
 			}
 		}
@@ -149,9 +133,9 @@ public class ForgeEvents {
 
 	// Replaces Block in world, drops Item, cancels interaction event
 	void slice(BlockState block, ItemStack slice, Level world, BlockPos pos, Player player, InteractionHand hand) {
-		world.setBlock(pos, block, 2);
+		if (!world.setBlock(pos, block, 3)) return;
 		Util.dropOrGive(slice, world, pos, player);
 		world.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 1F, 1F);
-		player.getItemInHand(hand).hurtAndBreak(1, player, onBroken -> {});
+		player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 	}
 }

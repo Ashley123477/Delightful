@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "tag": "c:crops/wheat"
+    },
+    "a": {
+      "tag": "c:foods/fruit/passion_fruit"
+    },
+    "O": {
+      "item": "farmersdelight:pie_crust"
+    },
+    "x": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    "###",
+    "aaa",
+    "xOx"
+  ],
+  "result": {
+    "count": 1,
+    "id": "atmospheric:passion_fruit_tart"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "atmospheric:passion_fruit_tart"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "passion_fruit_tart_slice"
+    }
+  ]
+}

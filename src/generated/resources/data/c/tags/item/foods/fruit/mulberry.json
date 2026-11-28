@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/mulberry",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/mulberry",
+      "required": false
+    },
+    {
+      "id": "upgrade_aquatic:mulberry",
+      "required": false
+    }
+  ]
+}

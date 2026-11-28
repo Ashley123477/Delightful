@@ -1,0 +1,18 @@
+{
+  "type": "aether:repairing",
+  "group": "altar_sword_repair",
+  "ingredient": {
+    "item": "delightful:gravitite_knife"
+  },
+  "repairTime": 1500,
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "gravitite_knife"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ]
+}

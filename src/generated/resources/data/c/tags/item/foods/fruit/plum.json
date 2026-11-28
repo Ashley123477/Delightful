@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/plum",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/plum",
+      "required": false
+    },
+    {
+      "id": "environmental:plum",
+      "required": false
+    }
+  ]
+}

@@ -31,7 +31,7 @@ public class ManasteelKnifeItem extends DKnifeItem {
 	}
 
 	@Override
-	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<T> onBroken) {
+	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
 		return (
 			this.enabled() ?
 				BotaniaCompat.damageItemIfPossible(stack, amount, entity, this.getManaPerDamage()) :

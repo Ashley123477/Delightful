@@ -1,16 +1,15 @@
 package net.brnbrd.delightful.common.loot;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.brnbrd.delightful.Util;
-import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import org.jetbrains.annotations.NotNull;
 
 public class LootItemEnabledCondition implements LootItemCondition {
+	public static final MapCodec<LootItemEnabledCondition> CODEC = Codec.STRING.fieldOf("item").xmap(LootItemEnabledCondition::new, condition -> condition.item);
 	final String item;
 
 	public LootItemEnabledCondition(String item) {
@@ -27,13 +26,4 @@ public class LootItemEnabledCondition implements LootItemCondition {
 		return Util.enabled(this.item);
 	}
 
-	public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<LootItemEnabledCondition> {
-		public void serialize(JsonObject object, LootItemEnabledCondition cond, @NotNull JsonSerializationContext context) {
-			object.addProperty("item", cond.item);
-		}
-
-		public @NotNull LootItemEnabledCondition deserialize(@NotNull JsonObject object, @NotNull JsonDeserializationContext context) {
-			return new LootItemEnabledCondition(GsonHelper.getAsString(object, "item"));
-		}
-	}
 }

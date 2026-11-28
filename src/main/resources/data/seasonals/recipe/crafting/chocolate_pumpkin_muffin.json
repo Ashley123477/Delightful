@@ -1,0 +1,35 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "tag": "c:chocolate"
+    },
+    {
+      "item": "seasonals:pumpkin_puree"
+    },
+    {
+      "tag": "c:foods/dough"
+    },
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "seasonals:chocolate_pumpkin_muffin"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "seasonals:chocolate_pumpkin_muffin"
+    }
+  ]
+}

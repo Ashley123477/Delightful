@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/kiwano",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/kiwano",
+      "required": false
+    },
+    {
+      "id": "nethers_exoticism:kiwano",
+      "required": false
+    }
+  ]
+}

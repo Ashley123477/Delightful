@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:buckets/water",
+    {
+      "id": "minersdelight:water_cup",
+      "required": false
+    }
+  ]
+}

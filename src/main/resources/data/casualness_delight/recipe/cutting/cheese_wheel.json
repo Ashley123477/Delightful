@@ -1,0 +1,35 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "casualness_delight:cheese_wheel"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 7,
+        "id": "casualness_delight:cheese_wheel_slice"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "casualness_delight:cheese_wheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "casualness_delight:cheese_wheel_slice"
+    }
+  ]
+}

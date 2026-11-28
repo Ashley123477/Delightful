@@ -1,6 +1,5 @@
 package net.brnbrd.delightful.common.item.knife.compat.botania;
 
-import net.brnbrd.delightful.common.item.knife.compat.botania.mythicbotany.AlfKnifeItem;
 import net.brnbrd.delightful.compat.botania.BotaniaCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -10,15 +9,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.jetbrains.annotations.NotNull;
 
 public class TerraKnifeItem extends ManasteelKnifeItem {
 	public TerraKnifeItem(Properties properties, TagKey<Item> tag, Tier tier) {
 		super(properties, tag, tier);
 		if (isLoaded()) {
-			MinecraftForge.EVENT_BUS.addListener(this::onLeftClick);
+			NeoForge.EVENT_BUS.addListener(this::onLeftClick);
 		}
 	}
 
@@ -46,7 +45,7 @@ public class TerraKnifeItem extends ManasteelKnifeItem {
 			!p.level().isClientSide() &&
 			!p.isSpectator()
 		) {
-			return BotaniaCompat.trySpawnBurst(p, stack, this.getManaPerDamage(), scale, this instanceof AlfKnifeItem);
+			return BotaniaCompat.trySpawnBurst(p, stack, this.getManaPerDamage(), scale);
 		}
 		return false;
 	}
@@ -62,5 +61,10 @@ public class TerraKnifeItem extends ManasteelKnifeItem {
 			return handle(p, stack, p.getAttackStrengthScale(0F));
 		}
 		return false;
+	}
+
+	@Override
+	public void postHurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
+		// The burst handles durability and mana consumption.
 	}
 }

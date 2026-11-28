@@ -1,6 +1,7 @@
 package net.brnbrd.delightful.compat.brewinandchewin;
 
 import net.brnbrd.delightful.compat.Modid;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
@@ -11,9 +12,9 @@ import net.minecraft.world.item.Item;
 public class BrewinChewinCompat {
 	public static final ResourceLocation glowMarmalade = Modid.BC.rl("glow_berry_marmalade");
 	public static final TagKey<Item> FERMENTED_DRINKS = Modid.BC.it("fermented_drinks");
-	public static final TagKey<Item> PIZZA_TOPPINGS = Modid.BC.it("pizza_toppings");
+	public static final TagKey<Item> PIZZA_TOPPINGS = Modid.BC.it("foods/pizza_topping");
 
-	public static MobEffect getTipsy() {
+	public static Holder<MobEffect> getTipsy() {
 		return Modid.BC.effect("tipsy", MobEffects.WEAKNESS);
 	}
 

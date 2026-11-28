@@ -16,7 +16,7 @@ public class CompatConsumableItem extends DConsumableItem {
 	public CompatConsumableItem(Properties properties, boolean hasPotionEffectTooltip, boolean hasCustomTooltip, Mods.Strategy strategy, Modid... modid) {
 		super(properties, hasPotionEffectTooltip, hasCustomTooltip);
 		this.modid = modid;
-		this.strategy = Mods.Strategy.AND;
+		this.strategy = strategy;
 	}
 
 	@Override

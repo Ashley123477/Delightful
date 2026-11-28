@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "fruitsdelight:hamimelon_slice"
+    },
+    "i": {
+      "item": "minecraft:ice"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " cc",
+    "icc",
+    "si "
+  ],
+  "result": {
+    "id": "fruitsdelight:hamimelon_popsicle"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "fruitsdelight:hamimelon_popsicle"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "fruitsdelight:hamimelon_slice"
+    },
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:ice_cubes"
+    }
+  ]
+}

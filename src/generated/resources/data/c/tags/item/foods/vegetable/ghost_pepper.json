@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/ghost_pepper",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/ghost_pepper",
+      "required": false
+    },
+    {
+      "id": "vintagedelight:ghost_pepper",
+      "required": false
+    }
+  ]
+}

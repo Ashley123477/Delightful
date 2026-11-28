@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sunflowerdelight:rosebud"
+    }
+  ],
+  "result": {
+    "id": "minecraft:red_dye"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "sunflowerdelight:rosebud"
+    }
+  ]
+}

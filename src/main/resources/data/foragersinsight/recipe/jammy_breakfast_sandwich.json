@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "foragersinsight:poppy_seed_bagel"
+    },
+    {
+      "tag": "c:foods/cooked_bacon"
+    },
+    {
+      "tag": "c:foods/cooked_egg"
+    },
+    {
+      "tag": "c:jams"
+    }
+  ],
+  "result": {
+    "id": "foragersinsight:jammy_breakfast_sandwich"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "foragersinsight:jammy_breakfast_sandwich"
+    }
+  ]
+}

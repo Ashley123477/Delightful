@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/pitaya",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/pitaya",
+      "required": false
+    },
+    {
+      "id": "nethers_exoticism:pitaya",
+      "required": false
+    }
+  ]
+}
