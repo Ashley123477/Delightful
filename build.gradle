@@ -182,15 +182,15 @@ tasks.named('build') {
 
 // CurseForge upload: set the CURSEFORGE_TOKEN environment variable, then run `./gradlew publishMods`.
 // Without the token it only does a dry run. Release type: -PreleaseType=release|beta|alpha (default release).
-// The changelog is the "**Delightful <version>**" section of changelog-neoforge.md, matching the earlier CurseForge files.
+// The changelog is the "## <version> (<date>)" section of CHANGELOG.md, uploaded under a bold
+// "Delightful <mc>-<version>" title (with an en dash) to match the earlier CurseForge files.
 def changelogFor = { String ver ->
-    def heading = { String line -> line.startsWith('**Delightful ') && line.trim().endsWith('**') }
-    def lines = file('changelog-neoforge.md').readLines('UTF-8')
-    def display = ver.replace('-', '\u2013')
-    def start = lines.findIndexOf { heading(it) && (it.trim() == "**Delightful ${ver}**" || it.trim() == "**Delightful ${display}**") }
-    if (start < 0) throw new GradleException("changelog-neoforge.md has no '**Delightful ${display}**' section; add one before publishing")
-    def end = (start + 1..<lines.size()).find { heading(lines[it]) } ?: lines.size()
-    return lines.subList(start, end).join(System.lineSeparator()).trim()
+    def lines = file('CHANGELOG.md').readLines('UTF-8')
+    def start = lines.findIndexOf { it.startsWith('## ') && (it.trim() == "## ${ver}" || it.startsWith("## ${ver} ")) }
+    if (start < 0) throw new GradleException("CHANGELOG.md has no '## ${ver}' section; add one before publishing")
+    def end = (start + 1..<lines.size()).find { lines[it].startsWith('## ') } ?: lines.size()
+    def body = lines.subList(start + 1, end).join(System.lineSeparator()).trim()
+    return "**Delightful ${ver.replace('-', '\u2013')}**" + System.lineSeparator() + body
 }
 publishMods {
     file = jar.archiveFile

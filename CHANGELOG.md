@@ -1,41 +1,67 @@
 # Changelog
 
-## 1.21.1-3.8.7
+All releases of the unofficial NeoForge 1.21.1 port of [brnbrd's Delightful](https://github.com/brnbrd/Delightful), newest first. Each section matches the notes published with that file on CurseForge. Forge versions for older Minecraft releases are on this repository's other branches.
 
-- Fix Ironwood and Steeleaf knives being crafted without their enchantments, and the Fermented Ender Nectar tooltip showing a raw key.
-- Mini melons now grow into melons on dirt; bone meal spreads wild salmonberries instead of picking them.
-- Fix the Forgotten knife's Undergarden bonuses, the Pearlescent knife requiring Deeper Darker instead of Unusual End, Onyx knife repairs, and Roe Roll showing when it can't be crafted.
-- Rose Rock Candy can be fed to your own pets. Food effects, furnace fuel and juice bottling now run server-side only and don't use up items in creative mode.
-- Add the missing Sturgeon Roe name, remove duplicate venison cutting recipes, and stop two recipe overrides from logging errors.
-- Support Botania Revived. It uses the same `botania` mod id as Botania but different class packages, which crashed the game while registering the Botania knives. If neither Botania API is found, the knives are disabled instead of crashing. Add a `-PbotaniaRevivedTest` game-test profile.
+`./gradlew publishMods` uploads the section for the current version, so add one before each release.
 
-## 1.21.1-3.8.6
+## 1.21.1-3.8.7 (2026-11-23)
+- Fixed a crash on startup when Botania Revived is installed. The Manasteel, Elementium and Terra knives now work with both Botania and Botania Revived.
+- Fixed Ironwood and Steeleaf knives being crafted without their Backstabbing and Smite II enchantments.
+- Fixed the Fermented Ender Nectar tooltip showing a raw translation key.
+- Mini melons now grow into melons on dirt.
+- Bone meal now spreads wild salmonberries instead of picking them.
+- Fixed the Forgotten knife’s bonuses against Undergarden mobs and blocks not applying.
+- Fixed the Pearlescent knife requiring Deeper Darker instead of Unusual End.
+- Onyx knives can now be repaired with onyx.
+- Roe Roll is now hidden when it can’t be crafted.
+- Rose Rock Candy can now be fed to your own pets.
+- Food effects, furnace fuel and melon juice bottling now run on the server only, and no longer use up items in creative mode.
+- Added the missing Sturgeon Roe item name.
+- Removed duplicate venison cutting recipes, and stopped two optional recipes from logging errors.
 
-- Stop importing all villager-plantable crops into the food seed tag. Hearth and Harvest grapes retain their plantability and produce juice instead of qualifying for seed oil.
-- Preserve existing genuine seed entries and add seed-tag and Hearth and Harvest basin regression tests.
+## 1.21.1-3.8.6 (2026-10-26)
+- Fixed Hearth and Harvest grapes producing cooking oil instead of juice. Grapes remain plantable, and genuine seeds still produce oil.
+- Fixed whole plantable crops, including carrots and potatoes, incorrectly entering the food seed tag.
+- Restored cabbage and cabbage leaves in Farmer’s Delight hamburger and mutton wrap recipes, including bun and tortilla variants.
+- Kept the original bread recipes available when optional buns or tortillas are installed.
+- Restored steak and bottled milk compatibility in stuffed potatoes while retaining patty alternatives.
+- Restored the original cocoa-based chocolate pie recipe alongside optional chocolate-bar recipes, and corrected their recipe-unlock conditions.
+- Kept the original ice-based melon popsicle recipe available when ice-cube alternatives are installed.
+- Clarified JEI’s cantaloupe planting instructions: seeds require sand directly beside water, with the water touching the sand at the same height. Updated the corresponding language entries.
+- Added automated recipe, ingredient-tag, cooking-pot and stomping-basin regression tests.
 
-- Preserve Farmer's Delight's original hamburger, mutton wrap, stuffed potato and chocolate pie ingredients, including cabbage, steak and bottled milk.
-- Keep the original bread, ice and cocoa recipes available alongside optional bun, tortilla, ice-cube and chocolate-bar recipes.
-- Add dependency-based recipe and tag regression checks, complete cooking-pot tests, and a separate substitution test profile.
-
-- Clarify in JEI that cantaloupe seeds need sand directly beside water, with the water touching the sand at the same height.
-
-## 1.21.1-3.8.5
-
-- Update to NeoForge 21.1.257.
+## 1.21.1-3.8.5 (2026-10-10)
 - Fix Atmospheric currants not being accepted by the currant muffin recipe.
-- Expand compatibility bridges to all 53 referenced fruit subgroups, accepting both `c:foods/<fruit>` and `c:foods/fruit/<fruit>` tags, plus Croptopia's `c:fruits/<fruit>` tags.
-- Add regression checks for fruit tag coverage and Atmospheric's currant muffin ingredients.
+- Expand compatibility bridges to all 53 referenced fruit subgroups, accepting both `c:foods/<fruit>` and `c:foods/fruit/<fruit>` tags, plus Croptopia’s `c:fruits/<fruit>` tags.
+- Update to NeoForge 21.1.257.
+- Add regression checks for fruit tag coverage and Atmospheric’s currant muffin ingredients.
 
-## 1.21.1-3.8.4
+## 1.21.1-3.8.4 (2026-10-09)
+- Fixed missing dough, wheat, rice, berry, bacon, cooked egg, pasta, onion, and tomato tags across integration recipes.
+- Updated nut and corn dough tags while preserving wheat-only recipe restrictions.
+- Improved fruit compatibility with Neapolitan, Croptopia, and Upgrade Aquatic.
+- Fixed Brewin’ and Chewin’ pizza topping tags, venison tag references, and calamari compatibility.
+- Fixed Cook’s Collection’s pizza recipe referencing a nonexistent dough item.
+- Added runtime ingredient compatibility checks.
 
-- Migrate integration recipes to current Farmer's Delight dough, grain, berry, bacon, egg, pasta, onion and tomato tags. Correct venison tag namespaces and Brewin' and Chewin' pizza topping tags.
-- Publish nut and corn dough in the current food subgroups, accept modern flour and optional fruit tags, and add runtime ingredient compatibility checks.
-- Fix Cook's Collection's pizza recipe referencing a nonexistent Farmer's Delight dough item.
-
-## 1.21.1-3.8.3
-
+## 1.21.1-3.8.3 (2026-10-05)
 - Fix Quark recipe conditions preventing world loading by replacing `quark:flag` with `zeta:flag`. Preserve flag behavior and optional-mod guards.
 - Reject invalid nested conditions with useful recipe errors instead of aborting world loading or enabling recipes accidentally.
 - Fix Supplementaries pancake recipe conditions.
 - Update to NeoForge 21.1.255 and add regression tests.
+
+## 1.21.1-3.8.2 (2026-10-03)
+Initial unofficial port of Delightful to Minecraft 1.21.1 using NeoForge.
+- Ported Delightful from Minecraft 1.20.1 to 1.21.1.
+- Migrated the project to NeoForge.
+- Updated code and registrations for 1.21.1 APIs.
+- Updated compatibility with Farmer’s Delight on 1.21.1.
+- Updated recipes, tags, loot tables and datapack content where required.
+- Updated item, block and entity registrations where necessary.
+- Updated rendering and client-side code for current APIs.
+- Updated data generation for 1.21.1.
+- Preserved the original mod’s content, balance and behaviour wherever possible.
+- Preserved existing Delightful IDs and namespaces where practical for compatibility.
+- Fixed issues encountered during the porting process.
+
+This is an unofficial community-maintained port of Delightful. The original mod was created by brnbrd and is distributed under the MIT License. Please report issues with the 1.21.1 port on this project’s issue tracker rather than the original Delightful project.
