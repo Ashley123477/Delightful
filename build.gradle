@@ -94,6 +94,12 @@ if (providers.gradleProperty('foodTagTest').isPresent()) {
     }
 }
 
+if (providers.gradleProperty('additionalAdditionsTest').isPresent()) {
+    dependencies {
+        localRuntime 'maven.modrinth:addadd:wsqTK5hi' // Additional Additions 10.0.6 (NeoForge 1.21.1)
+    }
+}
+
 if (providers.gradleProperty('fruitTagTest').isPresent()) {
     dependencies {
         localRuntime files('validation/mods/atmospheric-1.21.1-7.0.1.jar')

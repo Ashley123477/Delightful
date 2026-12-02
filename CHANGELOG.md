@@ -4,6 +4,9 @@ All releases of the unofficial NeoForge 1.21.1 port of [brnbrd's Delightful](htt
 
 `./gradlew publishMods` uploads the section for the current version, so add one before each release.
 
+## 1.21.1-3.8.8 (2026-12-02)
+- Fixed the Rose Gold Knife being impossible to craft with Additional Additions on 1.21.1, which no longer has Rose Gold Alloy or the Rose Gold Upgrade template. It is now crafted from an iron knife and a rose gold ingot, the same way Additional Additions makes its other rose gold tools.
+
 ## 1.21.1-3.8.7 (2026-11-23)
 - Fixed a crash on startup when Botania Revived is installed. The Manasteel, Elementium and Terra knives now work with both Botania and Botania Revived.
 - Fixed Ironwood and Steeleaf knives being crafted without their Backstabbing and Smite II enchantments.

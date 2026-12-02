@@ -642,7 +642,7 @@ delightful:knives/smithing/netherite_opal_knife
 delightful:knives/smithing/obsidian_infused_enderite_knife
 delightful:knives/smithing/pearlescent_knife
 delightful:knives/smithing/resonarium_knife
-delightful:knives/smithing/rose_gold_knife
+delightful:knives/rose_gold_knife
 delightful:knives/smithing/stratus_knife
 delightful:knives/smithing/warden_knife
 delightful:knives/soul_steel_knife

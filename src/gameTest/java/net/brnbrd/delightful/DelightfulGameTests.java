@@ -1,6 +1,11 @@
 package net.brnbrd.delightful;
 
 import net.brnbrd.delightful.common.block.DelightfulBlocks;
+import java.util.List;
+import vectorwing.farmersdelight.common.registry.ModItems;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.block.SalmonberryBushBlock;
 import net.brnbrd.delightful.common.item.DelightfulItems;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
@@ -90,6 +95,26 @@ public class DelightfulGameTests {
 	@GameTest(template = "empty")
 	public static void botaniaKnives(GameTestHelper helper) {
 		if (Modid.BTA.loaded()) BotaniaGameChecks.check(helper);
+		helper.succeed();
+	}
+
+	// Additional Additions 10.x (1.21.1) makes rose gold tools from an iron tool and a rose gold ingot.
+	@GameTest(template = "empty")
+	public static void roseGoldKnife(GameTestHelper helper) {
+		boolean aa = Modid.AA.loaded();
+		var level = helper.getLevel();
+		helper.assertTrue(((DKnifeItem) Knives.ROSE_GOLD.get()).enabled() == aa, "Rose gold knife enabled state wrong");
+		helper.assertTrue(level.getRecipeManager().byKey(Util.delight("knives/rose_gold_knife")).isPresent() == aa,
+			"Rose gold knife recipe state wrong");
+		if (aa) {
+			var input = CraftingInput.of(2, 1, List.of(
+				new ItemStack(ModItems.IRON_KNIFE.get()),
+				new ItemStack(BuiltInRegistries.ITEM.get(Modid.AA.rl("rose_gold_ingot")))));
+			var result = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+				.map(r -> r.value().assemble(input, level.registryAccess()));
+			helper.assertTrue(result.isPresent() && result.get().is(Knives.ROSE_GOLD.get()),
+				"Iron knife + rose gold ingot does not craft the rose gold knife");
+		}
 		helper.succeed();
 	}
 

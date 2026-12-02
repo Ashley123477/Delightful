@@ -1022,10 +1022,9 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 		this.tag(DelightfulItemTags.ingot("alfsteel")).addOptional(Modid.MB.rl("alfsteel_ingot"));
 
 		// Additional Additions
-		this.addSelf(DelightfulItemTags.ROSE_GOLD_ALLOY);
+		this.tag(DelightfulItemTags.ROSE_GOLD_INGOT).addOptional(Modid.AA.rl("rose_gold_ingot"));
 		this.addSelf(DelightfulItemTags.GOLD_RING);
 		this.addSelf(Modid.AA.it("gilded_netherite_upgrade"));
-		this.addSelf(Modid.AA.it("rose_gold_upgrade"));
 
 		// Enderite
 		this.addSelf(Modid.LE.it("enderite_upgrade_smithing_template"));
