@@ -224,7 +224,7 @@ public class DelightfulItemTags {
 	public static final TagKey<Item> MANA_ITEMS = Modid.BTA.it("mana_using_items");
 
 	// Additional Additions
-	public static final TagKey<Item> ROSE_GOLD_ALLOY = Modid.AA.it("rose_gold_alloy");
+	public static final TagKey<Item> ROSE_GOLD_INGOT = common("ingots/rose_gold");
 	public static final TagKey<Item> GOLD_RING = Modid.AA.it("gold_ring");
 
 	// Aether

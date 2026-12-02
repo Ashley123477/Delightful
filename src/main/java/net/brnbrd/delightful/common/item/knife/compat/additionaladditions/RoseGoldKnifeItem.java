@@ -10,11 +10,12 @@ import org.jetbrains.annotations.Nullable;
 public class RoseGoldKnifeItem extends DKnifeItem {
 
 	public RoseGoldKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ROSE_GOLD_ALLOY, DelightfulTiers.ROSE_GOLD, properties, Modid.AA);
+		super(DelightfulItemTags.ROSE_GOLD_INGOT, DelightfulTiers.ROSE_GOLD, properties, Modid.AA);
 	}
 
+	// has its own recipe json
 	@Override
 	public @Nullable RecipeType<?> getRecipeType() {
-		return RecipeType.SMITHING;
+		return null;
 	}
 }
