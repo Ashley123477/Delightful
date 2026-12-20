@@ -22,19 +22,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/electrum"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:ingots/electrum",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:electrum_knife"
   }
 }

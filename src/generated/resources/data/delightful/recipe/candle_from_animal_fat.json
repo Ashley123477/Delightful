@@ -8,12 +8,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "f": {
-      "item": "delightful:animal_fat"
-    },
-    "s": {
-      "tag": "c:strings"
-    }
+    "f": "delightful:animal_fat",
+    "s": "#c:strings"
   },
   "pattern": [
     "s",
@@ -21,7 +17,6 @@
     "f"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:candle"
   }
 }

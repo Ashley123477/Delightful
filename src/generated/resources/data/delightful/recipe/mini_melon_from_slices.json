@@ -8,16 +8,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "m": {
-      "item": "minecraft:melon_slice"
-    }
+    "m": "minecraft:melon_slice"
   },
   "pattern": [
     "mm",
     "mm"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:mini_melon"
   }
 }

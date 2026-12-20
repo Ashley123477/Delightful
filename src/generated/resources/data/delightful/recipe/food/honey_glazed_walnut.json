@@ -15,15 +15,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:nuts/walnut"
-    },
-    {
-      "tag": "c:nuts/walnut"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    }
+    "#c:nuts/walnut",
+    "#c:nuts/walnut",
+    "minecraft:honey_bottle"
   ],
   "result": {
     "count": 2,

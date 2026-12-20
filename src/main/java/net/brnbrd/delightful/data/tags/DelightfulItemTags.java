@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.data.tags;
 
+import net.brnbrd.delightful.Delightful;
+import net.minecraft.core.registries.Registries;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.compat.Modid;
 import net.minecraft.tags.TagKey;
@@ -261,12 +263,15 @@ public class DelightfulItemTags {
 		return Modid.D.it(name);
 	}
 
+	// Empty, for knives that can't be repaired
+	public static final TagKey<Item> NO_REPAIR = TagKey.create(Registries.ITEM, Util.rl(Delightful.MODID, "no_repair"));
+
 	public static TagKey<Item> ingot(@NotNull String name) {
 		return common("ingots/" + name);
 	}
 
 	public static Ingredient getIngot(@NotNull String name) {
-		return Ingredient.of(ingot(name));
+		return Util.ingredient(ingot(name));
 	}
 
 	public static TagKey<Item> gem(@NotNull String name) {
@@ -274,6 +279,6 @@ public class DelightfulItemTags {
 	}
 
 	public static Ingredient getGem(@NotNull String name) {
-		return Ingredient.of(gem(name));
+		return Util.ingredient(gem(name));
 	}
 }

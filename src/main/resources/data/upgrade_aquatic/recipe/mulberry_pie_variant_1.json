@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/mulberry"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:eggs"
-    }
+    "#c:foods/fruit/mulberry",
+    "minecraft:sugar",
+    "#c:eggs"
   ],
   "result": {
     "id": "upgrade_aquatic:mulberry_pie"
@@ -23,8 +17,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "upgrade_aquatic:mulberry_pie"
+      "type": "neoforge:registered",
+      "value": "upgrade_aquatic:mulberry_pie"
     }
   ]
 }

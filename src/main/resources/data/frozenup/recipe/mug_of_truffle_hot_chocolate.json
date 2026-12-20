@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "frozenup:mug_of_milk"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    },
-    {
-      "item": "frozenup:truffle"
-    }
+    "frozenup:mug_of_milk",
+    "minecraft:cocoa_beans",
+    "frozenup:truffle"
   ],
   "result": {
     "count": 1,
@@ -21,8 +15,8 @@
       "type": "neoforge:tag_empty"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "frozenup:mug_of_milk"
+      "type": "neoforge:registered",
+      "value": "frozenup:mug_of_milk"
     }
   ]
 }

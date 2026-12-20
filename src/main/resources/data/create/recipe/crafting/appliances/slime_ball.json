@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:dyes/lime"
-    }
+    "#c:foods/dough",
+    "#c:dyes/lime"
   ],
   "result": {
     "id": "minecraft:slime_ball"

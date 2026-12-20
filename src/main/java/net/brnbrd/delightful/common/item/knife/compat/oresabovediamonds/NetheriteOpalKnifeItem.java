@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class NetheriteOpalKnifeItem extends DKnifeItem {
 	public NetheriteOpalKnifeItem(Properties properties) {
-		super(Tags.Items.INGOTS_NETHERITE, DelightfulTiers.NETHERITE_OPAL, properties, Modid.OAD);
+		super(Tags.Items.INGOTS_NETHERITE, DelightfulTiers.NETHERITE_OPAL.material(), properties, Modid.OAD);
 	}
 
 	@Override

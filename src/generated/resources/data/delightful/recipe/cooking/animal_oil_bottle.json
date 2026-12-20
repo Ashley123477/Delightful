@@ -8,18 +8,11 @@
   "type": "farmersdelight:cooking",
   "experience": 0.35,
   "ingredients": [
-    {
-      "item": "delightful:animal_fat"
-    },
-    {
-      "item": "delightful:animal_fat"
-    },
-    {
-      "item": "delightful:animal_fat"
-    }
+    "delightful:animal_fat",
+    "delightful:animal_fat",
+    "delightful:animal_fat"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:animal_oil_bottle"
   }
 }

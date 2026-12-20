@@ -11,9 +11,7 @@
   "cookingtime": 200,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:nut_butter"
-    }
+    "#c:nut_butter"
   ],
   "result": {
     "id": "farmersdelight:milk_bottle"

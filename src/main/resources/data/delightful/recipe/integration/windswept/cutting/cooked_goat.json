@@ -1,19 +1,18 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "windswept:cooked_goat"
-    }
+    "windswept:cooked_goat"
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "knife_dig"
-    },
-    {
-      "tag": "c:tools/knife"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "knife_dig"
+      },
+      "#c:tools/knife"
+    ]
+  },
   "result": [
     {
       "item": {
@@ -24,12 +23,12 @@
   ],
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "windswept:cooked_goat"
+      "type": "neoforge:registered",
+      "value": "windswept:cooked_goat"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "extra_compat:cooked_chevon_chop"
+      "type": "neoforge:registered",
+      "value": "extra_compat:cooked_chevon_chop"
     }
   ]
 }

@@ -2,29 +2,19 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:burger_bun"
-    },
-    {
-      "item": "untameddelight:cooked_boar_chop"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:burger_bun",
+    "untameddelight:cooked_boar_chop",
+    "#c:foods/vegetable",
+    "#c:crops/tomato",
+    "#c:crops/onion"
   ],
   "result": {
     "id": "untameddelight:boar_hamburger"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "untameddelight:boar_hamburger"
+      "type": "neoforge:registered",
+      "value": "untameddelight:boar_hamburger"
     },
     {
       "type": "neoforge:not",

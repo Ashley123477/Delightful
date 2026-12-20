@@ -1,5 +1,8 @@
 package net.brnbrd.delightful.common.item;
 
+import net.brnbrd.delightful.Util;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.List;
 
 import net.minecraft.network.chat.Component;
@@ -14,8 +17,9 @@ public class DItem extends Item implements IConfigured {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull List<Component> comps, @NotNull TooltipFlag pIsAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull TooltipDisplay display, @NotNull Consumer<Component> tooltipOut, @NotNull TooltipFlag pIsAdvanced) {
+		List<Component> comps = Util.tooltipList(tooltipOut);
 		this.enabledText(comps);
-		super.appendHoverText(stack, level, comps, pIsAdvanced);
+		super.appendHoverText(stack, level, display, tooltipOut, pIsAdvanced);
 	}
 }

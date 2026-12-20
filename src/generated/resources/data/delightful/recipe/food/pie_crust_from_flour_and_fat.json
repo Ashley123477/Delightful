@@ -15,19 +15,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "delightful:animal_fat"
-    },
-    "f": {
-      "tag": "c:flour"
-    }
+    "A": "delightful:animal_fat",
+    "f": "#c:flour"
   },
   "pattern": [
     "fAf",
     " f "
   ],
   "result": {
-    "count": 1,
     "id": "farmersdelight:pie_crust"
   }
 }

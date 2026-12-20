@@ -5,9 +5,7 @@
     "#"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:mud_brick_slab"
-    }
+    "#": "minecraft:mud_brick_slab"
   },
   "result": {
     "count": 1,
@@ -15,8 +13,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "quark:mud_pillar"
+      "type": "neoforge:registered",
+      "value": "quark:mud_pillar"
     },
     {
       "type": "delightful:mod_condition",
@@ -29,8 +27,8 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "environmental:chiseled_mud_bricks"
+        "type": "neoforge:registered",
+        "value": "environmental:chiseled_mud_bricks"
       }
     }
   ]

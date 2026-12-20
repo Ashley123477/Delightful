@@ -15,14 +15,4 @@ public class ShakeItem extends DrinkItem {
 	public int getUseDuration(@NotNull ItemStack stack, LivingEntity entity) {
 		return 40;
 	}
-
-	@Override
-	public @NotNull SoundEvent getDrinkingSound() {
-		return SoundEvents.HONEY_DRINK;
-	}
-
-	@Override
-	public @NotNull SoundEvent getEatingSound() {
-		return SoundEvents.HONEY_DRINK;
-	}
 }

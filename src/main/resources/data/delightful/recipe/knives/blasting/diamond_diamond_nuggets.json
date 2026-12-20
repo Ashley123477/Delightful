@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "farmersdelight:diamond_knife"
-  },
+  "ingredient": "farmersdelight:diamond_knife",
   "result": {
     "id": "diamond_nuggets:diamond_nugget"
   },
@@ -10,8 +8,8 @@
   "cookingtime": 100,
   "neoforge:conditions": [
     {
-      "item": "diamond_nuggets:diamond_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "diamond_nuggets:diamond_nugget"
     }
   ]
 }

@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "delightful:frostaya_crate"
-    }
+    "delightful:frostaya_crate"
   ],
   "result": {
     "count": 9,
@@ -11,8 +9,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:frostaya_pod"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:frostaya_pod"
     },
     {
       "type": "delightful:enabled",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "farmersdelight:iron_knife"
-    },
-    {
-      "tag": "c:ingots/rose_gold"
-    }
+    "farmersdelight:iron_knife",
+    "#c:ingots/rose_gold"
   ],
   "result": {
     "count": 1,

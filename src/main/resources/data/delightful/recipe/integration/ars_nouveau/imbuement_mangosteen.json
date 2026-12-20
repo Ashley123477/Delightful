@@ -16,8 +16,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:mendosteen_pod"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:mendosteen_pod"
     }
   ]
 }

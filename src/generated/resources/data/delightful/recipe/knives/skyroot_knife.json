@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "aether:skyroot_tool_crafting"
-    },
-    "s": {
-      "tag": "aether:skyroot_stick"
-    }
+    "m": "#aether:skyroot_tool_crafting",
+    "s": "#aether:skyroot_stick"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:skyroot_knife"
   }
 }

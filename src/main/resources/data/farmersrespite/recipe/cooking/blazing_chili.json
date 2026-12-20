@@ -3,24 +3,12 @@
   "cookingtime": 200,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_beef"
-    },
-    {
-      "item": "farmersrespite:coffee_beans"
-    },
-    {
-      "tag": "delightful:hot_spices"
-    },
-    {
-      "tag": "delightful:hot_spices"
-    },
-    {
-      "item": "minecraft:nether_wart"
-    },
-    {
-      "item": "minecraft:nether_wart"
-    }
+    "#c:foods/raw_beef",
+    "farmersrespite:coffee_beans",
+    "#delightful:hot_spices",
+    "#delightful:hot_spices",
+    "minecraft:nether_wart",
+    "minecraft:nether_wart"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -28,8 +16,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "farmersrespite:blazing_chili"
+      "type": "neoforge:registered",
+      "value": "farmersrespite:blazing_chili"
     }
   ]
 }

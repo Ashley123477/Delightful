@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.item.knife;
 
+import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulItems;
 import net.brnbrd.delightful.common.item.DelightfulTiers;
 import net.brnbrd.delightful.common.item.knife.compat.DummyKnifeItem;
@@ -41,7 +42,7 @@ import net.brnbrd.delightful.common.item.knife.compat.undergarden.UtheriumKnifeI
 import net.brnbrd.delightful.common.item.knife.compat.unusualend.PearlescentKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.compat.botania.BotaniaCompat;
-import net.brnbrd.delightful.compat.aether.DeepAetherCompat;
+// import net.brnbrd.delightful.compat.aether.DeepAetherCompat; // TODO 26.1
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -100,7 +101,7 @@ public class Knives extends DelightfulItems {
 	public static final DeferredHolder<Item, Item> LEAF = registerItem("leaf_knife", () -> new LeafKnifeItem(props()));
 	public static final DeferredHolder<Item, Item> KIWANO = registerItem("kiwano_knife", () -> new KiwanoKnifeItem(props()));
 	public static final DeferredHolder<Item, Item> SOUL_STEEL = registerItem("soul_steel_knife",
-		() -> new DummyKnifeItem(DelightfulItemTags.ingot("soul_steel"), Ingredient.of(Tags.Items.RODS_WOODEN), Modid.SP));
+		() -> new DummyKnifeItem(DelightfulItemTags.ingot("soul_steel"), Util.ingredient(Tags.Items.RODS_WOODEN), Modid.SP));
 	public static final DeferredHolder<Item, Item> ROSE_GOLD = registerItem("rose_gold_knife", () -> new RoseGoldKnifeItem(props()));
 	public static final DeferredHolder<Item, Item> GILDED_NETHERITE = registerItem("gilded_netherite_knife", () -> new GildedNetheriteKnifeItem(props()));
 	public static final DeferredHolder<Item, Item> NECRONIUM = registerItem("necronium_knife", () -> new NecroniumKnifeItem(props()));
@@ -116,25 +117,25 @@ public class Knives extends DelightfulItems {
 	public static final DeferredHolder<Item, Item> MANASTEEL = registerItem("manasteel_knife",
 		() -> Modid.BTA.loaded() && BotaniaCompat.available() ?
 			BotaniaCompat.MANASTEEL.get() :
-			new DummyKnifeItem(DelightfulItemTags.ingot("manasteel"), Ingredient.of(DelightfulItemTags.LIVINGWOOD_TWIG), Modid.BTA)
+			new DummyKnifeItem(DelightfulItemTags.ingot("manasteel"), Util.ingredient(DelightfulItemTags.LIVINGWOOD_TWIG), Modid.BTA)
 	);
 	public static final DeferredHolder<Item, Item> ELEMENTIUM = registerItem("elementium_knife",
 		() -> Modid.BTA.loaded() && BotaniaCompat.available() ?
 			BotaniaCompat.ELEMENTIUM.get() :
-			new DummyKnifeItem(DelightfulItemTags.ingot("elementium"), Ingredient.of(DelightfulItemTags.DREAMWOOD_TWIG), Modid.BTA)
+			new DummyKnifeItem(DelightfulItemTags.ingot("elementium"), Util.ingredient(DelightfulItemTags.DREAMWOOD_TWIG), Modid.BTA)
 	);
 	public static final DeferredHolder<Item, Item> TERRA = registerItem("terra_knife",
 		() -> Modid.BTA.loaded() && BotaniaCompat.available() ?
 			BotaniaCompat.TERRA.get() :
-			new DummyKnifeItem(DelightfulItemTags.ingot("terrasteel"), Ingredient.of(DelightfulItemTags.LIVINGWOOD_TWIG), Modid.BTA)
+			new DummyKnifeItem(DelightfulItemTags.ingot("terrasteel"), Util.ingredient(DelightfulItemTags.LIVINGWOOD_TWIG), Modid.BTA)
 	);
 	public static final DeferredHolder<Item, Item> ALF = registerItem("alf_knife",
-		() -> new DummyKnifeItem(DelightfulItemTags.ingot("alfsteel"), Ingredient.of(DelightfulItemTags.DREAMWOOD_TWIG), Modid.MB));
+		() -> new DummyKnifeItem(DelightfulItemTags.ingot("alfsteel"), Util.ingredient(DelightfulItemTags.DREAMWOOD_TWIG), Modid.MB));
 	public static final DeferredHolder<Item, Item> VERIDIUM = registerItem("veridium_knife",
 		() ->
 			new DummyKnifeItem(
 				DelightfulItemTags.INGOTS_VERIDIUM,
-				Ingredient.of(DelightfulItemTags.SKYROOT_STICK),
+				Util.ingredient(DelightfulItemTags.SKYROOT_STICK),
 				Modid.AE, Modid.AER
 			)
 	);
@@ -142,25 +143,23 @@ public class Knives extends DelightfulItems {
 		() ->
 			new DummyKnifeItem(
 				DelightfulItemTags.INGOTS_VERIDIUM,
-				Ingredient.of(DelightfulItemTags.SKYROOT_STICK),
+				Util.ingredient(DelightfulItemTags.SKYROOT_STICK),
 				Modid.AE, Modid.AER
 			)
 	);
 	public static final DeferredHolder<Item, Item> SKYJADE = registerItem("skyjade_knife",
-		() -> Modid.DA.loaded() ?
-			DeepAetherCompat.SKYJADE.get() :
+		() -> // TODO 26.1: Modid.DA.loaded() ? DeepAetherCompat.SKYJADE.get() :
 			new DummyKnifeItem(
 				DelightfulItemTags.SKYJADE_REPAIRING,
-				Ingredient.of(DelightfulItemTags.SKYROOT_STICK),
+				Util.ingredient(DelightfulItemTags.SKYROOT_STICK),
 				Modid.AE, Modid.DA
 			)
 	);
 	public static final DeferredHolder<Item, Item> STRATUS = registerItem("stratus_knife",
-		() -> Modid.DA.loaded() ?
-			DeepAetherCompat.STRATUS.get() :
+		() -> // TODO 26.1: Modid.DA.loaded() ? DeepAetherCompat.STRATUS.get() :
 			new DummyKnifeItem(
 				DelightfulItemTags.STRATUS_REPAIRING,
-				Ingredient.of(DelightfulItemTags.SKYROOT_STICK),
+				Util.ingredient(DelightfulItemTags.SKYROOT_STICK),
 				Modid.AE, Modid.DA
 			)
 	);
@@ -184,7 +183,7 @@ public class Knives extends DelightfulItems {
 	}
 
 	public static Item.Properties props() {
-		return (new Item.Properties());
+		return DelightfulItems.props();
 	}
 
 	public static void create() {

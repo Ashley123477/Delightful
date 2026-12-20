@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "farmersdelight:sandy_shrub"
-    }
+    "farmersdelight:sandy_shrub"
   ],
   "result": [
     {
@@ -14,7 +12,5 @@
       "chance": 0.15
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  }
+  "tool": "#c:tools/knife"
 }

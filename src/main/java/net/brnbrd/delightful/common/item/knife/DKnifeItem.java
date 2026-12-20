@@ -1,5 +1,15 @@
 package net.brnbrd.delightful.common.item.knife;
 
+import net.brnbrd.delightful.data.tags.DelightfulItemTags;
+import vectorwing.farmersdelight.common.tag.ModTags;
+import java.util.ArrayList;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.component.Weapon;
+import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.HolderGetter;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -19,10 +29,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -38,20 +47,20 @@ public class DKnifeItem extends KnifeItem implements IConfigured {
 	@Nullable private final TagKey<Item> tag;
 	@NotNull private final Modid[] modid;
 
-	public DKnifeItem(@Nullable TagKey<Item> tag, Tier tier, Properties properties) {
-		super(tier, properties.attributes(DiggerItem.createAttributes(tier, 0.5F, -2F)));
+	public DKnifeItem(@Nullable TagKey<Item> tag, ToolMaterial tier, Properties properties) {
+		super(knifeProperties(tier, properties));
 		this.tag = tag;
 		this.modid = Util.EMPTY;
 	}
 
-	public DKnifeItem(@Nullable TagKey<Item> tag, Tier tier, Properties properties, @NotNull Modid... modid) {
-		super(tier, properties.attributes(DiggerItem.createAttributes(tier, 0.5F, -2F)));
+	public DKnifeItem(@Nullable TagKey<Item> tag, ToolMaterial tier, Properties properties, @NotNull Modid... modid) {
+		super(knifeProperties(tier, properties));
 		this.tag = tag;
 		this.modid = modid;
 	}
 
-	public DKnifeItem(Tier tier, Properties properties) {
-		super(tier, properties.attributes(DiggerItem.createAttributes(tier, 0.5F, -2F)));
+	public DKnifeItem(ToolMaterial tier, Properties properties) {
+		super(knifeProperties(tier, properties));
 		this.tag = null;
 		this.modid = Util.EMPTY;
 	}
@@ -70,23 +79,39 @@ public class DKnifeItem extends KnifeItem implements IConfigured {
 		return Collections.emptyList();
 	}
 
+	// Same as Farmer's Delight knives
+	public static Properties knifeProperties(ToolMaterial material, Properties properties) {
+		HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+		properties
+			.durability(material.durability())
+			.enchantable(material.enchantmentValue())
+			.attributes(KnifeItem.createAttributes(material, 0.5F, -2.0F))
+			.component(DataComponents.TOOL, new Tool(
+				List.of(
+					Tool.Rule.deniesDrops(blocks.getOrThrow(material.incorrectBlocksForDrops())),
+					Tool.Rule.minesAndDrops(blocks.getOrThrow(ModTags.Blocks.MINEABLE_WITH_KNIFE), material.speed())
+				), 1.0F, 1, false))
+			.component(DataComponents.WEAPON, new Weapon(0));
+		if (material.repairItems() != DelightfulItemTags.NO_REPAIR) {
+			properties.repairable(material.repairItems());
+		}
+		return properties;
+	}
+
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull List<Component> comps, @NotNull TooltipFlag pIsAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext context, @NotNull TooltipDisplay display, @NotNull Consumer<Component> tooltip, @NotNull TooltipFlag flag) {
+		List<Component> comps = new ArrayList<>();
 		if (this.enabledText(comps)) {
 			if (!this.getTools().isEmpty()) {
 				comps.addAll(this.getTools());
 			}
 		}
-		super.appendHoverText(stack, level, comps, pIsAdvanced);
-	}
-
-	@Override
-	public boolean isValidRepairItem(@NotNull ItemStack pToRepair, @NotNull ItemStack pRepair) {
-		return this.enabled() && super.isValidRepairItem(pToRepair, pRepair);
+		comps.forEach(tooltip);
+		super.appendHoverText(stack, context, display, tooltip, flag);
 	}
 
 	public Ingredient getRod() {
-		return Ingredient.of(Tags.Items.RODS_WOODEN);
+		return Util.ingredient(Tags.Items.RODS_WOODEN);
 	}
 
 	public @NotNull ItemStack getCreativeItem(HolderLookup.Provider lookup) {

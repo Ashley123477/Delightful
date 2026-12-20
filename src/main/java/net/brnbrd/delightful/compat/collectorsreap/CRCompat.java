@@ -11,7 +11,7 @@ public class CRCompat {
 	public static MobEffectInstance getCorrosionOrResistance(int duration, int amplifier) {
 		return Modid.CR.effectInstance(
 			CORROSION, duration, amplifier,
-			MobEffects.DAMAGE_RESISTANCE, duration / 2, 0
+			MobEffects.RESISTANCE, duration / 2, 0
 		);
 	}
 

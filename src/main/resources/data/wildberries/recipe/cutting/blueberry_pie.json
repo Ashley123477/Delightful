@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "wildberries:blueberry_pie"
-    }
+    "wildberries:blueberry_pie"
   ],
   "result": [
     {
@@ -13,23 +11,24 @@
       }
     }
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "knife_dig"
-    },
-    {
-      "tag": "c:tools/knife"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "knife_dig"
+      },
+      "#c:tools/knife"
+    ]
+  },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "wildberries:blueberry_pie"
+      "type": "neoforge:registered",
+      "value": "wildberries:blueberry_pie"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "wildberries:blueberry_pie_slice"
+      "type": "neoforge:registered",
+      "value": "wildberries:blueberry_pie_slice"
     }
   ]
 }

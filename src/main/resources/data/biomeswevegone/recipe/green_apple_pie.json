@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "tag": "c:crops/wheat"
-    },
-    "O": {
-      "item": "farmersdelight:pie_crust"
-    },
-    "a": {
-      "tag": "c:foods/fruit/green_apple"
-    },
-    "x": {
-      "item": "minecraft:sugar"
-    }
+    "#": "#c:crops/wheat",
+    "O": "farmersdelight:pie_crust",
+    "a": "#c:foods/fruit/green_apple",
+    "x": "minecraft:sugar"
   },
   "pattern": [
     "###",
@@ -28,8 +20,8 @@
       "value": "green_apple_pie_slice"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:green_apple_pie"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:green_apple_pie"
     }
   ]
 }

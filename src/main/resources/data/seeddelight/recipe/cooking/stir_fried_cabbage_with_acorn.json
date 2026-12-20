@@ -6,15 +6,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "farmersdelight:cabbage"
-    },
-    {
-      "tag": "c:nuts/acorn"
-    },
-    {
-      "tag": "c:nuts/acorn"
-    }
+    "farmersdelight:cabbage",
+    "#c:nuts/acorn",
+    "#c:nuts/acorn"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -22,8 +16,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "seeddelight:stir_fried_cabbage_with_acorn"
+      "type": "neoforge:registered",
+      "value": "seeddelight:stir_fried_cabbage_with_acorn"
     }
   ]
 }

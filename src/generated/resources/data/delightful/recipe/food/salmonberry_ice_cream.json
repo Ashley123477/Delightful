@@ -15,24 +15,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:foods/fruit/salmonberries"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:ice_cubes"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:bowl",
+    "#c:foods/fruit/salmonberries",
+    "#c:buckets/milk",
+    "#c:ice_cubes",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:salmonberry_ice_cream"
   }
 }

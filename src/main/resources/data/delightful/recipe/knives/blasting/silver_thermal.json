@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:silver_knife"
-  },
+  "ingredient": "delightful:silver_knife",
   "result": {
     "id": "thermal:silver_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "thermal:silver_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "thermal:silver_nugget"
     }
   ]
 }

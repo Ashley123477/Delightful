@@ -16,12 +16,12 @@
   ],
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "enderio:sag_mill"
+      "type": "neoforge:registered",
+      "value": "enderio:sag_mill"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "ae2:silicon"
+      "type": "neoforge:registered",
+      "value": "ae2:silicon"
     }
   ]
 }

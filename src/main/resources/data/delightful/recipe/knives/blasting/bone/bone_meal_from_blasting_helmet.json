@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "boneequipment:bone_helmet"
-  },
+  "ingredient": "boneequipment:bone_helmet",
   "result": {
     "id": "minecraft:bone_meal"
   },
@@ -10,8 +8,8 @@
   "cookingtime": 100,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "boneequipment:bone_helmet"
+      "type": "neoforge:registered",
+      "value": "boneequipment:bone_helmet"
     }
   ]
 }

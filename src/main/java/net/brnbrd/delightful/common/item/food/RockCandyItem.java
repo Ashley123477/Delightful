@@ -1,5 +1,8 @@
 package net.brnbrd.delightful.common.item.food;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.InteractionResult;
 import java.util.List;
 
 import com.google.common.collect.ImmutableList;
@@ -16,7 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
@@ -52,7 +55,7 @@ public class RockCandyItem extends DConsumableItem {
 	}
 
 	public static List<MobEffectInstance> getFeedEffects() {
-		List<MobEffectInstance> ALL_EFFECTS = Lists.newArrayList(Util.getFoodEffects(Nutrition.ROCK_CANDY));
+		List<MobEffectInstance> ALL_EFFECTS = Lists.newArrayList(Nutrition.ROCK_CANDY.effects());
 		ALL_EFFECTS.addAll(FED_EFFECTS);
 		return ALL_EFFECTS;
 	}
@@ -60,7 +63,7 @@ public class RockCandyItem extends DConsumableItem {
 	// runs before the pet sits down
 	public boolean canFeed(@NotNull ItemStack stack, @NotNull Player player, @NotNull Entity target) {
 		return this.enabled() &&
-			!player.getCooldowns().isOnCooldown(this) &&
+			!player.getCooldowns().isOnCooldown(stack) &&
 			target instanceof TamableAnimal tame &&
 			tame.isTame() &&
 			tame.isAlive() &&
@@ -70,7 +73,7 @@ public class RockCandyItem extends DConsumableItem {
 	public InteractionResult feed(@NotNull ItemStack stack, @NotNull Player player, @NotNull LivingEntity target) {
 		if (player.level() instanceof ServerLevel server) {
 			Util.addEffects(target, RockCandyItem.getFeedEffects());
-			server.playSound(null, target.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
+			server.playSound(null, target.blockPosition(), SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.8F, 0.8F);
 			for (int i = 0; i < 4; ++i) {
 				server.sendParticles(
 					ModParticleTypes.STAR.get(),
@@ -84,13 +87,13 @@ public class RockCandyItem extends DConsumableItem {
 					0D
 				);
 			}
-			player.getCooldowns().addCooldown(this, 40);
+			player.getCooldowns().addCooldown(stack, 40);
 			if (!player.getAbilities().instabuild) {
 				stack.shrink(1);
 				ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(Items.STICK));
 			}
 		}
-		return InteractionResult.sidedSuccess(player.level().isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
@@ -103,8 +106,9 @@ public class RockCandyItem extends DConsumableItem {
 
 	// Code adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.20/src/main/java/vectorwing/farmersdelight/common/item/DogFoodItem.java
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
-		super.appendHoverText(stack, level, comps, isAdvanced);
+	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull TooltipDisplay display, @NotNull Consumer<Component> tooltipOut, @NotNull TooltipFlag isAdvanced) {
+		List<Component> comps = Util.tooltipList(tooltipOut);
+		super.appendHoverText(stack, level, display, tooltipOut, isAdvanced);
 		if (this.enabled()) {
 			comps.add(Component.empty());
 			comps.add(Util.delightfulTooltip("rose_rock_candy.when_feeding").withStyle(ChatFormatting.GRAY));
@@ -129,7 +133,7 @@ public class RockCandyItem extends DConsumableItem {
 	}
 
 	@Override
-	public boolean canAttackBlock(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player) {
-		return !player.isCreative();
+	public boolean canDestroyBlock(@NotNull ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull LivingEntity user) {
+		return !(user instanceof Player player && player.isCreative());
 	}
 }

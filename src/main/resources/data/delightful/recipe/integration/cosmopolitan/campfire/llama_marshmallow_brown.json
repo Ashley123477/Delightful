@@ -3,16 +3,14 @@
   "category": "food",
   "cookingtime": 600,
   "experience": 0.5,
-  "ingredient": {
-    "item": "cosmopolitan:llama_marshmallow_brown"
-  },
+  "ingredient": "cosmopolitan:llama_marshmallow_brown",
   "result": {
     "id": "delightful:cooked_marshmallow_stick"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "cosmopolitan:llama_marshmallow_brown"
+      "type": "neoforge:registered",
+      "value": "cosmopolitan:llama_marshmallow_brown"
     }
   ]
 }

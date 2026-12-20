@@ -1,19 +1,18 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "windswept:icicles"
-    }
+    "windswept:icicles"
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "pickaxe_dig"
-    },
-    {
-      "tag": "minecraft:pickaxes"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "pickaxe_dig"
+      },
+      "#minecraft:pickaxes"
+    ]
+  },
   "result": [
     {
       "item": {
@@ -24,12 +23,12 @@
   ],
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "windswept:icicles"
+      "type": "neoforge:registered",
+      "value": "windswept:icicles"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "neapolitan:ice_cubes"
+      "type": "neoforge:registered",
+      "value": "neapolitan:ice_cubes"
     }
   ]
 }

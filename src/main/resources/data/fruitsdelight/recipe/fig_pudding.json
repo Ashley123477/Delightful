@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:foods/dough"
-    },
-    "E": {
-      "tag": "c:eggs"
-    },
-    "F": {
-      "tag": "c:foods/fruit/fig"
-    },
-    "J": {
-      "item": "fruitsdelight:orange_jelly"
-    },
-    "M": {
-      "tag": "c:buckets/milk"
-    },
-    "S": {
-      "item": "minecraft:sweet_berries"
-    }
+    "D": "#c:foods/dough",
+    "E": "#c:eggs",
+    "F": "#c:foods/fruit/fig",
+    "J": "fruitsdelight:orange_jelly",
+    "M": "#c:buckets/milk",
+    "S": "minecraft:sweet_berries"
   },
   "pattern": [
     "MSM",
@@ -32,8 +20,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "fruitsdelight:fig_pudding"
+      "type": "neoforge:registered",
+      "value": "fruitsdelight:fig_pudding"
     }
   ]
 }

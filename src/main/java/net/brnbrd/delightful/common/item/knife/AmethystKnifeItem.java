@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class AmethystKnifeItem extends DKnifeItem {
 	public AmethystKnifeItem(Properties properties) {
-		super(Tags.Items.GEMS_AMETHYST, DelightfulTiers.AMETHYST, properties);
+		super(Tags.Items.GEMS_AMETHYST, DelightfulTiers.AMETHYST.material(), properties);
 	}
 
 	@Override

@@ -6,7 +6,7 @@ import net.minecraft.world.effect.MobEffects;
 
 public class SOBCompat {
 	public static Holder<MobEffect> getToughness() {
-		return Modid.SOB.effect("toughness", MobEffects.DAMAGE_RESISTANCE);
+		return Modid.SOB.effect("toughness", MobEffects.RESISTANCE);
 	}
 
 	public static Holder<MobEffect> getSpite() {

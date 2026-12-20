@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:gems/onyx"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:gems/onyx",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:onyx_knife"
   }
 }

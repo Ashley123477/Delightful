@@ -33,19 +33,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/knightmetal"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:ingots/knightmetal",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:knightmetal_knife"
   }
 }

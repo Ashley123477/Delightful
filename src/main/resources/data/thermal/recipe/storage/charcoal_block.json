@@ -6,17 +6,15 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:charcoal"
-    }
+    "#": "minecraft:charcoal"
   },
   "result": {
     "id": "thermal:charcoal_block"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:charcoal_block"
+      "type": "neoforge:registered",
+      "value": "thermal:charcoal_block"
     },
     {
       "type": "neoforge:or",

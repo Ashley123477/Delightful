@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.block;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
@@ -7,6 +8,8 @@ public interface ISliceable {
 	IntegerProperty getBitesProperty();
 
 	ItemStack getSliceItem();
+
+	Item getSlice();
 
 	int getMaxBites();
 

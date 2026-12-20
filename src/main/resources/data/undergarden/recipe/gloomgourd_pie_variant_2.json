@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "undergarden:mushrooms"
-    },
-    {
-      "item": "undergarden:gloomgourd"
-    },
-    {
-      "item": "undergarden:glitterkelp"
-    }
+    "#undergarden:mushrooms",
+    "undergarden:gloomgourd",
+    "undergarden:glitterkelp"
   ],
   "result": {
     "id": "undergarden:gloomgourd_pie"
@@ -23,8 +17,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:gloomgourd_pie"
+      "type": "neoforge:registered",
+      "value": "undergarden:gloomgourd_pie"
     }
   ]
 }

@@ -16,12 +16,12 @@
   "temperature": 3,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:egg_grog"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:egg_grog"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "snowyspirit:eggnog"
+      "type": "neoforge:registered",
+      "value": "snowyspirit:eggnog"
     }
   ],
   "base_fluid": {

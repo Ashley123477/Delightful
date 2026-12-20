@@ -1,33 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:dirt"
-    },
-    {
-      "item": "farmersdelight:straw"
-    },
-    {
-      "item": "farmersdelight:straw"
-    },
-    {
-      "item": "minecraft:bone_meal"
-    },
-    {
-      "item": "minecraft:bone_meal"
-    },
-    {
-      "tag": "c:dusts/wood"
-    },
-    {
-      "tag": "c:dusts/wood"
-    },
-    {
-      "tag": "c:dusts/wood"
-    },
-    {
-      "tag": "c:dusts/wood"
-    }
+    "minecraft:dirt",
+    "farmersdelight:straw",
+    "farmersdelight:straw",
+    "minecraft:bone_meal",
+    "minecraft:bone_meal",
+    "#c:dusts/wood",
+    "#c:dusts/wood",
+    "#c:dusts/wood",
+    "#c:dusts/wood"
   ],
   "result": {
     "count": 1,

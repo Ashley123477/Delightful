@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:silver_knife"
-  },
+  "ingredient": "delightful:silver_knife",
   "result": {
     "id": "eidolon:silver_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "eidolon:silver_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "eidolon:silver_nugget"
     }
   ]
 }

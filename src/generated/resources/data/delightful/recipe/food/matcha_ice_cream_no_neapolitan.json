@@ -12,24 +12,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:matcha"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "item": "minecraft:ice"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:bowl",
+    "#c:matcha",
+    "#c:buckets/milk",
+    "minecraft:ice",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:matcha_ice_cream"
   }
 }

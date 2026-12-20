@@ -26,8 +26,8 @@
       "modid": "brewinandchewin"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "brewincompatdelight:tequila"
+      "type": "neoforge:registered",
+      "value": "brewincompatdelight:tequila"
     },
     {
       "type": "neoforge:not",
@@ -35,12 +35,12 @@
         "type": "neoforge:and",
         "values": [
           {
-            "type": "neoforge:item_exists",
-            "item": "sob:tequila"
+            "type": "neoforge:registered",
+            "value": "sob:tequila"
           },
           {
-            "type": "neoforge:item_exists",
-            "item": "atmospheric:agave"
+            "type": "neoforge:registered",
+            "value": "atmospheric:agave"
           }
         ]
       }

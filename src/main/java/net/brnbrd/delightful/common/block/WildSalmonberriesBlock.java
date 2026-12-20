@@ -1,13 +1,14 @@
 package net.brnbrd.delightful.common.block;
 
+import net.minecraft.world.InteractionResult;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+
+
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +26,7 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 
 public class WildSalmonberriesBlock extends WildCropBlock {
 	public WildSalmonberriesBlock() {
-		super(MobEffects.REGENERATION, 6, BlockBehaviour.Properties.ofFullCopy(ModBlocks.WILD_BEETROOTS.get()));
+		super(MobEffects.REGENERATION, 6, DelightfulBlocks.copy(ModBlocks.WILD_BEETROOTS.get()));
 	}
 
 	@SuppressWarnings("deprecation")
@@ -34,12 +35,12 @@ public class WildSalmonberriesBlock extends WildCropBlock {
 		final ItemStack itemInHand = player.getItemInHand(hand);
 		final boolean isShears = itemInHand.is(Tags.Items.TOOLS_SHEAR);
 		popResource(level, pos, Util.getStack(DelightfulItems.SALMONBERRIES, isShears ? 2 : 1));
-		level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.8F + level.random.nextFloat() * 0.4F);
-		if (isShears) itemInHand.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+		level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.8F + level.getRandom().nextFloat() * 0.4F);
+		if (isShears) itemInHand.hurtAndBreak(1, player, hand.asEquipmentSlot());
 		final BlockState newState = this.getPickedBushState();
 		level.setBlock(pos, newState, 2);
 		level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
-		return InteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	private BlockState getPickedBushState() {
@@ -49,11 +50,11 @@ public class WildSalmonberriesBlock extends WildCropBlock {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 		Player player, InteractionHand hand, BlockHitResult hit) {
 		if (stack.is(Items.BONE_MEAL)) {
 			// bone meal shouldn't pick it
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS;
 		}
 		return Util.itemInteraction(interact(state, level, pos, player, hand, hit));
 	}

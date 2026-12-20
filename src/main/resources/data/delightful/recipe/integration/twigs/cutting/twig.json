@@ -1,19 +1,18 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "twigs:twig"
-    }
+    "twigs:twig"
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "axe_dig"
-    },
-    {
-      "tag": "minecraft:axes"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "axe_dig"
+      },
+      "#minecraft:axes"
+    ]
+  },
   "result": [
     {
       "item": {
@@ -24,8 +23,8 @@
   ],
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "twigs:twig"
+      "type": "neoforge:registered",
+      "value": "twigs:twig"
     }
   ]
 }

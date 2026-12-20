@@ -3,35 +3,20 @@
   "category": "misc",
   "group": "fd_sweet_berry_cheesecake",
   "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
     {
-      "item": "minecraft:sweet_berries"
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        "#c:cheese/mild",
+        "#c:cheese/sweet"
+      ]
     },
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    [
-      {
-        "tag": "c:cheese/mild"
-      },
-      {
-        "tag": "c:cheese/sweet"
-      }
-    ],
-    {
-      "item": "farmersdelight:pie_crust"
-    }
+    "farmersdelight:pie_crust"
   ],
   "result": {
     "id": "farmersdelight:sweet_berry_cheesecake"

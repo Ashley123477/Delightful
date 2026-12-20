@@ -37,24 +37,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:pancakes"
-    },
-    {
-      "tag": "c:cheese/mild/cream"
-    },
-    {
-      "tag": "delightful:aged_roes"
-    },
-    {
-      "item": "farmersdelight:salmon_slice"
-    },
-    {
-      "tag": "c:foods/fruit/salmonberries"
-    }
+    "#c:pancakes",
+    "#c:cheese/mild/cream",
+    "#delightful:aged_roes",
+    "farmersdelight:salmon_slice",
+    "#c:foods/fruit/salmonberries"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:salmon_and_roe_blini"
   }
 }

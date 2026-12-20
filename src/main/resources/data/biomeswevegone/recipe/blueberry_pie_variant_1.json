@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:eggs"
-    }
+    "biomeswevegone:blueberries",
+    "minecraft:sugar",
+    "#c:eggs"
   ],
   "result": {
     "id": "biomeswevegone:blueberry_pie"
@@ -23,12 +17,12 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:blueberry_pie"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:blueberry_pie"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:blueberries"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:blueberries"
     }
   ]
 }

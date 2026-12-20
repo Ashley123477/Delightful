@@ -8,9 +8,11 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
+import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
@@ -39,12 +41,12 @@ final class ConditionalRecipes {
 		}
 
 		void build(RecipeOutput output, String namespace, String path) {
-			build(output, ResourceLocation.fromNamespaceAndPath(namespace, path));
+			build(output, Identifier.fromNamespaceAndPath(namespace, path));
 		}
 
-		void build(RecipeOutput output, ResourceLocation id) {
+		void build(RecipeOutput output, Identifier id) {
 			for (int i = 0; i < recipes.size(); i++) {
-				ResourceLocation recipeId = i == 0 ? id : id.withSuffix("_variant_" + i);
+				ResourceKey<Recipe<?>> recipeId = ResourceKey.create(Registries.RECIPE, i == 0 ? id : id.withSuffix("_variant_" + i));
 				RecipeOutput conditional = output.withConditions(recipeConditions.get(i));
 				recipes.get(i).accept(new RecipeOutput() {
 					@Override
@@ -53,7 +55,12 @@ final class ConditionalRecipes {
 					}
 
 					@Override
-					public void accept(ResourceLocation originalId, Recipe<?> recipe, AdvancementHolder advancement, ICondition... conditions) {
+					public void includeRootAdvancement() {
+						conditional.includeRootAdvancement();
+					}
+
+					@Override
+					public void accept(ResourceKey<Recipe<?>> originalId, Recipe<?> recipe, AdvancementHolder advancement, ICondition... conditions) {
 						if (advancement != null) {
 							Advancement value = advancement.value();
 							var criteria = new LinkedHashMap<String, Criterion<?>>(value.criteria());
@@ -63,7 +70,7 @@ final class ConditionalRecipes {
 								new AdvancementRewards(rewards.experience(), rewards.loot(),
 									rewards.recipes().stream().map(id -> id.equals(originalId) ? recipeId : id).toList(), rewards.function()),
 								criteria, value.requirements(), value.sendsTelemetryEvent());
-							advancement = new AdvancementHolder(recipeId.withPrefix("recipes/"), updated);
+							advancement = new AdvancementHolder(recipeId.identifier().withPrefix("recipes/"), updated);
 						}
 						conditional.accept(recipeId, recipe, advancement, conditions);
 					}

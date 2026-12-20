@@ -4,7 +4,7 @@ import net.brnbrd.delightful.Delightful;
 import net.brnbrd.delightful.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
@@ -161,7 +161,7 @@ public enum Modid {
 		return Mods.stringLoaded(this.get());
 	}
 
-	public ResourceLocation rl(String path) {
+	public Identifier rl(String path) {
 		return Util.rl(this, path);
 	}
 
@@ -176,7 +176,7 @@ public enum Modid {
 
 	@Nullable
 	public Item item(@NotNull String name) {
-		return BuiltInRegistries.ITEM.get(this.rl(name));
+		return BuiltInRegistries.ITEM.getValue(this.rl(name));
 	}
 
 	public ItemStack itemStack(@NotNull String name) {
@@ -190,7 +190,7 @@ public enum Modid {
 	@NotNull
  	public Item item(String name, @NotNull Item backup) {
 		if (this.itemExists(name)) {
-			Item returnItem = BuiltInRegistries.ITEM.get(this.rl(name));
+			Item returnItem = BuiltInRegistries.ITEM.getValue(this.rl(name));
 			if (returnItem != null) return returnItem;
 		}
 		return backup;
@@ -202,13 +202,13 @@ public enum Modid {
 
 	@Nullable
 	public Block block(@NotNull String name) {
-		return BuiltInRegistries.BLOCK.get(this.rl(name));
+		return BuiltInRegistries.BLOCK.getValue(this.rl(name));
 	}
 
 	@NotNull
 	public Block block(String name, @NotNull Block backup) {
 		if (this.blockExists(name)) {
-			Block returnBlock = BuiltInRegistries.BLOCK.get(this.rl(name));
+			Block returnBlock = BuiltInRegistries.BLOCK.getValue(this.rl(name));
 			if (returnBlock != null) return returnBlock;
 		}
 		return backup;

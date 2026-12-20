@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "upgrade_aquatic:mulberry_pie"
-    }
+    "upgrade_aquatic:mulberry_pie"
   ],
   "result": [
     {
@@ -13,23 +11,24 @@
       }
     }
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "knife_dig"
-    },
-    {
-      "tag": "c:tools/knife"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "knife_dig"
+      },
+      "#c:tools/knife"
+    ]
+  },
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",
       "value": "mulberry_pie_slice"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "upgrade_aquatic:mulberry_pie"
+      "type": "neoforge:registered",
+      "value": "upgrade_aquatic:mulberry_pie"
     }
   ]
 }

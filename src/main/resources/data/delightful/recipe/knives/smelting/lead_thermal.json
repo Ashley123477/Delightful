@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "delightful:lead_knife"
-  },
+  "ingredient": "delightful:lead_knife",
   "result": {
     "id": "thermal:lead_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "thermal:lead_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "thermal:lead_nugget"
     }
   ]
 }

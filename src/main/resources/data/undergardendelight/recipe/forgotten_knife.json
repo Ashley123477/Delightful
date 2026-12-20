@@ -1,21 +1,15 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "c:ingots/forgotten_metal"
-  },
-  "base": {
-    "item": "undergardendelight:cloggrum_knife"
-  },
+  "addition": "#c:ingots/forgotten_metal",
+  "base": "undergardendelight:cloggrum_knife",
   "result": {
     "id": "undergardendelight:forgotten_knife"
   },
-  "template": {
-    "tag": "undergarden:forgotten_upgrade_smithing_template"
-  },
+  "template": "#undergarden:forgotten_upgrade_smithing_template",
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "undergardendelight:forgotten_knife"
+      "type": "neoforge:registered",
+      "value": "undergardendelight:forgotten_knife"
     },
     {
       "type": "neoforge:not",

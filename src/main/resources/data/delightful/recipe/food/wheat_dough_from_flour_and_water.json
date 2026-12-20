@@ -2,30 +2,25 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    [
-      {
-        "tag": "c:water"
-      },
-      {
-        "type": "neoforge:components",
-        "items": "minecraft:potion",
-        "components": {
-          "minecraft:potion_contents": {
-            "potion": "minecraft:water"
-          }
-        },
-        "strict": false
-      }
-    ],
     {
-      "tag": "c:dusts/flour/wheat"
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        "#c:water",
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:water"
+            }
+          },
+          "strict": false
+        }
+      ]
     },
-    {
-      "tag": "c:dusts/flour/wheat"
-    },
-    {
-      "tag": "c:dusts/flour/wheat"
-    }
+    "#c:dusts/flour/wheat",
+    "#c:dusts/flour/wheat",
+    "#c:dusts/flour/wheat"
   ],
   "result": {
     "count": 3,

@@ -16,14 +16,14 @@ import net.brnbrd.delightful.compat.brewinandchewin.BrewinChewinCompat;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagEntry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -34,8 +34,8 @@ import vectorwing.farmersdelight.common.tag.CompatibilityTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class DelightfulItemTagProvider extends ItemTagsProvider {
-	public DelightfulItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, CompletableFuture<TagLookup<Block>> blockTagProvider, @Nullable ExistingFileHelper existingFileHelper) {
-		super(output, provider, blockTagProvider, Delightful.MODID, existingFileHelper);
+	public DelightfulItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
+		super(output, provider, Delightful.MODID);
 	}
 
 	@Override
@@ -120,58 +120,58 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 		// Delightful
 		this.tag(DelightfulItemTags.ROASTED_MARSHMALLOWS)
 			.add(DelightfulItems.COOKED_MARSHMALLOW_STICK.get())
-			.addOptional(Modid.HH.rl("roasted_marshmallow_stick"));
+			.add(TagEntry.optionalElement(Modid.HH.rl("roasted_marshmallow_stick")));
 		this.tag(DelightfulItemTags.VEGETARIAN_PATTIES)
-			.addOptional(Modid.MD.rl("vegan_patty"))
-			.addOptional(Modid.VEG.rl("cooked_vegetarian_patty"));
+			.add(TagEntry.optionalElement(Modid.MD.rl("vegan_patty")))
+			.add(TagEntry.optionalElement(Modid.VEG.rl("cooked_vegetarian_patty")));
 		this.tag(DelightfulItemTags.PATTIES)
 			.addTag(DelightfulItemTags.VEGETARIAN_PATTIES)
 			.add(ModItems.BEEF_PATTY.get());
 		this.tag(DelightfulItemTags.ROTTEN)
 			.add(Items.ROTTEN_FLESH)
-			.addOptional(Modid.RL.rl("rotten_chunk"))
-			.addOptional(Modid.UG.rl("rotten_blisterberry"));
+			.add(TagEntry.optionalElement(Modid.RL.rl("rotten_chunk")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("rotten_blisterberry")));
 		this.tag(DelightfulItemTags.SPITE)
-			.addOptional(Modid.ECO.rl("prickly_pear"))
-			.addOptional(Modid.ECO.rl("cooked_prickly_pear"));
+			.add(TagEntry.optionalElement(Modid.ECO.rl("prickly_pear")))
+			.add(TagEntry.optionalElement(Modid.ECO.rl("cooked_prickly_pear")));
 		this.tag(DelightfulItemTags.FIRE_KNIVES)
 			.add(Knives.FIERY.get())
 			.add(Knives.KIWANO.get())
 			.add(Knives.BLAZING.get());
 		this.tag(DelightfulItemTags.COMPAT_PIES)
-			.addOptional(Modid.AN.rl("source_berry_pie"))
-			.addOptional(Modid.UG.rl("gloomgourd_pie"))
-			.addOptional(Modid.BWG.rl(BWGCompat.blueberry_pie))
-			.addOptional(Modid.BWG.rl(BWGCompat.green_apple_pie))
-			.addOptional(Modid.UE.rl(UnusualEndCompat.chorus_pie))
-			.addOptional(Modid.UA.rl(AquaticCompat.mulberry_pie))
-			.addOptional(Modid.AT.rl(AtmosphericCompat.PASSION_FRUIT_TART))
-			.addOptional(Modid.WS.rl(WindsweptCompat.MUTTON_PIE));
+			.add(TagEntry.optionalElement(Modid.AN.rl("source_berry_pie")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("gloomgourd_pie")))
+			.add(TagEntry.optionalElement(Modid.BWG.rl(BWGCompat.blueberry_pie)))
+			.add(TagEntry.optionalElement(Modid.BWG.rl(BWGCompat.green_apple_pie)))
+			.add(TagEntry.optionalElement(Modid.UE.rl(UnusualEndCompat.chorus_pie)))
+			.add(TagEntry.optionalElement(Modid.UA.rl(AquaticCompat.mulberry_pie)))
+			.add(TagEntry.optionalElement(Modid.AT.rl(AtmosphericCompat.PASSION_FRUIT_TART)))
+			.add(TagEntry.optionalElement(Modid.WS.rl(WindsweptCompat.MUTTON_PIE)));
 
 		// FD/Vanilla Crops
-		this.tag(CommonTags.Items.CROPS_TOMATO).addOptional(Modid.SAS.rl("tomato_slices"));
+		this.tag(CommonTags.Items.CROPS_TOMATO).add(TagEntry.optionalElement(Modid.SAS.rl("tomato_slices")));
 		this.tag(CommonTags.Items.CROPS_ONION)
-			.addOptional(Modid.BWG.rl("oddion_bulb"))
-			.addOptional(Modid.SAS.rl("sliced_onion"));
+			.add(TagEntry.optionalElement(Modid.BWG.rl("oddion_bulb")))
+			.add(TagEntry.optionalElement(Modid.SAS.rl("sliced_onion")));
 		this.tag(Tags.Items.CROPS_POTATO)
-			.addOptional(Modid.MOD.rl("diced_potatoes"))
-			.addOptional(Modid.CAD.rl("potato_slice"));
-		this.tag(Tags.Items.CROPS_CARROT).addOptional(Modid.SAS.rl("chopped_carrot"));
-		this.tag(Tags.Items.CROPS_BEETROOT).addOptional(Modid.SAS.rl("chopped_beetroot"));
+			.add(TagEntry.optionalElement(Modid.MOD.rl("diced_potatoes")))
+			.add(TagEntry.optionalElement(Modid.CAD.rl("potato_slice")));
+		this.tag(Tags.Items.CROPS_CARROT).add(TagEntry.optionalElement(Modid.SAS.rl("chopped_carrot")));
+		this.tag(Tags.Items.CROPS_BEETROOT).add(TagEntry.optionalElement(Modid.SAS.rl("chopped_beetroot")));
 
 		// Other Crops
 		this.tag(DelightfulItemTags.CROPS_ACORN).addTag(DelightfulItemTags.NUTS_ACORN);
 		this.tag(DelightfulItemTags.CROPS_CACTUS)
 			.add(DelightfulItems.CACTUS_FLESH.get())
-			.addOptionalTag(Modid.C.rl("crops/cactus_paddle"));
+			.add(TagEntry.optionalTag(Modid.C.rl("crops/cactus_paddle")));
 		this.tag(DelightfulItemTags.CROPS_CORN)
-			.addOptional(Modid.CD.rl("corn_cob"))
-			.addOptional(Modid.HH.rl("corn"))
-			.addOptional(Modid.CORN.rl("corn"));
+			.add(TagEntry.optionalElement(Modid.CD.rl("corn_cob")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("corn")))
+			.add(TagEntry.optionalElement(Modid.CORN.rl("corn")));
 		this.tag(DelightfulItemTags.CROPS_GINGER)
-			.addOptionalTag(Modid.C.rl("foods/vegetable/ginger"))
-			.addOptional(Modid.SS.rl("ginger"))
-			.addOptional(Modid.WS.rl("ginger_root"));
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/vegetable/ginger")))
+			.add(TagEntry.optionalElement(Modid.SS.rl("ginger")))
+			.add(TagEntry.optionalElement(Modid.WS.rl("ginger_root")));
 		this.tag(Util.it("c", "crops")).replace(false)
 			.addTag(DelightfulItemTags.CROPS_ACORN)
 			.addTag(DelightfulItemTags.CROPS_CACTUS)
@@ -184,17 +184,17 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 
 		// Vegetables
 		this.tag(Util.it("c", "foods/vegetable/ghost_pepper"))
-			.addOptionalTag(Util.rl("c", "foods/ghost_pepper"))
-			.addOptionalTag(Util.rl("c", "vegetables/ghost_pepper"))
-			.addOptional(Modid.VD.rl("ghost_pepper"));
+			.add(TagEntry.optionalTag(Util.rl("c", "foods/ghost_pepper")))
+			.add(TagEntry.optionalTag(Util.rl("c", "vegetables/ghost_pepper")))
+			.add(TagEntry.optionalElement(Modid.VD.rl("ghost_pepper")));
 		this.tag(DelightfulItemTags.VEGETABLES_SPICY)
-			.addOptionalTag(Modid.C.rl("foods/vegetable/ghost_pepper"))
-			.addOptionalTag(Modid.C.rl("chilipepper"))
-			.addOptionalTag(Modid.C.rl("chile_peppers"))
-			.addOptionalTag(Modid.C.rl("crops/chile_pepper"))
-			.addOptionalTag(Modid.CR.rl("hot_nether_fruits"))
-			.addOptional(Modid.MND.rl("bullet_pepper"));
-		this.tag(DelightfulItemTags.VEGETABLES_CUCUMBER).addOptional(Modid.CD.rl("cucumber"));
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/vegetable/ghost_pepper")))
+			.add(TagEntry.optionalTag(Modid.C.rl("chilipepper")))
+			.add(TagEntry.optionalTag(Modid.C.rl("chile_peppers")))
+			.add(TagEntry.optionalTag(Modid.C.rl("crops/chile_pepper")))
+			.add(TagEntry.optionalTag(Modid.CR.rl("hot_nether_fruits")))
+			.add(TagEntry.optionalElement(Modid.MND.rl("bullet_pepper")));
+		this.tag(DelightfulItemTags.VEGETABLES_CUCUMBER).add(TagEntry.optionalElement(Modid.CD.rl("cucumber")));
 		this.tag(Util.it("c", "foods/vegetable")).replace(false)
 			.addTag(DelightfulItemTags.VEGETABLES_CUCUMBER)
 			.addTag(DelightfulItemTags.VEGETABLES_SPICY);
@@ -209,18 +209,18 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			"pomegranate", "pomelo", "prickly_pear", "rambutan", "raspberries", "redcurrant", "salmonberries",
 			"sourceberry", "strawberry", "sweet_berries", "torchberries", "walnut", "whitecurrant", "wild_berries", "yucca"}) {
 			this.tag(Util.it("c", "foods/fruit/" + fruit))
-				.addOptionalTag(Util.rl("c", "foods/" + fruit))
-				.addOptionalTag(Util.rl("c", "fruits/" + fruit));
+				.add(TagEntry.optionalTag(Util.rl("c", "foods/" + fruit)))
+				.add(TagEntry.optionalTag(Util.rl("c", "fruits/" + fruit)));
 		}
 		for (String fruit : new String[]{"banana", "strawberry", "fig", "lemon", "lime", "mangosteen",
 			"mulberry", "orange", "passion_fruit", "pomegranate"}) {
 			this.tag(DelightfulItemTags.FRUITS).addTag(Util.it("c", "foods/fruit/" + fruit));
 		}
 		this.tag(Util.it("c", "foods/fruit/banana"))
-			.addOptional(Modid.N.rl("banana"));
+			.add(TagEntry.optionalElement(Modid.N.rl("banana")));
 		this.tag(Util.it("c", "foods/fruit/strawberry"))
-			.addOptional(Modid.N.rl("strawberries"));
-		this.tag(Util.it("c", "foods/fruit/mulberry")).addOptional(Modid.UA.rl("mulberry"));
+			.add(TagEntry.optionalElement(Modid.N.rl("strawberries")));
+		this.tag(Util.it("c", "foods/fruit/mulberry")).add(TagEntry.optionalElement(Modid.UA.rl("mulberry")));
 		this.tag(DelightfulItemTags.FRUITS_APPLE).add(Items.APPLE);
 		this.tag(DelightfulItemTags.FRUITS_MELON).add(Items.MELON_SLICE);
 		this.tag(DelightfulItemTags.FRUITS_CHORUS).add(Items.CHORUS_FRUIT);
@@ -228,55 +228,55 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 		this.tag(DelightfulItemTags.FRUITS_GLOW_BERRIES).add(Items.GLOW_BERRIES);
 		this.tag(DelightfulItemTags.FRUITS_CANTALOUPE).add(DelightfulItems.CANTALOUPE_SLICE.get());
 		this.tag(DelightfulItemTags.FRUITS_SALMONBERRIES).add(DelightfulItems.SALMONBERRIES.get());
-		this.tag(DelightfulItemTags.FRUITS_KIWI).addOptional(Modid.HED.rl("kiwi"));
-		this.tag(DelightfulItemTags.FRUITS_GREEN_APPLE).addOptional(Modid.BWG.rl(BWGCompat.green_apple));
+		this.tag(DelightfulItemTags.FRUITS_KIWI).add(TagEntry.optionalElement(Modid.HED.rl("kiwi")));
+		this.tag(DelightfulItemTags.FRUITS_GREEN_APPLE).add(TagEntry.optionalElement(Modid.BWG.rl(BWGCompat.green_apple)));
 		this.tag(DelightfulItemTags.FRUITS_YUCCA)
-			.addOptional(Modid.AT.rl(AtmosphericCompat.YUCCA))
-			.addOptional(Modid.BWG.rl(BWGCompat.yucca));
+			.add(TagEntry.optionalElement(Modid.AT.rl(AtmosphericCompat.YUCCA)))
+			.add(TagEntry.optionalElement(Modid.BWG.rl(BWGCompat.yucca)));
 		this.tag(DelightfulItemTags.FRUITS_BLUEBERRIES)
-			.addOptional(Modid.HH.rl("blueberries"))
-			.addOptional(Modid.BWG.rl("blueberries"))
-			.addOptional(Modid.WB.rl("blueberries"))
-			.addOptional(Modid.NF.rl("blueberries"));
+			.add(TagEntry.optionalElement(Modid.HH.rl("blueberries")))
+			.add(TagEntry.optionalElement(Modid.BWG.rl("blueberries")))
+			.add(TagEntry.optionalElement(Modid.WB.rl("blueberries")))
+			.add(TagEntry.optionalElement(Modid.NF.rl("blueberries")));
 		this.tag(DelightfulItemTags.FRUITS_CURRANT)
-			.addOptionalTag(Modid.C.rl("foods/fruit/blackcurrant"))
-			.addOptional(Modid.RC.rl("blackcurrant"));
-		this.tag(DelightfulItemTags.FRUITS_REDCURRANT).addOptional(Modid.RC.rl("redcurrant"));
-		this.tag(DelightfulItemTags.FRUITS_WHITECURRANT).addOptional(Modid.RC.rl("whitecurrant"));
-		this.tag(DelightfulItemTags.FRUITS_BAOBAB).addOptional(Modid.BWG.rl(BWGCompat.baobab));
-		this.tag(DelightfulItemTags.FRUITS_PRICKLY_PEAR).addOptional(Modid.ECO.rl("prickly_pear"));
-		this.tag(DelightfulItemTags.FRUITS_TORCHBERRIES).addOptional(Modid.TF.rl("torchberries"));
-		this.tag(DelightfulItemTags.FRUITS_SOURCEBERRY).addOptional(Modid.AN.rl("sourceberry_bush"));
-		this.tag(DelightfulItemTags.FRUITS_ELDERBERRY).addOptional(Modid.RC.rl("elderberry"));
-		this.tag(DelightfulItemTags.FRUITS_GEARO_BERRY).addOptional(Modid.VD.rl("gearo_berry"));
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/blackcurrant")))
+			.add(TagEntry.optionalElement(Modid.RC.rl("blackcurrant")));
+		this.tag(DelightfulItemTags.FRUITS_REDCURRANT).add(TagEntry.optionalElement(Modid.RC.rl("redcurrant")));
+		this.tag(DelightfulItemTags.FRUITS_WHITECURRANT).add(TagEntry.optionalElement(Modid.RC.rl("whitecurrant")));
+		this.tag(DelightfulItemTags.FRUITS_BAOBAB).add(TagEntry.optionalElement(Modid.BWG.rl(BWGCompat.baobab)));
+		this.tag(DelightfulItemTags.FRUITS_PRICKLY_PEAR).add(TagEntry.optionalElement(Modid.ECO.rl("prickly_pear")));
+		this.tag(DelightfulItemTags.FRUITS_TORCHBERRIES).add(TagEntry.optionalElement(Modid.TF.rl("torchberries")));
+		this.tag(DelightfulItemTags.FRUITS_SOURCEBERRY).add(TagEntry.optionalElement(Modid.AN.rl("sourceberry_bush")));
+		this.tag(DelightfulItemTags.FRUITS_ELDERBERRY).add(TagEntry.optionalElement(Modid.RC.rl("elderberry")));
+		this.tag(DelightfulItemTags.FRUITS_GEARO_BERRY).add(TagEntry.optionalElement(Modid.VD.rl("gearo_berry")));
 		this.tag(DelightfulItemTags.FRUITS_RASPBERRIES)
-			.addOptional(Modid.HH.rl("raspberry"))
-			.addOptional(Modid.WB.rl("raspberry"));
-		this.tag(DelightfulItemTags.FRUITS_BLACKBERRIES).addOptional(Modid.WB.rl("blackberry"));
-		this.tag(DelightfulItemTags.FRUITS_CRANBERRIES).addOptional(Modid.WB.rl("cranberries"));
-		this.tag(DelightfulItemTags.FRUITS_WILD_BERRIES).addOptional(Modid.WS.rl("wild_berries"));
+			.add(TagEntry.optionalElement(Modid.HH.rl("raspberry")))
+			.add(TagEntry.optionalElement(Modid.WB.rl("raspberry")));
+		this.tag(DelightfulItemTags.FRUITS_BLACKBERRIES).add(TagEntry.optionalElement(Modid.WB.rl("blackberry")));
+		this.tag(DelightfulItemTags.FRUITS_CRANBERRIES).add(TagEntry.optionalElement(Modid.WB.rl("cranberries")));
+		this.tag(DelightfulItemTags.FRUITS_WILD_BERRIES).add(TagEntry.optionalElement(Modid.WS.rl("wild_berries")));
 		this.tag(DelightfulItemTags.FRUITS_CHERRY)
-			.addOptional(Modid.HH.rl("cherry"))
-			.addOptional(Modid.FA.rl("cherry_peach"));
-		this.tag(DelightfulItemTags.FRUITS_PLUM).addOptional(Modid.ENV.rl("plum"));
-		this.tag(DelightfulItemTags.FRUITS_BLOOD_ORANGE).addOptional(Modid.AT.rl("blood_orange"));
-		this.tag(DelightfulItemTags.FRUITS_DRAGON_FRUIT).addOptionalTag(Modid.C.rl("foods/fruit/pitaya"));
+			.add(TagEntry.optionalElement(Modid.HH.rl("cherry")))
+			.add(TagEntry.optionalElement(Modid.FA.rl("cherry_peach")));
+		this.tag(DelightfulItemTags.FRUITS_PLUM).add(TagEntry.optionalElement(Modid.ENV.rl("plum")));
+		this.tag(DelightfulItemTags.FRUITS_BLOOD_ORANGE).add(TagEntry.optionalElement(Modid.AT.rl("blood_orange")));
+		this.tag(DelightfulItemTags.FRUITS_DRAGON_FRUIT).add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/pitaya")));
 		this.tag(DelightfulItemTags.FRUITS).replace(false)
 			.addTag(Util.it("c", "foods/berry"))
 			.addTag(DelightfulItemTags.FRUITS_CITRUS)
 			.addTag(DelightfulItemTags.FRUITS_CHORUS)
 			.addTag(DelightfulItemTags.FRUITS_GREEN_APPLE)
 			.addTag(DelightfulItemTags.FRUITS_YUCCA)
-			.addOptionalTag(Modid.C.rl("black_grapes"))
-			.addOptionalTag(Modid.C.rl("green_grapes"))
-			.addOptional(Modid.AN.rl("mendosteen_pod"))
-			.addOptional(Modid.AN.rl("bombegranate_pod"))
-			.addOptional(Modid.AN.rl("frostaya_pod"))
-			.addOptional(Modid.AN.rl("bastion_pod"))
-			.addOptional(Modid.EE.rl("bolloom_fruit"))
-			.addOptional(Modid.EP.rl("oblifruit"))
-			.addOptional(Modid.UG.rl("droopvine_item"))
-			.addOptional(Util.rl("ars_elemental", "flashpine_pod"));
+			.add(TagEntry.optionalTag(Modid.C.rl("black_grapes")))
+			.add(TagEntry.optionalTag(Modid.C.rl("green_grapes")))
+			.add(TagEntry.optionalElement(Modid.AN.rl("mendosteen_pod")))
+			.add(TagEntry.optionalElement(Modid.AN.rl("bombegranate_pod")))
+			.add(TagEntry.optionalElement(Modid.AN.rl("frostaya_pod")))
+			.add(TagEntry.optionalElement(Modid.AN.rl("bastion_pod")))
+			.add(TagEntry.optionalElement(Modid.EE.rl("bolloom_fruit")))
+			.add(TagEntry.optionalElement(Modid.EP.rl("oblifruit")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("droopvine_item")))
+			.add(TagEntry.optionalElement(Util.rl("ars_elemental", "flashpine_pod")));
 		this.tag(Util.it("c", "foods/berry")).replace(false)
 			.addTag(DelightfulItemTags.FRUITS_SWEET_BERRIES)
 			.addTag(DelightfulItemTags.FRUITS_GLOW_BERRIES)
@@ -294,53 +294,53 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.addTag(DelightfulItemTags.FRUITS_CHERRY)
 			.addTag(DelightfulItemTags.FRUITS_WILD_BERRIES)
 			.addTag(DelightfulItemTags.FRUITS_GEARO_BERRY)
-			.addOptionalTag(Modid.C.rl("foods/fruit/strawberry"))
-			.addOptionalTag(Modid.C.rl("foods/fruit/mulberry"))
-			.addOptionalTag(Modid.C.rl("foods/fruit/hawberry"))
-			.addOptionalTag(Modid.C.rl("foods/fruit/bayberry"))
-			.addOptional(Modid.FRIGHT.rl("soul_berry"))
-			.addOptional(Modid.FRIGHT.rl("wither_berry"))
-			.addOptional(Modid.UG.rl("blisterberry"))
-			.addOptional(Modid.DD.rl("bloom_berries"))
-			.addOptional(Modid.EN.rl("zure_berry"))
-			.addOptional(Modid.EP.rl("pream_berry"))
-			.addOptional(Modid.UE.rl("warped_berries"))
-			.addOptional(Modid.AE.rl("blue_berry"))
-			.addOptional(Modid.AER.rl("zanberry"))
-			.addOptional(Modid.DA.rl("goldenleaf_berries"))
-			.addOptional(Modid.EXQ.rl("midnight_berries"));
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/strawberry")))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/mulberry")))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/hawberry")))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/bayberry")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("soul_berry")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("wither_berry")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("blisterberry")))
+			.add(TagEntry.optionalElement(Modid.DD.rl("bloom_berries")))
+			.add(TagEntry.optionalElement(Modid.EN.rl("zure_berry")))
+			.add(TagEntry.optionalElement(Modid.EP.rl("pream_berry")))
+			.add(TagEntry.optionalElement(Modid.UE.rl("warped_berries")))
+			.add(TagEntry.optionalElement(Modid.AE.rl("blue_berry")))
+			.add(TagEntry.optionalElement(Modid.AER.rl("zanberry")))
+			.add(TagEntry.optionalElement(Modid.DA.rl("goldenleaf_berries")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("midnight_berries")));
 		this.tag(DelightfulItemTags.FRUITS_CITRUS).replace(false)
 			.addTag(DelightfulItemTags.FRUITS_CITRON)
 			.addTag(DelightfulItemTags.FRUITS_BLOOD_ORANGE)
-			.addOptionalTag(DelightfulItemTags.FRUITS_ORANGE.location())
-			.addOptionalTag(DelightfulItemTags.FRUITS_MANDARIN.location())
-			.addOptionalTag(DelightfulItemTags.FRUITS_LIME.location())
-			.addOptionalTag(Modid.C.rl("foods/fruit/lemon"))
-			.addOptionalTag(Modid.C.rl("foods/fruit/grapefruit"))
-			.addOptionalTag(Modid.C.rl("foods/fruit/pomelo"));
+			.addOptionalTag(DelightfulItemTags.FRUITS_ORANGE)
+			.addOptionalTag(DelightfulItemTags.FRUITS_MANDARIN)
+			.addOptionalTag(DelightfulItemTags.FRUITS_LIME)
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/lemon")))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/grapefruit")))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/pomelo")));
 
 		// Crab
 		this.tag(DelightfulItemTags.RAW_CRAB) // Whole Crab
-			.addOptional(Modid.CRAB.rl("crab"))
-			.addOptionalTag(Util.rl("finsandtails", "spindly_gem_crabs"));
+			.add(TagEntry.optionalElement(Modid.CRAB.rl("crab")))
+			.add(TagEntry.optionalTag(Util.rl("finsandtails", "spindly_gem_crabs")));
 		this.tag(DelightfulItemTags.COOKED_CRAB) // Whole Crab
-			.addOptional(Modid.CRAB.rl("cooked_crab"));
+			.add(TagEntry.optionalElement(Modid.CRAB.rl("cooked_crab")));
 		// Cooked Crab Meat or Legs
 		this.tag(DelightfulItemTags.RAW_CRAB_MEAT)
-			.addOptional(Modid.Q.rl("crab_leg"));
+			.add(TagEntry.optionalElement(Modid.Q.rl("crab_leg")));
 		this.tag(DelightfulItemTags.COOKED_CRAB_MEAT)
-			.addOptional(Modid.CRAB.rl("crab_legs"))
-			.addOptional(Modid.ECO.rl("crab_meat"))
-			.addOptional(Modid.Q.rl("cooked_crab_leg"));
+			.add(TagEntry.optionalElement(Modid.CRAB.rl("crab_legs")))
+			.add(TagEntry.optionalElement(Modid.ECO.rl("crab_meat")))
+			.add(TagEntry.optionalElement(Modid.Q.rl("cooked_crab_leg")));
 		this.tag(DelightfulItemTags.CRAB_CLAW_COOKED)
-			.addOptional(Modid.CR.rl("chieftain_claw"))
-			.addOptional(Util.rl("finsandtails", "cooked_bull_crab_claw"));
+			.add(TagEntry.optionalElement(Modid.CR.rl("chieftain_claw")))
+			.add(TagEntry.optionalElement(Util.rl("finsandtails", "cooked_bull_crab_claw")));
 		this.tag(DelightfulItemTags.CRAB_CLAW)
 			.addTag(DelightfulItemTags.CRAB_CLAW_COOKED)
-			.addOptional(Modid.CRAB.rl("crab_claw"))
-			.addOptional(Modid.ECO.rl("crab_claw"))
-			.addOptional(Util.rl("finsandtails", "red_bull_crab_claw"))
-			.addOptional(Util.rl("finsandtails", "white_bull_crab_claw"));
+			.add(TagEntry.optionalElement(Modid.CRAB.rl("crab_claw")))
+			.add(TagEntry.optionalElement(Modid.ECO.rl("crab_claw")))
+			.add(TagEntry.optionalElement(Util.rl("finsandtails", "red_bull_crab_claw")))
+			.add(TagEntry.optionalElement(Util.rl("finsandtails", "white_bull_crab_claw")));
 
 		// Forge
 		this.tag(DelightfulItemTags.STORAGE_BLOCKS_SALMONBERRIES).add(DelightfulItems.SALMONBERRY_SACK.get());
@@ -364,338 +364,338 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.addTag(DelightfulItemTags.STORAGE_BLOCKS_GREEN_APPLE)
 			.addTag(DelightfulItemTags.STORAGE_BLOCKS_YUCCA_FRUIT)
 			.addTag(DelightfulItemTags.STORAGE_BLOCKS_BAOBAB_FRUIT);
-		this.tag(Tags.Items.MUSHROOMS).addOptional(Modid.FORA.rl("blewit_mushroom"));
-		this.tag(Tags.Items.TOOLS_FISHING_ROD).addOptional(Modid.RA.rl("flux_fishing_rod"));
-		this.tag(DelightfulItemTags.TOOLS_WRENCH).addOptional(Modid.FOR.rl("wrench"));
+		this.tag(Tags.Items.MUSHROOMS).add(TagEntry.optionalElement(Modid.FORA.rl("blewit_mushroom")));
+		this.tag(Tags.Items.TOOLS_FISHING_ROD).add(TagEntry.optionalElement(Modid.RA.rl("flux_fishing_rod")));
+		this.tag(DelightfulItemTags.TOOLS_WRENCH).add(TagEntry.optionalElement(Modid.FOR.rl("wrench")));
 		this.tag(Tags.Items.TOOLS).addTag(DelightfulItemTags.TOOLS_WRENCH);
 		this.tag(DelightfulItemTags.WRENCHES).addTag(DelightfulItemTags.TOOLS_WRENCH);
 		this.tag(DelightfulItemTags.ROE)
 			.add(DelightfulItems.STURGEON_ROE.get())
-			.addOptional(Modid.LFL.rl("cod_roe"))
-			.addOptional(Modid.LFL.rl("pufferfish_roe"))
-			.addOptional(Modid.LFL.rl("salmon_roe"))
-			.addOptional(Modid.LFL.rl("tropical_fish_roe"))
-			.addOptional(Modid.LMFL.rl("bass_roe"))
-			.addOptional(Modid.LMFL.rl("blizzard_fin_roe"))
-			.addOptional(Modid.LMFL.rl("catfish_roe"))
-			.addOptional(Modid.LMFL.rl("koi_roe"))
-			.addOptional(Modid.LMFL.rl("lanternfish_roe"))
-			.addOptional(Modid.LMFL.rl("lionfish_roe"))
-			.addOptional(Modid.LMFL.rl("perch_roe"))
-			.addOptional(Modid.LMFL.rl("pike_roe"))
-			.addOptional(Modid.CR.rl("tiger_prawn_roe"));
+			.add(TagEntry.optionalElement(Modid.LFL.rl("cod_roe")))
+			.add(TagEntry.optionalElement(Modid.LFL.rl("pufferfish_roe")))
+			.add(TagEntry.optionalElement(Modid.LFL.rl("salmon_roe")))
+			.add(TagEntry.optionalElement(Modid.LFL.rl("tropical_fish_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("bass_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("blizzard_fin_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("catfish_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("koi_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("lanternfish_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("lionfish_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("perch_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("pike_roe")))
+			.add(TagEntry.optionalElement(Modid.CR.rl("tiger_prawn_roe")));
 		this.tag(DelightfulItemTags.WATER)
 			.addTag(Util.it("c", "buckets/water"))
-			.addOptional(Modid.MD.rl("water_cup"));
+			.add(TagEntry.optionalElement(Modid.MD.rl("water_cup")));
 		this.tag(DelightfulItemTags.FLOWERS_AZALEA)
-			.addOptional(Modid.ECO.rl("azalea_flower"))
-			.addOptional(Modid.TWIG.rl("azalea_flowers"));
+			.add(TagEntry.optionalElement(Modid.ECO.rl("azalea_flower")))
+			.add(TagEntry.optionalElement(Modid.TWIG.rl("azalea_flowers")));
 		this.tag(DelightfulItemTags.FLOWERS_LAVENDER)
-			.addOptional(Modid.WS.rl("lavender"))
-			.addOptional(Modid.BOP.rl("lavender"))
-			.addOptional(Modid.BOP.rl("tall_lavender"));
+			.add(TagEntry.optionalElement(Modid.WS.rl("lavender")))
+			.add(TagEntry.optionalElement(Modid.BOP.rl("lavender")))
+			.add(TagEntry.optionalElement(Modid.BOP.rl("tall_lavender")));
 		this.tag(DelightfulItemTags.CLOVER)
-			.addOptional(Modid.BOP.rl("clover"))
-			.addOptional(Modid.BWG.rl("clover_patch"))
-			.addOptional(Modid.TF.rl("clover_patch"))
-			.addOptional(Util.rl("regions_unexplored", "clover"));
+			.add(TagEntry.optionalElement(Modid.BOP.rl("clover")))
+			.add(TagEntry.optionalElement(Modid.BWG.rl("clover_patch")))
+			.add(TagEntry.optionalElement(Modid.TF.rl("clover_patch")))
+			.add(TagEntry.optionalElement(Util.rl("regions_unexplored", "clover")));
 		this.tag(DelightfulItemTags.CACTI)
 			// Large
 			.add(Items.CACTUS)
-			.addOptional(Modid.BWG.rl("barrel_cactus"))
-			.addOptional(Modid.BWG.rl("flowering_barrel_cactus"))
-			.addOptional(Modid.BWG.rl("prickly_pear_cactus"))
-			.addOptional(Modid.BWG.rl("golden_spined_cactus"))
-			.addOptional(Modid.HAB.rl("ball_cactus_block"))
-			.addOptional(Modid.BM.rl("saguaro_cactus"))
+			.add(TagEntry.optionalElement(Modid.BWG.rl("barrel_cactus")))
+			.add(TagEntry.optionalElement(Modid.BWG.rl("flowering_barrel_cactus")))
+			.add(TagEntry.optionalElement(Modid.BWG.rl("prickly_pear_cactus")))
+			.add(TagEntry.optionalElement(Modid.BWG.rl("golden_spined_cactus")))
+			.add(TagEntry.optionalElement(Modid.HAB.rl("ball_cactus_block")))
+			.add(TagEntry.optionalElement(Modid.BM.rl("saguaro_cactus")))
 			// Small
-			.addOptionalTag(Modid.HAB.rl("ball_cacti"))
-			.addOptional(Modid.BWG.rl("mini_cactus"))
-			.addOptional(Modid.BOP.rl("tiny_cactus"))
-			.addOptional(Modid.AT.rl("barrel_cactus"))
-			.addOptional(Modid.BM.rl("barrel_cactus"))
-			.addOptional(Util.rl("naturesaura", "aura_cactus"));
+			.add(TagEntry.optionalTag(Modid.HAB.rl("ball_cacti")))
+			.add(TagEntry.optionalElement(Modid.BWG.rl("mini_cactus")))
+			.add(TagEntry.optionalElement(Modid.BOP.rl("tiny_cactus")))
+			.add(TagEntry.optionalElement(Modid.AT.rl("barrel_cactus")))
+			.add(TagEntry.optionalElement(Modid.BM.rl("barrel_cactus")))
+			.add(TagEntry.optionalElement(Util.rl("naturesaura", "aura_cactus")));
 		this.tag(DelightfulItemTags.MATCHA).add(DelightfulItems.MATCHA.get());
 		this.tag(Tags.Items.EGGS)
 			.add(Items.TURTLE_EGG)
-			.addOptional(Modid.SM.rl("tortoise_egg"))
-			.addOptional(Modid.NA.rl("tortoise_egg"))
-			.addOptional(Modid.NA.rl("duck_egg"))
-			.addOptional(Modid.Q.rl("egg_parrot_red_blue"))
-			.addOptional(Modid.Q.rl("egg_parrot_blue"))
-			.addOptional(Modid.Q.rl("egg_parrot_green"))
-			.addOptional(Modid.Q.rl("egg_parrot_yellow_blue"))
-			.addOptional(Modid.Q.rl("egg_parrot_gray"))
-			.addOptional(Modid.AUT.rl("turkey_egg"))
-			.addOptional(Modid.DA.rl("quail_egg"))
-			.addOptional(Util.rl("farmlife", "galliraptor_egg"))
-			.addOptional(Util.rl("etcetera", "eggple"));
+			.add(TagEntry.optionalElement(Modid.SM.rl("tortoise_egg")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("tortoise_egg")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("duck_egg")))
+			.add(TagEntry.optionalElement(Modid.Q.rl("egg_parrot_red_blue")))
+			.add(TagEntry.optionalElement(Modid.Q.rl("egg_parrot_blue")))
+			.add(TagEntry.optionalElement(Modid.Q.rl("egg_parrot_green")))
+			.add(TagEntry.optionalElement(Modid.Q.rl("egg_parrot_yellow_blue")))
+			.add(TagEntry.optionalElement(Modid.Q.rl("egg_parrot_gray")))
+			.add(TagEntry.optionalElement(Modid.AUT.rl("turkey_egg")))
+			.add(TagEntry.optionalElement(Modid.DA.rl("quail_egg")))
+			.add(TagEntry.optionalElement(Util.rl("farmlife", "galliraptor_egg")))
+			.add(TagEntry.optionalElement(Util.rl("etcetera", "eggple")));
 		this.tag(Util.it("c", "foods/cooked_egg"))
-			.addOptional(Modid.AA.rl("fried_egg"))
-			.addOptional(Modid.IN.rl("fried_egg"))
-			.addOptional(Modid.NA.rl("cooked_egg"));
+			.add(TagEntry.optionalElement(Modid.AA.rl("fried_egg")))
+			.add(TagEntry.optionalElement(Modid.IN.rl("fried_egg")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("cooked_egg")));
 		this.tag(DelightfulItemTags.DUSTS_SALT)
-			.addOptional(Modid.HH.rl("salt"))
-			.addOptional(Modid.VGND.rl("salt"));
+			.add(TagEntry.optionalElement(Modid.HH.rl("salt")))
+			.add(TagEntry.optionalElement(Modid.VGND.rl("salt")));
 		this.tag(DelightfulItemTags.SALT).addTag(DelightfulItemTags.DUSTS_SALT);
 		this.tag(DelightfulItemTags.DUSTS_FLOUR_WHEAT)
-			.addOptionalTag(Util.rl("c", "flours/wheat"))
-			.addOptional(Modid.CRE.rl("wheat_flour"))
-			.addOptional(Modid.PN.rl("wheat_flour"))
-			.addOptional(Modid.EIO.rl("flour"));
+			.add(TagEntry.optionalTag(Util.rl("c", "flours/wheat")))
+			.add(TagEntry.optionalElement(Modid.CRE.rl("wheat_flour")))
+			.add(TagEntry.optionalElement(Modid.PN.rl("wheat_flour")))
+			.add(TagEntry.optionalElement(Modid.EIO.rl("flour")));
 		this.tag(DelightfulItemTags.DUSTS_FLOUR)
 			.addTag(DelightfulItemTags.DUSTS_FLOUR_WHEAT)
-			.addOptionalTag(DelightfulItemTags.DUSTS_FLOUR_NUT.location());
+			.addOptionalTag(DelightfulItemTags.DUSTS_FLOUR_NUT);
 		this.tag(DelightfulItemTags.FLOUR).addTag(DelightfulItemTags.DUSTS_FLOUR);
 		this.tag(DelightfulItemTags.DUSTS_ENDER_PEARL)
-			.addOptional(Modid.TH.rl("ender_pearl_dust"))
-			.addOptional(Modid.EIO.rl("powdered_ender_pearl"))
-			.addOptional(Modid.AE2.rl("ender_dust"));
-		this.tag(DelightfulItemTags.DUSTS_WOOD).addOptional(Modid.FOR.rl("wood_pulp"));
+			.add(TagEntry.optionalElement(Modid.TH.rl("ender_pearl_dust")))
+			.add(TagEntry.optionalElement(Modid.EIO.rl("powdered_ender_pearl")))
+			.add(TagEntry.optionalElement(Modid.AE2.rl("ender_dust")));
+		this.tag(DelightfulItemTags.DUSTS_WOOD).add(TagEntry.optionalElement(Modid.FOR.rl("wood_pulp")));
 		this.tag(Tags.Items.DUSTS)
 			.addTag(DelightfulItemTags.DUSTS_SALT)
 			.addTag(DelightfulItemTags.DUSTS_FLOUR)
 			.addTag(DelightfulItemTags.DUSTS_ENDER_PEARL)
 			.addTag(DelightfulItemTags.DUSTS_WOOD)
-			.addOptional(Modid.AND.rl("wilden_horn_powder"))
-			.addOptional(Modid.AND.rl("wilden_spike_powder"))
-			.addOptional(Modid.DD.rl("soul_dust"))
-			.addOptional(Modid.RA.rl("flux_dust"))
-			.addOptionalTag(Modid.C.rl("dusts/prismalium"))
-			.addOptionalTag(Modid.C.rl("dusts/melodium"))
-			.addOptionalTag(Modid.C.rl("dusts/stellarium"));
+			.add(TagEntry.optionalElement(Modid.AND.rl("wilden_horn_powder")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("wilden_spike_powder")))
+			.add(TagEntry.optionalElement(Modid.DD.rl("soul_dust")))
+			.add(TagEntry.optionalElement(Modid.RA.rl("flux_dust")))
+			.add(TagEntry.optionalTag(Modid.C.rl("dusts/prismalium")))
+			.add(TagEntry.optionalTag(Modid.C.rl("dusts/melodium")))
+			.add(TagEntry.optionalTag(Modid.C.rl("dusts/stellarium")));
 		this.tag(DelightfulItemTags.DOUGH_CORN)
-			.addOptionalTag(Util.rl("c", "dough/corn"))
-			.addOptional(Modid.CD.rl("corn_dough"));
+			.add(TagEntry.optionalTag(Util.rl("c", "dough/corn")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("corn_dough")));
 		this.tag(DelightfulItemTags.DOUGH_NUT)
 			.add(DelightfulItems.NUT_DOUGH.get())
-			.addOptionalTag(Util.rl("c", "dough/nut"));
+			.add(TagEntry.optionalTag(Util.rl("c", "dough/nut")));
 		this.tag(Util.it("c", "foods/dough"))
 			.addTag(DelightfulItemTags.DOUGH_NUT)
 			.addTag(DelightfulItemTags.DOUGH_CORN)
-			.addOptionalTag(Util.rl("c", "doughs"));
+			.add(TagEntry.optionalTag(Util.rl("c", "doughs")));
 		this.tag(DelightfulItemTags.CORNBREAD)
-			.addOptional(Modid.CORN.rl("cornbread"))
-			.addOptional(Modid.HH.rl("cornbread"));
-		this.tag(DelightfulItemTags.BURGER_BUN).addOptional(Modid.SAS.rl("burger_bun"));
+			.add(TagEntry.optionalElement(Modid.CORN.rl("cornbread")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("cornbread")));
+		this.tag(DelightfulItemTags.BURGER_BUN).add(TagEntry.optionalElement(Modid.SAS.rl("burger_bun")));
 		this.tag(DelightfulItemTags.BATTER)
-			.addOptional(Modid.RUST.rl("batter"))
-			.addOptional(Modid.HH.rl("batter"));
+			.add(TagEntry.optionalElement(Modid.RUST.rl("batter")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("batter")));
 		this.tag(DelightfulItemTags.PANCAKES)
-			.addOptional(Modid.SUP.rl("pancake"))
-			.addOptional(Modid.AUT.rl("pancake"))
-			.addOptional(Modid.RUST.rl("pancake"))
-			.addOptional(Modid.RUST.rl("honey_pancake"))
-			.addOptional(Modid.RUST.rl("chocolate_pancake"))
-			.addOptional(Modid.RUST.rl("cherry_blossom_pancake"))
-			.addOptional(Modid.RUST.rl("vegetable_pancake"))
-			.addOptional(Modid.RUST.rl("pumpkin_pancake"));
+			.add(TagEntry.optionalElement(Modid.SUP.rl("pancake")))
+			.add(TagEntry.optionalElement(Modid.AUT.rl("pancake")))
+			.add(TagEntry.optionalElement(Modid.RUST.rl("pancake")))
+			.add(TagEntry.optionalElement(Modid.RUST.rl("honey_pancake")))
+			.add(TagEntry.optionalElement(Modid.RUST.rl("chocolate_pancake")))
+			.add(TagEntry.optionalElement(Modid.RUST.rl("cherry_blossom_pancake")))
+			.add(TagEntry.optionalElement(Modid.RUST.rl("vegetable_pancake")))
+			.add(TagEntry.optionalElement(Modid.RUST.rl("pumpkin_pancake")));
 		this.tag(Util.it("c", "foods/bread"))
 			.addTag(DelightfulItemTags.CORNBREAD)
 			.addTag(DelightfulItemTags.BURGER_BUN);
 		this.tag(DelightfulItemTags.HOT_SPICES)
 			.add(Items.BLAZE_POWDER)
 			.addTag(DelightfulItemTags.VEGETABLES_SPICY)
-			.addOptionalTag(Modid.MND.rl("hot_spice"));
+			.add(TagEntry.optionalTag(Modid.MND.rl("hot_spice")));
 		this.tag(DelightfulItemTags.AGED_ROES)
 			.add(DelightfulItems.AGED_ROE.get())
 			.add(DelightfulItems.CAVIAR.get());
 		this.tag(DelightfulItemTags.PUMPKINS_PUMPKIN_BLOCKS)
 			.add(Items.PUMPKIN)
 			.add(Items.CARVED_PUMPKIN)
-			.addOptional(Modid.AUT.rl("large_pumpkin_slice"))
-			.addOptional(Modid.AUT.rl("carved_large_pumpkin_slice"));
+			.add(TagEntry.optionalElement(Modid.AUT.rl("large_pumpkin_slice")))
+			.add(TagEntry.optionalElement(Modid.AUT.rl("carved_large_pumpkin_slice")));
 		this.tag(DelightfulItemTags.PUMPKINS)
 			.addTag(DelightfulItemTags.PUMPKINS_PUMPKIN_BLOCKS)
 			.add(ModItems.PUMPKIN_SLICE.get());
-		this.tag(DelightfulItemTags.COCONUT).addOptional(Modid.ECO.rl("coconut_slice"));
+		this.tag(DelightfulItemTags.COCONUT).add(TagEntry.optionalElement(Modid.ECO.rl("coconut_slice")));
 		this.tag(DelightfulItemTags.NUTS_ACORN)
 			.add(DelightfulItems.ACORN.get())
-			.addOptional(Modid.SEED.rl("acorn"))
-			.addOptional(Modid.FORA.rl("black_acorn"));
+			.add(TagEntry.optionalElement(Modid.SEED.rl("acorn")))
+			.add(TagEntry.optionalElement(Modid.FORA.rl("black_acorn")));
 		this.tag(DelightfulItemTags.NUTS_WALNUT)
-			.addOptionalTag(Modid.C.rl("walnut"))
-			.addOptionalTag(Modid.C.rl("foods/fruit/walnut"))
-			.addOptional(Modid.ECO.rl("walnut"))
-			.addOptional(Util.rl("caupona", "walnut"));
+			.add(TagEntry.optionalTag(Modid.C.rl("walnut")))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/walnut")))
+			.add(TagEntry.optionalElement(Modid.ECO.rl("walnut")))
+			.add(TagEntry.optionalElement(Util.rl("caupona", "walnut")));
 		this.tag(DelightfulItemTags.NUTS_PEANUT)
-			.addOptionalTag(Modid.C.rl("peanut"))
-			.addOptionalTag(Modid.C.rl("foods/fruit/peanut"))
-			.addOptionalTag(Modid.C.rl("crops/peanut"))
-			.addOptional(Modid.HH.rl("peanut"))
-			.addOptional(Util.rl("sprout", "peanut"));
+			.add(TagEntry.optionalTag(Modid.C.rl("peanut")))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/fruit/peanut")))
+			.add(TagEntry.optionalTag(Modid.C.rl("crops/peanut")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("peanut")))
+			.add(TagEntry.optionalElement(Util.rl("sprout", "peanut")));
 		this.tag(DelightfulItemTags.NUTS)
 			.addTag(DelightfulItemTags.NUTS_ACORN)
 			.addTag(DelightfulItemTags.NUTS_WALNUT)
 			.addTag(DelightfulItemTags.NUTS_PEANUT)
-			.addOptional(Modid.WS.rl("chestnuts"))
-			.addOptional(Modid.THI.rl("hazelnut"))
-			.addOptional(Util.rl("alexscaves", "pine_nuts"));
+			.add(TagEntry.optionalElement(Modid.WS.rl("chestnuts")))
+			.add(TagEntry.optionalElement(Modid.THI.rl("hazelnut")))
+			.add(TagEntry.optionalElement(Util.rl("alexscaves", "pine_nuts")));
 		this.tag(DelightfulItemTags.COOKED_NUTS)
 			.add(DelightfulItems.ROASTED_ACORN.get())
-			.addOptional(Modid.WS.rl("roasted_chestnuts"))
-			.addOptional(Modid.SOB.rl("roasted_peanuts"))
-			.addOptional(Modid.HH.rl("roasted_peanuts"))
-			.addOptional(Modid.VD.rl("roasted_peanut"));
-		this.tag(Tags.Items.STRINGS).addOptional(Modid.AN.rl("magebloom_fiber"));
+			.add(TagEntry.optionalElement(Modid.WS.rl("roasted_chestnuts")))
+			.add(TagEntry.optionalElement(Modid.SOB.rl("roasted_peanuts")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("roasted_peanuts")))
+			.add(TagEntry.optionalElement(Modid.VD.rl("roasted_peanut")));
+		this.tag(Tags.Items.STRINGS).add(TagEntry.optionalElement(Modid.AN.rl("magebloom_fiber")));
 		this.tag(DelightfulItemTags.JAMS_GLOW)
 			.add(DelightfulItems.GLOW_JAM_JAR.get())
-			.addOptionalTag(Modid.C.rl("jams/glow_berries"))
-			.addOptionalTag(Modid.C.rl("jams/glow_berry"))
-			.addOptional(BrewinChewinCompat.glowMarmalade)
-			.addOptional(Modid.FRD.rl("glowberry_jelly"))
-			.addOptional(Modid.HH.rl("glow_berry_jam"));
+			.add(TagEntry.optionalTag(Modid.C.rl("jams/glow_berries")))
+			.add(TagEntry.optionalTag(Modid.C.rl("jams/glow_berry")))
+			.add(TagEntry.optionalElement(BrewinChewinCompat.glowMarmalade))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("glowberry_jelly")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("glow_berry_jam")));
 		this.tag(DelightfulItemTags.JAMS)
 			.addTag(DelightfulItemTags.JAMS_GLOW)
 			.add(DelightfulItems.JAM_JAR.get())
 			.add(DelightfulItems.GLOW_JAM_JAR.get())
-			.addOptionalTag(Modid.C.rl("jam"))
-			.addOptionalTag(Modid.C.rl("jam_bottles"))
-			.addOptionalTag(Modid.SOB.rl("ingredients/preserves"))
-			.addOptionalTag(Modid.HH.rl("jelly"))
-			.addOptionalTag(Modid.WB.rl("berry_jams"))
-			.addOptionalTag(Modid.VD.rl("sweet_jam_bottles"))
-			.addOptional(Modid.BC.rl("sweet_berry_jam"))
-			.addOptional(Modid.BC.rl("apple_jelly"))
-			.addOptional(Modid.AND.rl("source_berry_jam"))
-			.addOptional(Modid.AND.rl("activated_mendosteen_jam"))
-			.addOptional(Modid.AND.rl("activated_bastion_jam"))
-			.addOptional(Modid.AND.rl("neutralized_frostaya_jam"))
-			.addOptional(Modid.AND.rl("neutralized_bombegrante_jam")) // Intentionally misspelled
-			.addOptional(Modid.NE.rl("jaboticaba_juice_bottle"))
-			.addOptional(Modid.NE.rl("jaboticaba_juice_fire_resistance"))
-			.addOptional(Modid.NE.rl("jaboticaba_juice_night_vision"))
-			.addOptional(Modid.NE.rl("jaboticaba_juice_saturation"))
-			.addOptional(Modid.NE.rl("jaboticaba_juice_wither_cure"))
-			.addOptional(Modid.SEED.rl("cherry_jam_jar"))
-			.addOptional(Modid.SEED.rl("rosehip_jam_jar"))
-			.addOptional(Modid.UA.rl("mulberry_jam_bottle"))
-			.addOptional(Modid.WS.rl("pinecone_jam_bottle"))
-			.addOptional(Modid.TH.rl("jelly"));
+			.add(TagEntry.optionalTag(Modid.C.rl("jam")))
+			.add(TagEntry.optionalTag(Modid.C.rl("jam_bottles")))
+			.add(TagEntry.optionalTag(Modid.SOB.rl("ingredients/preserves")))
+			.add(TagEntry.optionalTag(Modid.HH.rl("jelly")))
+			.add(TagEntry.optionalTag(Modid.WB.rl("berry_jams")))
+			.add(TagEntry.optionalTag(Modid.VD.rl("sweet_jam_bottles")))
+			.add(TagEntry.optionalElement(Modid.BC.rl("sweet_berry_jam")))
+			.add(TagEntry.optionalElement(Modid.BC.rl("apple_jelly")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("source_berry_jam")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("activated_mendosteen_jam")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("activated_bastion_jam")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("neutralized_frostaya_jam")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("neutralized_bombegrante_jam"))) // Intentionally misspelled
+			.add(TagEntry.optionalElement(Modid.NE.rl("jaboticaba_juice_bottle")))
+			.add(TagEntry.optionalElement(Modid.NE.rl("jaboticaba_juice_fire_resistance")))
+			.add(TagEntry.optionalElement(Modid.NE.rl("jaboticaba_juice_night_vision")))
+			.add(TagEntry.optionalElement(Modid.NE.rl("jaboticaba_juice_saturation")))
+			.add(TagEntry.optionalElement(Modid.NE.rl("jaboticaba_juice_wither_cure")))
+			.add(TagEntry.optionalElement(Modid.SEED.rl("cherry_jam_jar")))
+			.add(TagEntry.optionalElement(Modid.SEED.rl("rosehip_jam_jar")))
+			.add(TagEntry.optionalElement(Modid.UA.rl("mulberry_jam_bottle")))
+			.add(TagEntry.optionalElement(Modid.WS.rl("pinecone_jam_bottle")))
+			.add(TagEntry.optionalElement(Modid.TH.rl("jelly")));
 		this.tag(DelightfulItemTags.PEANUT_BUTTER)
-			.addOptional(Modid.HH.rl("peanut_butter"))
-			.addOptional(Modid.TH.rl("peanut_butter"))
-			.addOptional(Modid.CT.rl("peanut_butter"));
+			.add(TagEntry.optionalElement(Modid.HH.rl("peanut_butter")))
+			.add(TagEntry.optionalElement(Modid.TH.rl("peanut_butter")))
+			.add(TagEntry.optionalElement(Modid.CT.rl("peanut_butter")));
 		this.tag(DelightfulItemTags.NUT_BUTTER)
 			.addTag(DelightfulItemTags.PEANUT_BUTTER)
 			.add(DelightfulItems.NUT_BUTTER_BOTTLE.get())
-			.addOptional(Modid.THI.rl("hazelbutter"))
-			.addOptional(Modid.VD.rl("nut_mash_bottle"));
+			.add(TagEntry.optionalElement(Modid.THI.rl("hazelbutter")))
+			.add(TagEntry.optionalElement(Modid.VD.rl("nut_mash_bottle")));
 		this.tag(Util.it("c", "buckets/milk"))
-			.addOptional(Modid.AE.rl("skyroot_milk_bucket"))
-			.addOptional(Modid.BS.rl("ventium_milk_bucket"))
-			.addOptional(Modid.FA.rl("edelwood_milk_bucket"));
+			.add(TagEntry.optionalElement(Modid.AE.rl("skyroot_milk_bucket")))
+			.add(TagEntry.optionalElement(Modid.BS.rl("ventium_milk_bucket")))
+			.add(TagEntry.optionalElement(Modid.FA.rl("edelwood_milk_bucket")));
 		this.tag(DelightfulItemTags.CHEESE_MILD)
-			.addOptional(Modid.BC.rl("flaxen_cheese_wedge"))
-			.addOptional(Modid.HH.rl("cheddar_cheese_slice"))
-			.addOptional(Modid.HH.rl("goat_cheese_slice"))
-			.addOptional(Modid.CT.rl("cheese"))
-			.addOptional(Modid.TH.rl("cheese_wedge"))
-			.addOptional(Modid.CAD.rl("cheese_wheel_slice"))
-			.addOptional(Util.rl("ad_astra", "cheese"));
-		this.tag(DelightfulItemTags.CHEESE_SPICY).addOptional(Modid.BC.rl("scarlet_cheese_wedge"));
+			.add(TagEntry.optionalElement(Modid.BC.rl("flaxen_cheese_wedge")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("cheddar_cheese_slice")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("goat_cheese_slice")))
+			.add(TagEntry.optionalElement(Modid.CT.rl("cheese")))
+			.add(TagEntry.optionalElement(Modid.TH.rl("cheese_wedge")))
+			.add(TagEntry.optionalElement(Modid.CAD.rl("cheese_wheel_slice")))
+			.add(TagEntry.optionalElement(Util.rl("ad_astra", "cheese")));
+		this.tag(DelightfulItemTags.CHEESE_SPICY).add(TagEntry.optionalElement(Modid.BC.rl("scarlet_cheese_wedge")));
 		this.tag(DelightfulItemTags.CHEESE_SWEET)
-			.addOptional(Modid.SOB.rl("eumozz_cheese_wedge"))
-			.addOptional(Util.rl("farmlife", "tribull_cheese_wedge"));
+			.add(TagEntry.optionalElement(Modid.SOB.rl("eumozz_cheese_wedge")))
+			.add(TagEntry.optionalElement(Util.rl("farmlife", "tribull_cheese_wedge")));
 		this.tag(DelightfulItemTags.CHEESE)
 			.addTag(DelightfulItemTags.CHEESE_MILD)
 			.addTag(DelightfulItemTags.CHEESE_SPICY)
 			.addTag(DelightfulItemTags.CHEESE_SWEET)
-			.addOptionalTag(Modid.C.rl("cheeses"))
-			.addOptionalTag(Modid.BC.rl("cheese_wedges"))
-			.addOptionalTag(Modid.BC.rl("foods/cheese_wedge"));
+			.add(TagEntry.optionalTag(Modid.C.rl("cheeses")))
+			.add(TagEntry.optionalTag(Modid.BC.rl("cheese_wedges")))
+			.add(TagEntry.optionalTag(Modid.BC.rl("foods/cheese_wedge")));
 		this.tag(DelightfulItemTags.TEA_LEAVES_GREEN)
 			.add(DelightfulItems.GREEN_TEA_LEAF.get())
-			.addOptional(Modid.FR.rl("green_tea_leaves"))
-			.addOptional(Modid.TH.rl("tea"))
-			.addOptional(Modid.CT.rl("tea_leaves"));
+			.add(TagEntry.optionalElement(Modid.FR.rl("green_tea_leaves")))
+			.add(TagEntry.optionalElement(Modid.TH.rl("tea")))
+			.add(TagEntry.optionalElement(Modid.CT.rl("tea_leaves")));
 		this.tag(DelightfulItemTags.TEA_LEAVES)
 			.addTag(DelightfulItemTags.TEA_LEAVES_GREEN)
-			.addOptionalTag(Modid.FR.rl("tea_leaves"));
+			.add(TagEntry.optionalTag(Modid.FR.rl("tea_leaves")));
 		this.tag(DelightfulItemTags.RAW_RABBIT).add(Items.RABBIT);
 		this.tag(DelightfulItemTags.COOKED_RABBIT).add(Items.COOKED_RABBIT);
-		this.tag(DelightfulItemTags.RAW_FISHES_STURGEON).addOptional(Modid.TIDE.rl("sturgeon"));
+		this.tag(DelightfulItemTags.RAW_FISHES_STURGEON).add(TagEntry.optionalElement(Modid.TIDE.rl("sturgeon")));
 		this.tag(DelightfulItemTags.RAW_SQUID)
-			.addOptional(Modid.MD.rl("squid"))
-			.addOptional(Modid.MD.rl("glow_squid"))
-			.addOptional(Modid.CD.rl("squid"))
-			.addOptional(Modid.CD.rl("glow_squid"));
+			.add(TagEntry.optionalElement(Modid.MD.rl("squid")))
+			.add(TagEntry.optionalElement(Modid.MD.rl("glow_squid")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("squid")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("glow_squid")));
 		this.tag(DelightfulItemTags.RAW_FISHES_SQUID_TENTACLES)
-			.addOptional(Modid.MD.rl("tentacles"))
-			.addOptional(Modid.CD.rl("raw_calamari"))
-			.addOptional(Modid.OD.rl("tentacles"));
+			.add(TagEntry.optionalElement(Modid.MD.rl("tentacles")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("raw_calamari")))
+			.add(TagEntry.optionalElement(Modid.OD.rl("tentacles")));
 		this.tag(DelightfulItemTags.RAW_FISHES_SQUID)
 			.addTag(DelightfulItemTags.RAW_FISHES_SQUID_TENTACLES)
 			.addTag(DelightfulItemTags.RAW_SQUID);
 		this.tag(Util.it("c", "foods/raw_fish"))
 			.addTag(DelightfulItemTags.RAW_FISHES_STURGEON)
 			.addTag(DelightfulItemTags.RAW_FISHES_SQUID)
-			.addOptional(Modid.SF.rl("goliath_grouper"))
-			.addOptional(Modid.SF.rl("vampire_payara"))
-			.addOptional(Modid.SF.rl("golden_snook"))
-			.addOptional(Modid.SF.rl("sabretoothed_tigerfish"))
-			.addOptional(Modid.SF.rl("chromatic_arapaima"))
-			.addOptional(Modid.SF.rl("cyclops_mahimahi"))
-			.addOptional(Modid.SF.rl("storm_tarpon"))
-			.addOptional(Modid.SF.rl("blazing_oarfish"))
-			.addOptional(Modid.SF.rl("crystalline_snakehead"))
-			.addOptional(Modid.SF.rl("demon_gar"))
-			.addOptional(Modid.UG.rl("raw_gwibling"))
-			.addOptional(Modid.DA.rl("raw_aerglow_fish"))
-			.addOptional(Modid.BM.rl("glowfish"))
-			.addOptional(Modid.CRIT.rl("koi_fish"))
-			.addOptional(Modid.SPWN.rl("tuna_chunk"))
-			.addOptional(Modid.SPWN.rl("angler_fish"))
-			.addOptional(Util.rl("bettas", "betta_fish"));
+			.add(TagEntry.optionalElement(Modid.SF.rl("goliath_grouper")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("vampire_payara")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("golden_snook")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("sabretoothed_tigerfish")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("chromatic_arapaima")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("cyclops_mahimahi")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("storm_tarpon")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("blazing_oarfish")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("crystalline_snakehead")))
+			.add(TagEntry.optionalElement(Modid.SF.rl("demon_gar")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("raw_gwibling")))
+			.add(TagEntry.optionalElement(Modid.DA.rl("raw_aerglow_fish")))
+			.add(TagEntry.optionalElement(Modid.BM.rl("glowfish")))
+			.add(TagEntry.optionalElement(Modid.CRIT.rl("koi_fish")))
+			.add(TagEntry.optionalElement(Modid.SPWN.rl("tuna_chunk")))
+			.add(TagEntry.optionalElement(Modid.SPWN.rl("angler_fish")))
+			.add(TagEntry.optionalElement(Util.rl("bettas", "betta_fish")));
 		this.tag(DelightfulItemTags.COOKED_FISHES_SQUID)
-			.addOptional(Modid.CD.rl("cooked_squid"))
-			.addOptional(Modid.CD.rl("cooked_calamari"));
+			.add(TagEntry.optionalElement(Modid.CD.rl("cooked_squid")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("cooked_calamari")));
 		this.tag(Util.it("c", "foods/cooked_fish"))
 			.addTag(DelightfulItemTags.COOKED_FISHES_SQUID)
-			.addOptionalTag(Modid.TIDE.rl("cooked_fish"))
-			.addOptional(Modid.TIDE.rl("cooked_fish_slice"))
-			.addOptional(Modid.UG.rl("cooked_gwibling"))
-			.addOptional(Modid.DA.rl("cooked_aerglow_fish"))
-			.addOptional(Modid.BM.rl("cooked_glowfish"))
-			.addOptional(Modid.SPWN.rl("cooked_tuna_chunk"));
+			.add(TagEntry.optionalTag(Modid.TIDE.rl("cooked_fish")))
+			.add(TagEntry.optionalElement(Modid.TIDE.rl("cooked_fish_slice")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("cooked_gwibling")))
+			.add(TagEntry.optionalElement(Modid.DA.rl("cooked_aerglow_fish")))
+			.add(TagEntry.optionalElement(Modid.BM.rl("cooked_glowfish")))
+			.add(TagEntry.optionalElement(Modid.SPWN.rl("cooked_tuna_chunk")));
 		this.tag(DelightfulItemTags.RAW_VENISON_COMPAT)
-			.addOptional(Modid.ENV.rl("venison"))
-			.addOptional(Modid.NA.rl("venison"))
-			.addOptional(Modid.TF.rl("raw_venison"))
-			.addOptional(Modid.GOOD.rl("raw_venison"))
-			.addOptional(Modid.BS.rl("venison"));
+			.add(TagEntry.optionalElement(Modid.ENV.rl("venison")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("venison")))
+			.add(TagEntry.optionalElement(Modid.TF.rl("raw_venison")))
+			.add(TagEntry.optionalElement(Modid.GOOD.rl("raw_venison")))
+			.add(TagEntry.optionalElement(Modid.BS.rl("venison")));
 		this.tag(DelightfulItemTags.RAW_VENISON_CHOP_COMPAT)
-			.addOptional(Modid.AD.rl("venison_shanks"))
-			.addOptional(Modid.TFD.rl("raw_venison_rib"));
+			.add(TagEntry.optionalElement(Modid.AD.rl("venison_shanks")))
+			.add(TagEntry.optionalElement(Modid.TFD.rl("raw_venison_rib")));
 		this.tag(DelightfulItemTags.RAW_VENISON)
 			.add(DelightfulItems.VENISON_CHOPS.get())
 			.addTag(DelightfulItemTags.RAW_VENISON_CHOP_COMPAT)
 			.addTag(DelightfulItemTags.RAW_VENISON_COMPAT);
 		this.tag(DelightfulItemTags.COOKED_VENISON_COMPAT)
-			.addOptional(Modid.ENV.rl("cooked_venison"))
-			.addOptional(Modid.NA.rl("cooked_venison"))
-			.addOptional(Modid.TF.rl("cooked_venison"))
-			.addOptional(Modid.GOOD.rl("cooked_venison"))
-			.addOptional(Modid.BS.rl("cooked_venison"));
+			.add(TagEntry.optionalElement(Modid.ENV.rl("cooked_venison")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("cooked_venison")))
+			.add(TagEntry.optionalElement(Modid.TF.rl("cooked_venison")))
+			.add(TagEntry.optionalElement(Modid.GOOD.rl("cooked_venison")))
+			.add(TagEntry.optionalElement(Modid.BS.rl("cooked_venison")));
 		this.tag(DelightfulItemTags.COOKED_VENISON_CHOP_COMPAT)
-			.addOptional(Modid.AD.rl("cooked_venison_shanks"))
-			.addOptional(Modid.TFD.rl("cooked_venison_rib"));
+			.add(TagEntry.optionalElement(Modid.AD.rl("cooked_venison_shanks")))
+			.add(TagEntry.optionalElement(Modid.TFD.rl("cooked_venison_rib")));
 		this.tag(DelightfulItemTags.COOKED_VENISON)
 			.add(DelightfulItems.COOKED_VENISON_CHOPS.get())
 			.addTag(DelightfulItemTags.COOKED_VENISON_CHOP_COMPAT)
 			.addTag(DelightfulItemTags.COOKED_VENISON_COMPAT);
 		this.tag(DelightfulItemTags.RAW_GOAT)
 			.add(DelightfulItems.RAW_GOAT.get())
-			.addOptional(Modid.FUNC.rl("chevon"))
-			.addOptional(Modid.EXC.rl("chevon_chop"));
+			.add(TagEntry.optionalElement(Modid.FUNC.rl("chevon")))
+			.add(TagEntry.optionalElement(Modid.EXC.rl("chevon_chop")));
 		this.tag(DelightfulItemTags.COOKED_GOAT)
 			.add(DelightfulItems.COOKED_GOAT.get())
-			.addOptional(Modid.FUNC.rl("cooked_chevon"))
-			.addOptional(Modid.EXC.rl("cooked_chevon_chop"));
-		this.tag(DelightfulItemTags.RAW_DUCK).addOptional(Modid.NA.rl("duck"));
-		this.tag(DelightfulItemTags.COOKED_DUCK).addOptional(Modid.NA.rl("cooked_duck"));
+			.add(TagEntry.optionalElement(Modid.FUNC.rl("cooked_chevon")))
+			.add(TagEntry.optionalElement(Modid.EXC.rl("cooked_chevon_chop")));
+		this.tag(DelightfulItemTags.RAW_DUCK).add(TagEntry.optionalElement(Modid.NA.rl("duck")));
+		this.tag(DelightfulItemTags.COOKED_DUCK).add(TagEntry.optionalElement(Modid.NA.rl("cooked_duck")));
 		this.tag(DelightfulItemTags.FOODS_MEAT_RAW)
-			.addOptionalTag(Modid.C.rl("foods/raw_meat"))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/raw_meat")))
 			.addTag(Util.it("c", "foods/raw_fish"))
 			.addTag(Util.it("c", "foods/raw_chicken"))
 			.addTag(Util.it("c", "foods/raw_beef"))
@@ -705,21 +705,21 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.addTag(DelightfulItemTags.RAW_VENISON)
 			.addTag(DelightfulItemTags.RAW_CRAB)
 			.addTag(DelightfulItemTags.RAW_GOAT)
-			.addOptionalTag(Modid.C.rl("raw_duck"))
-			.addOptionalTag(Modid.C.rl("raw_turkey"))
-			.addOptional(Modid.NA.rl("bushmeat"))
-			.addOptional(Modid.AND.rl("wilden_meat"))
-			.addOptional(Modid.AND.rl("wilden_meat_slice"))
-			.addOptional(Modid.AND.rl("chimera_meat"))
-			.addOptional(Modid.AND.rl("chimera_meat_slice"))
-			.addOptional(Modid.CAD.rl("raw_donkey_meat"))
-			.addOptional(Modid.UG.rl("raw_dweller_meat"))
-			.addOptional(Modid.UG.rl("raw_gloomper_leg"))
-			.addOptional(Modid.EP.rl("behemoth_meat"))
-			.addOptional(Modid.FUNC.rl("frog_leg"))
-			.addOptional(Util.rl("frog_legs", "frog_legs"));
+			.add(TagEntry.optionalTag(Modid.C.rl("raw_duck")))
+			.add(TagEntry.optionalTag(Modid.C.rl("raw_turkey")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("bushmeat")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("wilden_meat")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("wilden_meat_slice")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("chimera_meat")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("chimera_meat_slice")))
+			.add(TagEntry.optionalElement(Modid.CAD.rl("raw_donkey_meat")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("raw_dweller_meat")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("raw_gloomper_leg")))
+			.add(TagEntry.optionalElement(Modid.EP.rl("behemoth_meat")))
+			.add(TagEntry.optionalElement(Modid.FUNC.rl("frog_leg")))
+			.add(TagEntry.optionalElement(Util.rl("frog_legs", "frog_legs")));
 		this.tag(DelightfulItemTags.FOODS_MEAT_COOKED)
-			.addOptionalTag(Modid.C.rl("foods/cooked_meat"))
+			.add(TagEntry.optionalTag(Modid.C.rl("foods/cooked_meat")))
 			.addTag(Util.it("c", "foods/cooked_fish"))
 			.addTag(Util.it("c", "foods/cooked_chicken"))
 			.addTag(Util.it("c", "foods/cooked_beef"))
@@ -729,161 +729,161 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.addTag(DelightfulItemTags.COOKED_VENISON)
 			.addTag(DelightfulItemTags.COOKED_CRAB)
 			.addTag(DelightfulItemTags.COOKED_GOAT)
-			.addOptionalTag(Modid.C.rl("cooked_duck"))
-			.addOptionalTag(Modid.C.rl("cooked_turkey"))
-			.addOptional(Modid.NA.rl("cooked_bushmeat"))
-			.addOptional(Modid.AND.rl("grilled_wilden_meat"))
-			.addOptional(Modid.AND.rl("grilled_wilden_meat_slice"))
-			.addOptional(Modid.AND.rl("grilled_chimera_meat"))
-			.addOptional(Modid.AND.rl("grilled_chimera_meat_slice"))
-			.addOptional(Modid.CAD.rl("cooked_donkey_meat"))
-			.addOptional(Modid.UG.rl("dweller_steak"))
-			.addOptional(Modid.UG.rl("gloomper_leg"))
-			.addOptional(Modid.EP.rl("behemoth_steak"))
-			.addOptional(Modid.FUNC.rl("cooked_frog_leg"))
-			.addOptional(Util.rl("frog_legs", "cooked_frog_legs"));
+			.add(TagEntry.optionalTag(Modid.C.rl("cooked_duck")))
+			.add(TagEntry.optionalTag(Modid.C.rl("cooked_turkey")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("cooked_bushmeat")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("grilled_wilden_meat")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("grilled_wilden_meat_slice")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("grilled_chimera_meat")))
+			.add(TagEntry.optionalElement(Modid.AND.rl("grilled_chimera_meat_slice")))
+			.add(TagEntry.optionalElement(Modid.CAD.rl("cooked_donkey_meat")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("dweller_steak")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("gloomper_leg")))
+			.add(TagEntry.optionalElement(Modid.EP.rl("behemoth_steak")))
+			.add(TagEntry.optionalElement(Modid.FUNC.rl("cooked_frog_leg")))
+			.add(TagEntry.optionalElement(Util.rl("frog_legs", "cooked_frog_legs")));
 		this.tag(DelightfulItemTags.FOODS_MEAT)
 			.addTag(DelightfulItemTags.FOODS_MEAT_RAW)
 			.addTag(DelightfulItemTags.FOODS_MEAT_COOKED)
 			.addTag(DelightfulItemTags.COOKED_CRAB_MEAT);
 		this.tag(DelightfulItemTags.CATTAIL)
-			.addOptional(Modid.BOP.rl("cattail"))
-			.addOptional(Util.rl("sprout", "cattail"))
-			.addOptional(Modid.BM.rl("cattail"));
+			.add(TagEntry.optionalElement(Modid.BOP.rl("cattail")))
+			.add(TagEntry.optionalElement(Util.rl("sprout", "cattail")))
+			.add(TagEntry.optionalElement(Modid.BM.rl("cattail")));
 		this.tag(DelightfulItemTags.GEMS_ROSE_QUARTZ)
-			.addOptional(Modid.BOP.rl("rose_quartz_chunk"))
-			.addOptional(Modid.CRE.rl("rose_quartz"));
-		this.tag(DelightfulItemTags.GEMS_ZANITE).addOptional(Modid.AE.rl("zanite_gemstone"));
+			.add(TagEntry.optionalElement(Modid.BOP.rl("rose_quartz_chunk")))
+			.add(TagEntry.optionalElement(Modid.CRE.rl("rose_quartz")));
+		this.tag(DelightfulItemTags.GEMS_ZANITE).add(TagEntry.optionalElement(Modid.AE.rl("zanite_gemstone")));
 		this.tag(DelightfulItemTags.CHOCOLATE)
-			.addOptionalTag(Modid.C.rl("chocolates"))
-			.addOptionalTag(Modid.C.rl("bars/chocolate"))
-			.addOptionalTag(Modid.C.rl("chocolatebar"))
-			.addOptionalTag(Modid.SUP.rl("chocolate_bars"))
-			.addOptional(Modid.N.rl("chocolate_bar"))
-			.addOptional(Modid.CRE.rl("bar_of_chocolate"))
-			.addOptional(Modid.HH.rl("chocolate_bar"));
-		this.tag(DelightfulItemTags.CARAMEL).addOptional(Modid.HH.rl("caramel"));
+			.add(TagEntry.optionalTag(Modid.C.rl("chocolates")))
+			.add(TagEntry.optionalTag(Modid.C.rl("bars/chocolate")))
+			.add(TagEntry.optionalTag(Modid.C.rl("chocolatebar")))
+			.add(TagEntry.optionalTag(Modid.SUP.rl("chocolate_bars")))
+			.add(TagEntry.optionalElement(Modid.N.rl("chocolate_bar")))
+			.add(TagEntry.optionalElement(Modid.CRE.rl("bar_of_chocolate")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("chocolate_bar")));
+		this.tag(DelightfulItemTags.CARAMEL).add(TagEntry.optionalElement(Modid.HH.rl("caramel")));
 		this.tag(DelightfulItemTags.SEEDS_SALMONBERRY).add(DelightfulItems.SALMONBERRY_PIPS.get());
 		this.tag(DelightfulItemTags.SEEDS_CANTALOUPE).add(DelightfulItems.CANTALOUPE_SEEDS.get());
 		this.tag(Util.it("c", "seeds"))
 			.addTag(DelightfulItemTags.SEEDS_SALMONBERRY)
 			.addTag(DelightfulItemTags.SEEDS_CANTALOUPE)
-			.addOptional(Modid.FR.rl("tea_seeds"));
-		this.tag(DelightfulItemTags.TORTILLA).addOptional(Modid.CD.rl("tortilla"));
+			.add(TagEntry.optionalElement(Modid.FR.rl("tea_seeds")));
+		this.tag(DelightfulItemTags.TORTILLA).add(TagEntry.optionalElement(Modid.CD.rl("tortilla")));
 		this.tag(Tags.Items.SEEDS)
-			.addOptional(Modid.VD.rl("oat_seeds"))
-			.addOptional(Modid.VD.rl("ghost_pepper_seeds"))
-			.addOptional(Modid.VD.rl("cucumber_seeds"))
-			.addOptional(Modid.FRD.rl("lemon_seeds"))
-			.addOptional(Modid.FRD.rl("hamimelon_seeds"));
+			.add(TagEntry.optionalElement(Modid.VD.rl("oat_seeds")))
+			.add(TagEntry.optionalElement(Modid.VD.rl("ghost_pepper_seeds")))
+			.add(TagEntry.optionalElement(Modid.VD.rl("cucumber_seeds")))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("lemon_seeds")))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("hamimelon_seeds")));
 		this.tag(DelightfulItemTags.BONES)
-			.addOptional(Modid.DD.rl("sculk_bone"))
-			.addOptional(Modid.TIDE.rl("fish_bone"))
-			.addOptional(Modid.NDU.rl("bonefish"))
-			.addOptional(Modid.UA.rl("thrasher_tooth"))
-			.addOptional(Modid.SM.rl("piranha_tooth"))
-			.addOptional(Util.rl("alexscaves", "heavy_bone"));
+			.add(TagEntry.optionalElement(Modid.DD.rl("sculk_bone")))
+			.add(TagEntry.optionalElement(Modid.TIDE.rl("fish_bone")))
+			.add(TagEntry.optionalElement(Modid.NDU.rl("bonefish")))
+			.add(TagEntry.optionalElement(Modid.UA.rl("thrasher_tooth")))
+			.add(TagEntry.optionalElement(Modid.SM.rl("piranha_tooth")))
+			.add(TagEntry.optionalElement(Util.rl("alexscaves", "heavy_bone")));
 		this.tag(DelightfulItemTags.SYRUP_BOTTLE)
-			.addOptionalTag(Modid.RUST.rl("syrup"))
-			.addOptional(Modid.AUT.rl("syrup_bottle"))
-			.addOptional(Modid.HH.rl("syrup_bottle"))
-			.addOptional(Modid.TH.rl("syrup_bottle"))
-			.addOptional(Modid.FORA.rl("birch_syrup_bottle"));
+			.add(TagEntry.optionalTag(Modid.RUST.rl("syrup")))
+			.add(TagEntry.optionalElement(Modid.AUT.rl("syrup_bottle")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("syrup_bottle")))
+			.add(TagEntry.optionalElement(Modid.TH.rl("syrup_bottle")))
+			.add(TagEntry.optionalElement(Modid.FORA.rl("birch_syrup_bottle")));
 		this.tag(DelightfulItemTags.SYRUP)
 			.addTag(DelightfulItemTags.SYRUP_BOTTLE)
-			.addOptional(Modid.TH.rl("syrup_bucket"));
+			.add(TagEntry.optionalElement(Modid.TH.rl("syrup_bucket")));
 		this.tag(DelightfulItemTags.COOKIES_SOURCE_BERRY)
 			.add(DelightfulItems.SOURCE_BERRY_COOKIE.get())
-			.addOptional(Modid.AND.rl("source_berry_cookie"));
+			.add(TagEntry.optionalElement(Modid.AND.rl("source_berry_cookie")));
 		this.tag(DelightfulItemTags.COOKIES)
 			.addTag(DelightfulItemTags.COOKIES_SOURCE_BERRY)
 			.add(Items.COOKIE)
 			.add(ModItems.HONEY_COOKIE.get())
 			.add(ModItems.SWEET_BERRY_COOKIE.get())
 			.add(DelightfulItems.GLOW_JAM_COOKIE.get())
-			.addOptional(Modid.FR.rl("green_tea_cookie"))
-			.addOptional(Modid.AD.rl("mulberry_cookie"))
-			.addOptional(Modid.AD.rl("maple_cookie"))
-			.addOptional(Modid.AD.rl("cherry_cookie"))
-			.addOptional(Modid.MD.rl("bat_cookie"))
-			.addOptional(Modid.VD.rl("oatmeal_cookie"))
-			.addOptional(Modid.HH.rl("peanut_butter_cookie"))
-			.addOptional(Modid.FRD.rl("persimmon_cookie"))
-			.addOptional(Modid.FRD.rl("lemon_cookie"))
-			.addOptional(Modid.FRD.rl("cranberry_cookie"))
-			.addOptional(Modid.FRD.rl("bayberry_cookie"))
-			.addOptional(Modid.FRIGHT.rl("cookie_flesh"))
-			.addOptional(Modid.FRIGHT.rl("cookie_spidereye"))
-			.addOptional(Modid.FRIGHT.rl("cookie_slimeapple"))
-			.addOptional(Modid.FRIGHT.rl("cookie_slime"))
-			.addOptional(Modid.FRIGHT.rl("cookie_cobweb"))
-			.addOptional(Modid.FRIGHT.rl("cookie_ghast_tear"))
-			.addOptional(Modid.FRIGHT.rl("cookie_soul_berry"))
-			.addOptional(Modid.FRIGHT.rl("cookie_wither_berry"))
-			.addOptional(Modid.EXQ.rl("ether_bulb_cookie"))
-			.addOptional(Modid.EXQ.rl("nightshade_berry_cookie"))
-			.addOptional(Modid.EXQ.rl("chorus_cookie"))
-			.addOptional(Modid.END.rl("chorus_cookie"))
-			.addOptional(Modid.ENDR.rl("uncanny_cookie"))
-			.addOptional(Modid.SEED.rl("rose_cookie"))
-			.addOptional(Modid.SS.rl("gingerbread_cookie"))
-			.addOptional(Modid.WS.rl("gingerbread_cookie"))
-			.addOptional(Modid.FORA.rl("acorn_cookie"))
-			.addOptional(Modid.FORA.rl("rose_cookie"))
-			.addOptional(Util.rl("sunflowerdelight", "shortbread_cookie"))
-			.addOptional(Util.rl("vampiresdelight", "orchid_cookie"))
-			.addOptional(Util.rl("ramadandelight", "date_stuffed_cookie"));
+			.add(TagEntry.optionalElement(Modid.FR.rl("green_tea_cookie")))
+			.add(TagEntry.optionalElement(Modid.AD.rl("mulberry_cookie")))
+			.add(TagEntry.optionalElement(Modid.AD.rl("maple_cookie")))
+			.add(TagEntry.optionalElement(Modid.AD.rl("cherry_cookie")))
+			.add(TagEntry.optionalElement(Modid.MD.rl("bat_cookie")))
+			.add(TagEntry.optionalElement(Modid.VD.rl("oatmeal_cookie")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("peanut_butter_cookie")))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("persimmon_cookie")))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("lemon_cookie")))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("cranberry_cookie")))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("bayberry_cookie")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("cookie_flesh")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("cookie_spidereye")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("cookie_slimeapple")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("cookie_slime")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("cookie_cobweb")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("cookie_ghast_tear")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("cookie_soul_berry")))
+			.add(TagEntry.optionalElement(Modid.FRIGHT.rl("cookie_wither_berry")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("ether_bulb_cookie")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("nightshade_berry_cookie")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("chorus_cookie")))
+			.add(TagEntry.optionalElement(Modid.END.rl("chorus_cookie")))
+			.add(TagEntry.optionalElement(Modid.ENDR.rl("uncanny_cookie")))
+			.add(TagEntry.optionalElement(Modid.SEED.rl("rose_cookie")))
+			.add(TagEntry.optionalElement(Modid.SS.rl("gingerbread_cookie")))
+			.add(TagEntry.optionalElement(Modid.WS.rl("gingerbread_cookie")))
+			.add(TagEntry.optionalElement(Modid.FORA.rl("acorn_cookie")))
+			.add(TagEntry.optionalElement(Modid.FORA.rl("rose_cookie")))
+			.add(TagEntry.optionalElement(Util.rl("sunflowerdelight", "shortbread_cookie")))
+			.add(TagEntry.optionalElement(Util.rl("vampiresdelight", "orchid_cookie")))
+			.add(TagEntry.optionalElement(Util.rl("ramadandelight", "date_stuffed_cookie")));
 		this.tag(DelightfulItemTags.ICE_CUBES)
-			.addOptional(Modid.WS.rl("icicles"))
-			.addOptional(Modid.FORA.rl("crushed_ice"));
+			.add(TagEntry.optionalElement(Modid.WS.rl("icicles")))
+			.add(TagEntry.optionalElement(Modid.FORA.rl("crushed_ice")));
 		this.tag(DelightfulItemTags.ROPES)
 			.add(ModItems.ROPE.get())
-			.addOptional(Modid.SUP.rl("rope"))
-			.addOptional(Modid.AA.rl("rope"));
-		this.tag(DelightfulItemTags.FEATHERS).addOptional(Modid.ECO.rl("penguin_feather"));
+			.add(TagEntry.optionalElement(Modid.SUP.rl("rope")))
+			.add(TagEntry.optionalElement(Modid.AA.rl("rope")));
+		this.tag(DelightfulItemTags.FEATHERS).add(TagEntry.optionalElement(Modid.ECO.rl("penguin_feather")));
 		this.tag(DelightfulItemTags.SNAIL_SHELLS)
-			.addOptional(Modid.NA.rl("snail_shell"))
-			.addOptional(Modid.AUT.rl("snail_shell_piece"));
+			.add(TagEntry.optionalElement(Modid.NA.rl("snail_shell")))
+			.add(TagEntry.optionalElement(Modid.AUT.rl("snail_shell_piece")));
 		this.tag(DelightfulItemTags.MARSHMALLOW)
-			.addOptional(Util.rl("create_confectionery", "marshmallow"));
+			.add(TagEntry.optionalElement(Util.rl("create_confectionery", "marshmallow")));
 		this.tag(DelightfulItemTags.JUICES_MELON)
 			.add(ModItems.MELON_JUICE.get())
-			.addOptional(Modid.FR.rl("strong_melon_juice"));
+			.add(TagEntry.optionalElement(Modid.FR.rl("strong_melon_juice")));
 		this.tag(DelightfulItemTags.JUICES_PRICKLY_PEAR)
 			.add(DelightfulItems.PRICKLY_PEAR_JUICE.get())
 			.add(DelightfulItems.LONG_PRICKLY_PEAR_JUICE.get())
-			.addOptional(Modid.SOB.rl("cactus_juice"));
-		this.tag(DelightfulItemTags.JUICES_ORANGE).addOptional(Modid.SOB.rl("orange_juice"));
+			.add(TagEntry.optionalElement(Modid.SOB.rl("cactus_juice")));
+		this.tag(DelightfulItemTags.JUICES_ORANGE).add(TagEntry.optionalElement(Modid.SOB.rl("orange_juice")));
 		this.tag(Modid.C.it("juices/orange_juice")).addTag(DelightfulItemTags.JUICES_ORANGE);
-		this.tag(DelightfulItemTags.JUICES_LEMON).addOptional(Modid.FRD.rl("lemon_juice"));
+		this.tag(DelightfulItemTags.JUICES_LEMON).add(TagEntry.optionalElement(Modid.FRD.rl("lemon_juice")));
 		this.tag(Modid.C.it("juices/lemon_juice")).addTag(DelightfulItemTags.JUICES_LEMON);
 		this.tag(DelightfulItemTags.JUICES_CITRUS)
 			.addTag(DelightfulItemTags.JUICES_ORANGE)
 			.addTag(DelightfulItemTags.JUICES_LEMON)
-			.addOptionalTag(Modid.C.rl("juices/lime"))
-			.addOptionalTag(Modid.C.rl("juices/lime_juice"));
+			.add(TagEntry.optionalTag(Modid.C.rl("juices/lime")))
+			.add(TagEntry.optionalTag(Modid.C.rl("juices/lime_juice")));
 		this.tag(Modid.C.it("juices/citrus_juice")).addTag(DelightfulItemTags.JUICES_CITRUS);
 		this.tag(DelightfulItemTags.JUICES)
 			.addTag(DelightfulItemTags.JUICES_MELON)
 			.addTag(DelightfulItemTags.JUICES_PRICKLY_PEAR)
 			.addTag(DelightfulItemTags.JUICES_CITRUS)
-			.addOptional(Modid.FRD.rl("hamimelon_juice"))
-			.addOptional(Modid.FRD.rl("pear_juice"))
-			.addOptional(Modid.FRD.rl("kiwi_juice"))
-			.addOptional(Modid.HH.rl("blueberry_juice"))
-			.addOptional(Modid.HH.rl("cherry_juice"))
-			.addOptional(Modid.HH.rl("raspberry_juice"))
-			.addOptional(Modid.HH.rl("red_grape_juice"))
-			.addOptional(Modid.HH.rl("green_grape_juice"))
-			.addOptional(Modid.VEG.rl("carrot_juice"))
-			.addOptional(Modid.VEG.rl("dandelion_juice"))
-			.addOptional(Modid.VEG.rl("turnip_water"))
-			.addOptional(Modid.WSD.rl("wild_berry_juice"))
-			.addOptional(Modid.AD.rl("pickerelweed_juice"));
+			.add(TagEntry.optionalElement(Modid.FRD.rl("hamimelon_juice")))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("pear_juice")))
+			.add(TagEntry.optionalElement(Modid.FRD.rl("kiwi_juice")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("blueberry_juice")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("cherry_juice")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("raspberry_juice")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("red_grape_juice")))
+			.add(TagEntry.optionalElement(Modid.HH.rl("green_grape_juice")))
+			.add(TagEntry.optionalElement(Modid.VEG.rl("carrot_juice")))
+			.add(TagEntry.optionalElement(Modid.VEG.rl("dandelion_juice")))
+			.add(TagEntry.optionalElement(Modid.VEG.rl("turnip_water")))
+			.add(TagEntry.optionalElement(Modid.WSD.rl("wild_berry_juice")))
+			.add(TagEntry.optionalElement(Modid.AD.rl("pickerelweed_juice")));
 		this.tag(DelightfulItemTags.DRINKS_TEQUILA)
-			.addOptional(Modid.CTD.rl("tequila"))
-			.addOptional(Modid.SOB.rl("tequila"))
-			.addOptional(Modid.DOLT.rl("tequila"));
+			.add(TagEntry.optionalElement(Modid.CTD.rl("tequila")))
+			.add(TagEntry.optionalElement(Modid.SOB.rl("tequila")))
+			.add(TagEntry.optionalElement(Modid.DOLT.rl("tequila")));
 		this.tag(ModTags.Items.DRINKS)
 			.addTag(DelightfulItemTags.DRINKS_TEQUILA)
 			.addTag(DelightfulItemTags.JUICES)
@@ -892,17 +892,17 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.add(DelightfulItems.BERRY_MATCHA_LATTE.get())
 			.add(DelightfulItems.AZALEA_TEA.get())
 			.add(DelightfulItems.LAVENDER_TEA.get())
-			.addOptionalTag(BrewinChewinCompat.FERMENTED_DRINKS.location())
-			.addOptional(Modid.FR.rl("green_tea"))
-			.addOptional(Modid.FR.rl("yellow_tea"))
-			.addOptional(Modid.FR.rl("black_tea"))
-			.addOptional(Modid.FR.rl("rose_hip_tea"))
-			.addOptional(Modid.FR.rl("dandelion_tea"))
-			.addOptional(Modid.FR.rl("purulent_tea"))
-			.addOptional(Modid.FR.rl("gamblers_tea"))
-			.addOptional(Modid.WS.rl("lavender_tea"))
-			.addOptional(Modid.WS.rl("ginger_tea"))
-			.addOptional(Modid.SS.rl("eggnog"));
+			.addOptionalTag(BrewinChewinCompat.FERMENTED_DRINKS)
+			.add(TagEntry.optionalElement(Modid.FR.rl("green_tea")))
+			.add(TagEntry.optionalElement(Modid.FR.rl("yellow_tea")))
+			.add(TagEntry.optionalElement(Modid.FR.rl("black_tea")))
+			.add(TagEntry.optionalElement(Modid.FR.rl("rose_hip_tea")))
+			.add(TagEntry.optionalElement(Modid.FR.rl("dandelion_tea")))
+			.add(TagEntry.optionalElement(Modid.FR.rl("purulent_tea")))
+			.add(TagEntry.optionalElement(Modid.FR.rl("gamblers_tea")))
+			.add(TagEntry.optionalElement(Modid.WS.rl("lavender_tea")))
+			.add(TagEntry.optionalElement(Modid.WS.rl("ginger_tea")))
+			.add(TagEntry.optionalElement(Modid.SS.rl("eggnog")));
 		this.tag(DelightfulItemTags.DRINKS).addTag(ModTags.Items.DRINKS);
 
 		// Collector's Reap
@@ -911,10 +911,10 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.add(DelightfulItems.MATCHA_GUMMY.get())
 			.add(DelightfulItems.CANTALOUPE_GUMMY.get())
 			.add(DelightfulItems.SOURCE_BERRY_GUMMY.get())
-			.addOptional(Modid.EXQ.rl("chorus_gummy"))
-			.addOptional(Modid.EXQ.rl("ether_bulb_gummy"))
-			.addOptional(Modid.EXQ.rl("nightshade_berry_gummy"))
-			.addOptional(Modid.EXQ.rl("warzipan_gummy"));
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("chorus_gummy")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("ether_bulb_gummy")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("nightshade_berry_gummy")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("warzipan_gummy")));
 
 		// Brewin and Chewin
 		this.tag(BrewinChewinCompat.FERMENTED_DRINKS)
@@ -925,7 +925,7 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 		// Nether's Delight
 		this.tag(Modid.ND.it("meal_item"))
 			.add(DelightfulItems.STUFFED_CANTALOUPE.get())
-			.addOptional(Modid.MD.rl("bowl_of_stuffed_squid"));
+			.add(TagEntry.optionalElement(Modid.MD.rl("bowl_of_stuffed_squid")));
 
 		// My Nether's Delight
 		this.tag(Modid.MND.it("curry_meats"))
@@ -934,7 +934,7 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 
 		// Cosmopolitan
 		this.tag(Modid.COS.it("tracer_sources"))
-			.addOptional(Modid.BG.rl("glowgurt"));
+			.add(TagEntry.optionalElement(Modid.BG.rl("glowgurt")));
 
 		// Salt
 		this.tag(Modid.S.it("can_be_salted"))
@@ -959,8 +959,8 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 		// Supplementaries
 		this.tag(Modid.SUP.it("cookies"))
 			.addTag(DelightfulItemTags.COOKIES)
-			.addOptional(Modid.CD.rl("tortilla_chips"))
-			.addOptional(Modid.CORN.rl("tortilla_chip"));
+			.add(TagEntry.optionalElement(Modid.CD.rl("tortilla_chips")))
+			.add(TagEntry.optionalElement(Modid.CORN.rl("tortilla_chip")));
 		this.tag(Modid.SUP.it("pancake_syrup")).addTag(DelightfulItemTags.SYRUP_BOTTLE);
 
 		// Forbidden and Arcanus
@@ -977,11 +977,11 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 
 		// Nether's Exoticism
 		this.addSelf(DelightfulItemTags.KIWANO_PEEL);
-		this.tag(DelightfulItemTags.FRUITS_CITRON).addOptional(Modid.NE.rl("bouddha_s_hand"));
-		this.tag(DelightfulItemTags.FRUITS_JABUTICABA).addOptional(Modid.NE.rl("jaboticaba"));
-		this.tag(DelightfulItemTags.FRUITS_PITAYA).addOptional(Modid.NE.rl("pitaya"));
-		this.tag(DelightfulItemTags.FRUITS_RAMBUTAN).addOptional(Modid.NE.rl("ramboutan"));
-		this.tag(DelightfulItemTags.FRUITS_KIWANO).addOptional(Modid.NE.rl("kiwano"));
+		this.tag(DelightfulItemTags.FRUITS_CITRON).add(TagEntry.optionalElement(Modid.NE.rl("bouddha_s_hand")));
+		this.tag(DelightfulItemTags.FRUITS_JABUTICABA).add(TagEntry.optionalElement(Modid.NE.rl("jaboticaba")));
+		this.tag(DelightfulItemTags.FRUITS_PITAYA).add(TagEntry.optionalElement(Modid.NE.rl("pitaya")));
+		this.tag(DelightfulItemTags.FRUITS_RAMBUTAN).add(TagEntry.optionalElement(Modid.NE.rl("ramboutan")));
+		this.tag(DelightfulItemTags.FRUITS_KIWANO).add(TagEntry.optionalElement(Modid.NE.rl("kiwano")));
 
 		// Create
 		this.tag(CompatibilityTags.CREATE_UPRIGHT_ON_BELT)
@@ -1003,11 +1003,11 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.addTag(DelightfulItemTags.SEEDS_CANTALOUPE);
 
 		// Spirit
-		this.tag(DelightfulItemTags.SOUL_STEEL_INGOT).addOptional(Modid.SP.rl("soul_steel_ingot"));
+		this.tag(DelightfulItemTags.SOUL_STEEL_INGOT).add(TagEntry.optionalElement(Modid.SP.rl("soul_steel_ingot")));
 		this.tag(DelightfulItemTags.SOUL_STEEL_MAINHAND).add(Knives.SOUL_STEEL.get());
 
 		// Unusual End
-		this.tag(DelightfulItemTags.INGOTS_PEARLESCENT).addOptional(Util.rl("unusualend", "pearlescent_ingot"));
+		this.tag(DelightfulItemTags.INGOTS_PEARLESCENT).add(TagEntry.optionalElement(Util.rl("unusualend", "pearlescent_ingot")));
 
 		// Botania
 		this.addSelf(DelightfulItemTags.LIVINGWOOD_TWIG);
@@ -1016,10 +1016,10 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.add(Knives.MANASTEEL.get())
 			.add(Knives.ELEMENTIUM.get())
 			.add(Knives.TERRA.get());
-		this.tag(DelightfulItemTags.ingot("alfsteel")).addOptional(Modid.MB.rl("alfsteel_ingot"));
+		this.tag(DelightfulItemTags.ingot("alfsteel")).add(TagEntry.optionalElement(Modid.MB.rl("alfsteel_ingot")));
 
 		// Additional Additions
-		this.tag(DelightfulItemTags.ROSE_GOLD_INGOT).addOptional(Modid.AA.rl("rose_gold_ingot"));
+		this.tag(DelightfulItemTags.ROSE_GOLD_INGOT).add(TagEntry.optionalElement(Modid.AA.rl("rose_gold_ingot")));
 		this.addSelf(DelightfulItemTags.GOLD_RING);
 		this.addSelf(Modid.AA.it("gilded_netherite_upgrade"));
 
@@ -1027,7 +1027,7 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 		this.addSelf(Modid.LE.it("enderite_upgrade_smithing_template"));
 
 		// Nourished Nether
-		this.tag(DelightfulItemTags.ingot("necronium")).addOptional(Util.rl("nourished_nether", "necronium_ingot"));
+		this.tag(DelightfulItemTags.ingot("necronium")).add(TagEntry.optionalElement(Util.rl("nourished_nether", "necronium_ingot")));
 		this.tag(Util.it("nourished_nether", "necronium_tools")).add(Knives.NECRONIUM.get());
 
 		// Undergarden
@@ -1043,13 +1043,13 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 		// Aether Redux
 		this.tag(Modid.AER.it("veridium_advancement_infusable")).add(Knives.VERIDIUM.get());
 		this.tag(Modid.AER.it("infused_veridium_items")).add(Knives.INFUSED_VERIDIUM.get());
-		this.tag(DelightfulItemTags.INGOTS_VERIDIUM).addOptional(Modid.AER.rl("veridium_ingot"));
-		this.tag(DelightfulItemTags.INGOTS_GRAVITITE).addOptional(Modid.AER.rl("gravitite_ingot"));
+		this.tag(DelightfulItemTags.INGOTS_VERIDIUM).add(TagEntry.optionalElement(Modid.AER.rl("veridium_ingot")));
+		this.tag(DelightfulItemTags.INGOTS_GRAVITITE).add(TagEntry.optionalElement(Modid.AER.rl("gravitite_ingot")));
 
 		// Deep Aether
-		this.tag(DelightfulItemTags.GEMS_SKYJADE).addOptional(Modid.DA.rl("skyjade"));
+		this.tag(DelightfulItemTags.GEMS_SKYJADE).add(TagEntry.optionalElement(Modid.DA.rl("skyjade")));
 		this.tag(DelightfulItemTags.SKYJADE_REPAIRING).addTag(DelightfulItemTags.GEMS_SKYJADE);
-		this.tag(DelightfulItemTags.INGOTS_STRATUS).addOptional(Modid.DA.rl("stratus_ingot"));
+		this.tag(DelightfulItemTags.INGOTS_STRATUS).add(TagEntry.optionalElement(Modid.DA.rl("stratus_ingot")));
 		this.tag(DelightfulItemTags.STRATUS_REPAIRING).addTag(DelightfulItemTags.INGOTS_STRATUS);
 		this.addSelf(DelightfulItemTags.STRATUS_UPGRADE);
 
@@ -1079,8 +1079,8 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.add(DelightfulItems.SOURCE_BERRY_GUMMY.get())
 			.add(DelightfulItems.SOURCE_BERRY_ICE_CREAM.get())
 			.add(DelightfulItems.SOURCE_BERRY_MILKSHAKE.get())
-			.addOptional(Modid.COS.rl("source_berry_ice_cream"))
-			.addOptional(Modid.COS.rl("source_berry_milkshake"));
+			.add(TagEntry.optionalElement(Modid.COS.rl("source_berry_ice_cream")))
+			.add(TagEntry.optionalElement(Modid.COS.rl("source_berry_milkshake")));
 
 		// Sully's Mod
 		this.tag(Modid.SM.it("tortoise_food"))
@@ -1089,14 +1089,14 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 			.addTag(DelightfulItemTags.FRUITS_CANTALOUPE)
 			.add(Items.BAMBOO)
 			.add(ModItems.PUMPKIN_SLICE.get())
-			.addOptional(Modid.FRD.rl("hamimelon_slice"))
-			.addOptional(Modid.UGD.rl("gloomgourd_slice"));
+			.add(TagEntry.optionalElement(Modid.FRD.rl("hamimelon_slice")))
+			.add(TagEntry.optionalElement(Modid.UGD.rl("gloomgourd_slice")));
 
 		// Let Fish Love
 		this.tag(DelightfulItemTags.FISH_FOOD_SALMON).add(DelightfulItems.SALMONBERRIES.get());
 		this.tag(DelightfulItemTags.FISH_FOOD_STURGEON)
-			.addOptional(Modid.TIDE.rl("incandescent_larva"))
-			.addOptional(Modid.CR.rl("tiger_prawn"));
+			.add(TagEntry.optionalElement(Modid.TIDE.rl("incandescent_larva")))
+			.add(TagEntry.optionalElement(Modid.CR.rl("tiger_prawn")));
 
 		// Diet
 		this.tag(DelightfulItemTags.SPECIAL_FOOD)
@@ -1110,6 +1110,6 @@ public class DelightfulItemTagProvider extends ItemTagsProvider {
 	}
 
 	private void addSelf(TagKey<Item> item) {
-		this.tag(item).addOptional(item.location());
+		this.tag(item).add(TagEntry.optionalElement(item.location()));
 	}
 }

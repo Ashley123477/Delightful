@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "delightful:invar_knife"
-  },
+  "ingredient": "delightful:invar_knife",
   "result": {
     "id": "thermal:invar_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "thermal:invar_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "thermal:invar_nugget"
     }
   ]
 }

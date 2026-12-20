@@ -1,11 +1,16 @@
 package net.brnbrd.delightful.common.item;
 
+import net.minecraft.world.level.block.entity.FuelValues;
+import net.minecraft.world.item.ItemStackTemplate;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.InteractionResult;
 import java.util.List;
 
 import net.brnbrd.delightful.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionResult;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
@@ -44,7 +49,8 @@ public class FurnaceFuelItem extends DItem {
 			data.set(1, newTime);
 			furnace.setChanged();
 			if (player == null || !player.getAbilities().instabuild) {
-				ItemStack remainder = stack.hasCraftingRemainingItem() ? stack.getCraftingRemainingItem() : ItemStack.EMPTY;
+				ItemStackTemplate template = stack.getItem().getCraftingRemainder(stack);
+				ItemStack remainder = template != null ? template.create() : ItemStack.EMPTY;
 				stack.shrink(1);
 				if (!remainder.isEmpty()) {
 					if (player != null) {
@@ -54,13 +60,14 @@ public class FurnaceFuelItem extends DItem {
 					}
 				}
 			}
-			return InteractionResult.CONSUME_PARTIAL;
+			return InteractionResult.CONSUME;
 		}
 		return InteractionResult.FAIL;
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull TooltipDisplay display, @NotNull Consumer<Component> tooltipOut, @NotNull TooltipFlag isAdvanced) {
+		List<Component> comps = Util.tooltipList(tooltipOut);
 		if (this.enabled()) {
 			comps.add(
 				Util.delightfulTooltip("sneak_right")
@@ -76,7 +83,7 @@ public class FurnaceFuelItem extends DItem {
 					)
 			);
 		}
-		super.appendHoverText(stack, level, comps, isAdvanced);
+		super.appendHoverText(stack, level, display, tooltipOut, isAdvanced);
 	}
 
 	@Override
@@ -89,7 +96,7 @@ public class FurnaceFuelItem extends DItem {
 	}
 
 	@Override
-	public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
+	public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
 		return this.fuelTime;
 	}
 }

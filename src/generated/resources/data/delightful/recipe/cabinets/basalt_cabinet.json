@@ -8,15 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "item": "minecraft:basalt"
-    },
-    "c": {
-      "item": "farmersdelight:crimson_cabinet"
-    },
-    "t": {
-      "item": "minecraft:polished_blackstone"
-    }
+    "b": "minecraft:basalt",
+    "c": "farmersdelight:crimson_cabinet",
+    "t": "minecraft:polished_blackstone"
   },
   "pattern": [
     "ttt",
@@ -24,7 +18,6 @@
     "bbb"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:basalt_cabinet"
   }
 }

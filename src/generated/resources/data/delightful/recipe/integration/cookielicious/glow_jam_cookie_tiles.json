@@ -16,9 +16,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "c": {
-      "item": "delightful:glow_jam_cookie"
-    }
+    "c": "delightful:glow_jam_cookie"
   },
   "pattern": [
     "cc",

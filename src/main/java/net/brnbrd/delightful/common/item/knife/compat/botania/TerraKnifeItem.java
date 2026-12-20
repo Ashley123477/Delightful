@@ -8,13 +8,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.jetbrains.annotations.NotNull;
 
 public class TerraKnifeItem extends ManasteelKnifeItem {
-	public TerraKnifeItem(Properties properties, TagKey<Item> tag, Tier tier) {
+	public TerraKnifeItem(Properties properties, TagKey<Item> tag, ToolMaterial tier) {
 		super(properties, tag, tier);
 		if (isLoaded()) {
 			NeoForge.EVENT_BUS.addListener(this::onLeftClick);
@@ -56,11 +56,10 @@ public class TerraKnifeItem extends ManasteelKnifeItem {
 	}
 
 	@Override
-	public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
+	public void hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
 		if (this.enabled() && attacker instanceof Player p) {
-			return handle(p, stack, p.getAttackStrengthScale(0F));
+			handle(p, stack, p.getAttackStrengthScale(0F));
 		}
-		return false;
 	}
 
 	@Override

@@ -24,8 +24,8 @@
   "temperature": 2,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:salty_folly"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:salty_folly"
     },
     {
       "type": "neoforge:not",

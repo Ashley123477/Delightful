@@ -7,6 +7,6 @@ import net.minecraft.world.effect.MobEffects;
 
 public class NeapolitanCompat {
 	public static Holder<MobEffect> getSugarRush() {
-		return Modid.N.effect("sugar_rush", MobEffects.MOVEMENT_SPEED);
+		return Modid.N.effect("sugar_rush", MobEffects.SPEED);
 	}
 }

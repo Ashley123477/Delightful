@@ -2,23 +2,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "c:syrup"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/bread",
+    "#c:syrup",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "rusticdelight:syrup_sandwich"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "rusticdelight:syrup_sandwich"
+      "type": "neoforge:registered",
+      "value": "rusticdelight:syrup_sandwich"
     }
   ]
 }

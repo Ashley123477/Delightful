@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "minecraft:glow_berries"
-    }
+    "#": "minecraft:glow_berries"
   },
   "pattern": [
     "###",
@@ -17,8 +15,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "hearthandharvest:glow_berry_crate"
+      "type": "neoforge:registered",
+      "value": "hearthandharvest:glow_berry_crate"
     },
     {
       "type": "neoforge:not",

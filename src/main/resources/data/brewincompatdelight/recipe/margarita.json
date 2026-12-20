@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/lime"
-    },
-    {
-      "tag": "c:drinks/tequila"
-    },
-    {
-      "tag": "c:foods/fruit/lime"
-    }
+    "#c:foods/fruit/lime",
+    "#c:drinks/tequila",
+    "#c:foods/fruit/lime"
   ],
   "result": {
     "count": 1,
@@ -21,8 +15,8 @@
       "modid": "brewinandchewin"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "brewincompatdelight:margarita"
+      "type": "neoforge:registered",
+      "value": "brewincompatdelight:margarita"
     },
     {
       "type": "neoforge:not",

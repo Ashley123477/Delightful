@@ -22,18 +22,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "c:nut_butter"
-    },
-    {
-      "tag": "c:jams"
-    }
+    "#c:foods/bread",
+    "#c:nut_butter",
+    "#c:jams"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:nut_butter_and_jam_sandwich"
   }
 }

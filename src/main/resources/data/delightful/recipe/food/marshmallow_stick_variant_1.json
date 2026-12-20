@@ -7,25 +7,15 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "type": "neoforge:compound",
+      "neoforge:ingredient_type": "neoforge:compound",
       "children": [
-        {
-          "item": "delightful:animal_fat"
-        },
-        {
-          "tag": "c:slimeballs"
-        },
-        {
-          "tag": "c:eggs"
-        }
+        "delightful:animal_fat",
+        "#c:slimeballs",
+        "#c:eggs"
       ]
     },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -51,8 +41,8 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "neapolitan:dried_vanilla_pods"
+        "type": "neoforge:registered",
+        "value": "neapolitan:dried_vanilla_pods"
       }
     }
   ]

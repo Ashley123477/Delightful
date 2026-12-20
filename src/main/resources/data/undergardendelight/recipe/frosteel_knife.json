@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/froststeel"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:ingots/froststeel",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
@@ -19,8 +15,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "undergardendelight:frosteel_knife"
+      "type": "neoforge:registered",
+      "value": "undergardendelight:frosteel_knife"
     },
     {
       "type": "neoforge:not",

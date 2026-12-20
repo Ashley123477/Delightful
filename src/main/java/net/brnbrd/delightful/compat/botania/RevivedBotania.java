@@ -6,7 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import velrondevs.botania.api.BotaniaAPI;
 import velrondevs.botania.api.mana.ManaItemHandler;
 import velrondevs.botania.common.entity.ManaBurstEntity;
@@ -16,17 +16,17 @@ import velrondevs.botania.registry.BotaniaItems;
 
 final class RevivedBotania implements BotaniaBridge {
 	@Override
-	public Tier manasteelTier() {
+	public ToolMaterial manasteelTier() {
 		return BotaniaAPI.instance().getManasteelItemTier();
 	}
 
 	@Override
-	public Tier elementiumTier() {
+	public ToolMaterial elementiumTier() {
 		return BotaniaAPI.instance().getElementiumItemTier();
 	}
 
 	@Override
-	public Tier terrasteelTier() {
+	public ToolMaterial terrasteelTier() {
 		return BotaniaAPI.instance().getTerrasteelItemTier();
 	}
 

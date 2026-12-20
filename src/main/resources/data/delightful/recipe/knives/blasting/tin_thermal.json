@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:tin_knife"
-  },
+  "ingredient": "delightful:tin_knife",
   "result": {
     "id": "thermal:tin_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "thermal:tin_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "thermal:tin_nugget"
     }
   ]
 }

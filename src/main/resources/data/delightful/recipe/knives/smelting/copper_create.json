@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "delightful:copper_knife"
-  },
+  "ingredient": "delightful:copper_knife",
   "result": {
     "id": "create:copper_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "create:copper_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "create:copper_nugget"
     }
   ]
 }

@@ -4,13 +4,11 @@
   "experience": 0.35,
   "ingredients": [
     {
-      "type": "neoforge:compound",
+      "neoforge:ingredient_type": "neoforge:compound",
       "children": [
+        "#c:water",
         {
-          "tag": "c:water"
-        },
-        {
-          "type": "neoforge:components",
+          "neoforge:ingredient_type": "neoforge:components",
           "items": "minecraft:potion",
           "components": {
             "minecraft:potion_contents": {
@@ -21,15 +19,9 @@
         }
       ]
     },
-    {
-      "tag": "c:tea_leaves"
-    },
-    {
-      "tag": "minecraft:flowers/lavender"
-    },
-    {
-      "tag": "minecraft:flowers/lavender"
-    }
+    "#c:tea_leaves",
+    "#minecraft:flowers/lavender",
+    "#minecraft:flowers/lavender"
   ],
   "result": {
     "id": "delightful:lavender_tea"
@@ -56,8 +48,8 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "windswept:lavender_tea"
+        "type": "neoforge:registered",
+        "value": "windswept:lavender_tea"
       }
     }
   ]

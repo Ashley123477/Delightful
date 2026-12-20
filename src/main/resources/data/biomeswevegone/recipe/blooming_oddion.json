@@ -3,15 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "biomeswevegone:oddion_bulb"
-    }
+    "#c:foods/dough",
+    "#c:eggs",
+    "biomeswevegone:oddion_bulb"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -19,12 +13,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:blooming_oddion"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:blooming_oddion"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:oddion_bulb"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:oddion_bulb"
     }
   ]
 }

@@ -23,18 +23,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "delightful:aged_roes"
-    },
-    {
-      "item": "farmersdelight:cooked_rice"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    }
+    "#delightful:aged_roes",
+    "farmersdelight:cooked_rice",
+    "minecraft:dried_kelp"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:roe_roll"
   }
 }

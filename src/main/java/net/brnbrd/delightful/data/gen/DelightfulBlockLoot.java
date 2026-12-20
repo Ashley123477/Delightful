@@ -5,10 +5,10 @@ import java.util.List;
 
 import net.brnbrd.delightful.common.block.*;
 import net.brnbrd.delightful.common.item.DelightfulItems;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -23,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 
 public class DelightfulBlockLoot extends BlockLootSubProvider {
-	private final static List<ResourceLocation> NO_GEN = List.of(
+	private final static List<Identifier> NO_GEN = List.of(
 		DelightfulBlocks.WILD_SALMONBERRIES.getId()
 	);
 
@@ -75,7 +75,7 @@ public class DelightfulBlockLoot extends BlockLootSubProvider {
 						loot = loot.withPool(LootPool.lootPool()
 								.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
 										.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SlicedMiniMelonBlock.BITES, i)))
-								.add(LootItem.lootTableItem(((SlicedMiniMelonBlock) b).getSliceItem().getItem()))
+								.add(LootItem.lootTableItem(((SlicedMiniMelonBlock) b).getSlice()))
 								.apply(SetItemCountFunction.setCount(UniformGenerator.between(1F, ((float) maxbites) - left + 1F))));
 					}
 					return applyExplosionDecay(b, loot);
@@ -89,7 +89,7 @@ public class DelightfulBlockLoot extends BlockLootSubProvider {
 						loot = loot.withPool(LootPool.lootPool()
 								.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
 										.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SlicedMiniMelonBlock.BITES, i)))
-								.add(LootItem.lootTableItem(((SlicedMiniMelonBlock) b).getSliceItem().getItem()))
+								.add(LootItem.lootTableItem(((SlicedMiniMelonBlock) b).getSlice()))
 								.apply(SetItemCountFunction.setCount(UniformGenerator.between(1F, ((float) maxbites) - left + 1F))));
 					}
 					return applyExplosionDecay(b, loot);
@@ -103,7 +103,7 @@ public class DelightfulBlockLoot extends BlockLootSubProvider {
 						loot = loot.withPool(LootPool.lootPool()
 								.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
 										.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SlicedMelonBlock.BITES, i)))
-								.add(LootItem.lootTableItem(((SlicedMelonBlock) b).getSliceItem().getItem()))
+								.add(LootItem.lootTableItem(((SlicedMelonBlock) b).getSlice()))
 								.apply(SetItemCountFunction.setCount(UniformGenerator.between(1F, ((float) maxbites) - left + 1F))));
 					}
 					return applyExplosionDecay(b, loot);
@@ -117,7 +117,7 @@ public class DelightfulBlockLoot extends BlockLootSubProvider {
 						loot = loot.withPool(LootPool.lootPool()
 								.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
 										.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SlicedGourdBlock.BITES, i)))
-								.add(LootItem.lootTableItem(((SlicedGourdBlock) b).getSliceItem().getItem()))
+								.add(LootItem.lootTableItem(((SlicedGourdBlock) b).getSlice()))
 								.apply(SetItemCountFunction.setCount(UniformGenerator.between(1F, ((float) maxbites) - left + 1F))));
 					}
 					return applyExplosionDecay(b, loot);

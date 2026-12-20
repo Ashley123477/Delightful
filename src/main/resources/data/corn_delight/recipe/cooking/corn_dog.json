@@ -1,12 +1,8 @@
 {
   "type": "farmersdelight:cooking",
   "ingredients": [
-    {
-      "item": "corn_delight:cornbread_batter"
-    },
-    {
-      "tag": "c:foods/meat/cooked"
-    }
+    "corn_delight:cornbread_batter",
+    "#c:foods/meat/cooked"
   ],
   "result": {
     "id": "corn_delight:corn_dog"
@@ -15,12 +11,12 @@
   "cookingtime": 100,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "corn_delight:cornbread_batter"
+      "type": "neoforge:registered",
+      "value": "corn_delight:cornbread_batter"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "corn_delight:corn_dog"
+      "type": "neoforge:registered",
+      "value": "corn_delight:corn_dog"
     }
   ]
 }

@@ -8,9 +8,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "delightful:mini_melon"
-    }
+    "delightful:mini_melon"
   ],
   "result": {
     "count": 2,

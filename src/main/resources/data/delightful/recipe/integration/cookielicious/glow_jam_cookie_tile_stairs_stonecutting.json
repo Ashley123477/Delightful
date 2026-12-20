@@ -1,9 +1,7 @@
 {
   "type": "minecraft:stonecutting",
   "count": 1,
-  "ingredient": {
-    "item": "delightful:glow_jam_cookie_tiles"
-  },
+  "ingredient": "delightful:glow_jam_cookie_tiles",
   "result": {
     "id": "delightful:glow_jam_cookie_tile_stairs"
   },

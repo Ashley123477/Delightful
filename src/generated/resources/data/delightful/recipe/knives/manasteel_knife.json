@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/manasteel"
-    },
-    "s": {
-      "tag": "botania:livingwood_twig"
-    }
+    "m": "#c:ingots/manasteel",
+    "s": "#botania:livingwood_twig"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:manasteel_knife"
   }
 }

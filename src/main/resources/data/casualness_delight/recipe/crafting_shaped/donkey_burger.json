@@ -2,26 +2,18 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "item": "casualness_delight:cooked_donkey_meat"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:foods/bread",
+    "casualness_delight:cooked_donkey_meat",
+    "#c:foods/vegetable",
+    "#c:crops/onion"
   ],
   "result": {
     "id": "casualness_delight:donkey_burger"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "casualness_delight:donkey_burger"
+      "type": "neoforge:registered",
+      "value": "casualness_delight:donkey_burger"
     },
     {
       "type": "neoforge:tag_empty",

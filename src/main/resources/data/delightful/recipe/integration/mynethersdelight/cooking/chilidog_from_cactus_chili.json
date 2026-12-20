@@ -6,15 +6,9 @@
   "cookingtime": 200,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "delightful:hot_spices"
-    },
-    {
-      "tag": "c:foods/raw_pork"
-    },
-    {
-      "tag": "c:crops/cactus"
-    }
+    "#delightful:hot_spices",
+    "#c:foods/raw_pork",
+    "#c:crops/cactus"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -22,12 +16,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mynethersdelight:chilidog"
+      "type": "neoforge:registered",
+      "value": "mynethersdelight:chilidog"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "mynethersdelight:hotdog"
+      "type": "neoforge:registered",
+      "value": "mynethersdelight:hotdog"
     }
   ]
 }

@@ -6,15 +6,9 @@
     "SI "
   ],
   "key": {
-    "C": {
-      "item": "minecraft:cocoa_beans"
-    },
-    "I": {
-      "item": "minecraft:ice"
-    },
-    "S": {
-      "tag": "c:rods/wooden"
-    }
+    "C": "minecraft:cocoa_beans",
+    "I": "minecraft:ice",
+    "S": "#c:rods/wooden"
   },
   "result": {
     "id": "moredelight:chocolate_popsicle"
@@ -22,8 +16,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "moredelight:chocolate_popsicle"
+      "type": "neoforge:registered",
+      "value": "moredelight:chocolate_popsicle"
     },
     {
       "type": "neoforge:or",

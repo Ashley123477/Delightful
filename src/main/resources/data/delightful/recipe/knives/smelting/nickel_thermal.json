@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "delightful:nickel_knife"
-  },
+  "ingredient": "delightful:nickel_knife",
   "result": {
     "id": "thermal:nickel_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "thermal:nickel_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "thermal:nickel_nugget"
     }
   ]
 }

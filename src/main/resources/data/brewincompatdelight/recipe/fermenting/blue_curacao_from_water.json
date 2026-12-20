@@ -23,8 +23,8 @@
       "modid": "brewinandchewin"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "brewincompatdelight:blue_curacao"
+      "type": "neoforge:registered",
+      "value": "brewincompatdelight:blue_curacao"
     }
   ],
   "base_fluid": {

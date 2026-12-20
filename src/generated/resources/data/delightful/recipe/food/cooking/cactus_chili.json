@@ -11,29 +11,17 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_pork"
-    },
-    {
-      "tag": "c:crops/cactus"
-    },
-    {
-      "item": "farmersdelight:tomato_sauce"
-    },
-    {
-      "tag": "delightful:hot_spices"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    }
+    "#c:foods/raw_pork",
+    "#c:crops/cactus",
+    "farmersdelight:tomato_sauce",
+    "#delightful:hot_spices",
+    "#c:foods/vegetable"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:cactus_chili"
   }
 }

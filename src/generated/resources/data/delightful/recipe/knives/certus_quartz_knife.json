@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:gems/certus_quartz"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:gems/certus_quartz",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:certus_quartz_knife"
   }
 }

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:foods/fruit/sourceberry"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "item": "minecraft:ice"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:bowl",
+    "#c:foods/fruit/sourceberry",
+    "#c:buckets/milk",
+    "minecraft:ice",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "delightful:source_berry_ice_cream"

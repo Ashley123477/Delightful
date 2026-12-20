@@ -16,9 +16,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "c": {
-      "tag": "c:cookies/source_berry"
-    }
+    "c": "#c:cookies/source_berry"
   },
   "pattern": [
     "cc",

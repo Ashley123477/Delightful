@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/sourceberry"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "#c:foods/fruit/sourceberry",
+    "minecraft:sugar",
+    "minecraft:honey_bottle",
+    "minecraft:kelp"
   ],
   "result": {
     "id": "delightful:source_berry_gummy"

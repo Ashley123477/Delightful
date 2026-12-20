@@ -15,21 +15,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:dusts/flour/nut"
-    },
-    {
-      "tag": "c:dusts/flour/nut"
-    },
-    {
-      "tag": "c:dusts/flour/nut"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:dusts/flour/nut",
+    "#c:dusts/flour/nut",
+    "#c:dusts/flour/nut",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "result": {
     "count": 3,

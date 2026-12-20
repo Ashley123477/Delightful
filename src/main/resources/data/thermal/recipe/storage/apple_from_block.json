@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "thermal:apple_block"
-    }
+    "thermal:apple_block"
   ],
   "result": {
     "count": 9,
@@ -12,8 +10,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:apple_block"
+      "type": "neoforge:registered",
+      "value": "thermal:apple_block"
     },
     {
       "type": "neoforge:or",

@@ -6,24 +6,12 @@
   "cookingtime": 400,
   "experience": 2.0,
   "ingredients": [
-    {
-      "tag": "c:batter"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    }
+    "#c:batter",
+    "#c:buckets/milk",
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -31,8 +19,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "rusticdelight:chocolate_pancakes"
+      "type": "neoforge:registered",
+      "value": "rusticdelight:chocolate_pancakes"
     },
     {
       "type": "neoforge:tag_empty",

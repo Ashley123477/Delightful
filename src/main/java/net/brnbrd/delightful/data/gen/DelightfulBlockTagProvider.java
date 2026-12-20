@@ -9,20 +9,20 @@ import net.brnbrd.delightful.compat.BWGCompat;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulBlockTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.tags.TagEntry;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.tag.CompatibilityTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class DelightfulBlockTagProvider extends BlockTagsProvider {
-	protected DelightfulBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-		super(output, lookupProvider, Delightful.MODID, existingFileHelper);
+	public DelightfulBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+		super(output, lookupProvider, Delightful.MODID);
 	}
 
 	@Override
@@ -36,17 +36,17 @@ public class DelightfulBlockTagProvider extends BlockTagsProvider {
 
 		// Delightful
 		this.tag(DelightfulBlockTags.DROPS_STRAW)
-			.addOptional(Modid.BWG.rl(BWGCompat.prairie_grass))
-			.addOptional(Modid.BWG.rl(BWGCompat.tall_prairie_grass))
-			.addOptional(Modid.BWG.rl(BWGCompat.beach_grass))
-			.addOptional(Util.rl("sprout", "sprouts"));
+			.add(TagEntry.optionalElement(Modid.BWG.rl(BWGCompat.prairie_grass)))
+			.add(TagEntry.optionalElement(Modid.BWG.rl(BWGCompat.tall_prairie_grass)))
+			.add(TagEntry.optionalElement(Modid.BWG.rl(BWGCompat.beach_grass)))
+			.add(TagEntry.optionalElement(Util.rl("sprout", "sprouts")));
 		this.tag(DelightfulBlockTags.DROPS_ACORN)
 			.add(Blocks.OAK_LEAVES)
 			.add(Blocks.DARK_OAK_LEAVES)
-			.addOptional(Modid.MC.rl("pale_oak_leaves"))
-			.addOptional(Modid.BOP.rl("flowering_oak_leaves"))
-			.addOptional(Util.rl("blossom", "flowering_oak_leaves"));
-		this.tag(DelightfulBlockTags.ADD_ACORN).addOptional(Util.rl("natural_decoration", "oak_acorn"));
+			.add(TagEntry.optionalElement(Modid.MC.rl("pale_oak_leaves")))
+			.add(TagEntry.optionalElement(Modid.BOP.rl("flowering_oak_leaves")))
+			.add(TagEntry.optionalElement(Util.rl("blossom", "flowering_oak_leaves")));
+		this.tag(DelightfulBlockTags.ADD_ACORN).add(TagEntry.optionalElement(Util.rl("natural_decoration", "oak_acorn")));
 		this.tag(DelightfulBlockTags.DROPS_GREEN_TEA_LEAF).addTag(BlockTags.LEAVES);
 		this.tag(DelightfulBlockTags.CANTALOUPE_SPAWNS)
 			.addTag(BlockTags.SAND)
@@ -92,17 +92,17 @@ public class DelightfulBlockTagProvider extends BlockTagsProvider {
 			.add(DelightfulBlocks.MULBERRY_PIE.get())
 			.add(DelightfulBlocks.PASSION_FRUIT_TART.get())
 			.add(DelightfulBlocks.MUTTON_PIE.get())
-			.addOptional(Modid.UG.rl("gloomgourd"))
-			.addOptional(Modid.UG.rl("carved_gloomgourd"))
-			.addOptional(Modid.SEAS.rl("pumpkin_cake"))
-			.addOptional(Modid.SEAS.rl("sweet_berry_cake"))
-			.addOptional(Modid.SEAS.rl("beetroot_cake"))
-			.addOptional(Modid.PEC.rl("aloe_cake"))
-			.addOptional(Modid.PEC.rl("yucca_cake"))
-			.addOptional(Modid.PEC.rl("passion_fruit_cake"))
-			.addOptional(Modid.EXQ.rl("chorus_cake"))
-			.addOptional(Modid.EXQ.rl("ether_bulb_cake"))
-			.addOptional(Modid.EXQ.rl("nightshade_berry_cake"));
+			.add(TagEntry.optionalElement(Modid.UG.rl("gloomgourd")))
+			.add(TagEntry.optionalElement(Modid.UG.rl("carved_gloomgourd")))
+			.add(TagEntry.optionalElement(Modid.SEAS.rl("pumpkin_cake")))
+			.add(TagEntry.optionalElement(Modid.SEAS.rl("sweet_berry_cake")))
+			.add(TagEntry.optionalElement(Modid.SEAS.rl("beetroot_cake")))
+			.add(TagEntry.optionalElement(Modid.PEC.rl("aloe_cake")))
+			.add(TagEntry.optionalElement(Modid.PEC.rl("yucca_cake")))
+			.add(TagEntry.optionalElement(Modid.PEC.rl("passion_fruit_cake")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("chorus_cake")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("ether_bulb_cake")))
+			.add(TagEntry.optionalElement(Modid.EXQ.rl("nightshade_berry_cake")));
 
 		// Minecraft
 		this.tag(BlockTags.SWORD_EFFICIENT)
@@ -131,15 +131,15 @@ public class DelightfulBlockTagProvider extends BlockTagsProvider {
 			.add(DelightfulBlocks.GREEN_APPLE_CRATE.get())
 			.add(DelightfulBlocks.YUCCA_FRUIT_CRATE.get())
 			.add(DelightfulBlocks.BAOBAB_FRUIT_CRATE.get())
-			.addOptional(Modid.CD.rl("avocado_crate"))
-			.addOptional(Modid.CD.rl("cucumber_crate"))
-			.addOptional(Modid.CD.rl("pickle_crate"))
-			.addOptional(Modid.CD.rl("corn_cob_crate"))
-			.addOptional(Modid.CD.rl("eggplant_crate"))
-			.addOptional(Modid.CD.rl("white_eggplant_crate"))
-			.addOptional(Modid.MND.rl("powdery_cabinet"))
-			.addOptional(Util.rl("fruittrees", "citrus_cabinet"))
-			.addOptional(Util.rl("fruittrees", "cherry_cabinet"));
+			.add(TagEntry.optionalElement(Modid.CD.rl("avocado_crate")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("cucumber_crate")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("pickle_crate")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("corn_cob_crate")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("eggplant_crate")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("white_eggplant_crate")))
+			.add(TagEntry.optionalElement(Modid.MND.rl("powdery_cabinet")))
+			.add(TagEntry.optionalElement(Util.rl("fruittrees", "citrus_cabinet")))
+			.add(TagEntry.optionalElement(Util.rl("fruittrees", "cherry_cabinet")));
 		this.tag(BlockTags.MINEABLE_WITH_SHOVEL)
 			.add(DelightfulBlocks.MATCHA_ICE_CREAM_BLOCK.get())
 			.add(DelightfulBlocks.SALMONBERRY_ICE_CREAM_BLOCK.get())
@@ -157,7 +157,7 @@ public class DelightfulBlockTagProvider extends BlockTagsProvider {
 			.add(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_STAIRS.get())
 			.add(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_SLAB.get())
 			.add(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_WALL.get())
-			.addOptional(Modid.AN.rl("sourceberry_sack"));
+			.add(TagEntry.optionalElement(Modid.AN.rl("sourceberry_sack")));
 		this.tag(BlockTags.STAIRS)
 			.add(DelightfulBlocks.GLOW_JAM_COOKIE_TILE_STAIRS.get())
 			.add(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_STAIRS.get());
@@ -169,9 +169,9 @@ public class DelightfulBlockTagProvider extends BlockTagsProvider {
 			.add(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_WALL.get());
 		this.tag(BlockTags.SMALL_FLOWERS)
 			.add(DelightfulBlocks.WILD_SALMONBERRIES.get())
-			.addOptional(Modid.CD.rl("wild_cucumbers"))
-			.addOptional(Modid.CD.rl("wild_corn"))
-			.addOptional(Modid.CD.rl("wild_eggplants"));
+			.add(TagEntry.optionalElement(Modid.CD.rl("wild_cucumbers")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("wild_corn")))
+			.add(TagEntry.optionalElement(Modid.CD.rl("wild_eggplants")));
 		this.tag(BlockTags.CAULDRONS)
 			.add(DelightfulBlocks.SALMONBERRY_MILKSHAKE_CAULDRON.get())
 			.add(DelightfulBlocks.MATCHA_MILKSHAKE_CAULDRON.get());

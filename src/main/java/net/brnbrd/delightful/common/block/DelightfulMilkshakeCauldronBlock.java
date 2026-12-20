@@ -17,12 +17,12 @@ import net.minecraft.world.phys.HitResult;
 public class DelightfulMilkshakeCauldronBlock extends LayeredCauldronBlock {
 	public static final Predicate<Biome.Precipitation> FALSE = (precipitation) -> false;
 
-	public DelightfulMilkshakeCauldronBlock(CauldronInteraction.InteractionMap map) {
-		super(Biome.Precipitation.NONE, map, Properties.ofFullCopy(Blocks.CAULDRON));
+	public DelightfulMilkshakeCauldronBlock(CauldronInteraction.Dispatcher map) {
+		super(Biome.Precipitation.NONE, map, DelightfulBlocks.copy(Blocks.CAULDRON));
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
 		return new ItemStack(Items.CAULDRON);
 	}
 }

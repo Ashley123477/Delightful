@@ -6,18 +6,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_pork"
-    },
-    {
-      "item": "farmersdelight:tomato_sauce"
-    },
-    {
-      "tag": "c:foods/fruit"
-    },
-    {
-      "tag": "c:crops/ginger"
-    }
+    "#c:foods/raw_pork",
+    "farmersdelight:tomato_sauce",
+    "#c:foods/fruit",
+    "#c:crops/ginger"
   ],
   "recipe_book_tab": "meals",
   "result": {

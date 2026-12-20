@@ -32,8 +32,8 @@
       "modid": "farmersrespite"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "farmersrespite:black_tea"
+      "type": "neoforge:registered",
+      "value": "farmersrespite:black_tea"
     }
   ]
 }

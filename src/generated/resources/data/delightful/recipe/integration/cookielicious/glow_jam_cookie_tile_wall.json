@@ -20,9 +20,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "t": {
-      "item": "delightful:glow_jam_cookie_tiles"
-    }
+    "t": "delightful:glow_jam_cookie_tiles"
   },
   "pattern": [
     "ttt",

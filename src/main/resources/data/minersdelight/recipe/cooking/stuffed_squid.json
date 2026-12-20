@@ -6,32 +6,18 @@
   "cookingtime": 400,
   "experience": 2.0,
   "ingredients": [
+    "#c:raw_squid",
+    "#c:crops/rice",
+    "#c:crops/rice",
     {
-      "tag": "c:raw_squid"
-    },
-    {
-      "tag": "c:crops/rice"
-    },
-    {
-      "tag": "c:crops/rice"
-    },
-    {
-      "type": "neoforge:compound",
+      "neoforge:ingredient_type": "neoforge:compound",
       "children": [
-        {
-          "tag": "c:vegetables/cave_carrot"
-        },
-        {
-          "tag": "c:crops/carrot"
-        }
+        "#c:vegetables/cave_carrot",
+        "#c:crops/carrot"
       ]
     },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:eggs",
+    "#c:crops/onion"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -39,8 +25,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "minersdelight:stuffed_squid"
+      "type": "neoforge:registered",
+      "value": "minersdelight:stuffed_squid"
     },
     {
       "type": "neoforge:not",

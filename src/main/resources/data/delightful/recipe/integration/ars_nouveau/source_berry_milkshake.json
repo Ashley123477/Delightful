@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "delightful:source_berry_ice_cream"
-    },
-    {
-      "tag": "c:buckets/milk"
-    }
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "delightful:source_berry_ice_cream",
+    "#c:buckets/milk"
   ],
   "result": {
     "count": 3,

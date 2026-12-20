@@ -6,15 +6,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 
 // Botania and Botania Revived use different packages
 public interface BotaniaBridge {
-	Tier manasteelTier();
+	ToolMaterial manasteelTier();
 
-	Tier elementiumTier();
+	ToolMaterial elementiumTier();
 
-	Tier terrasteelTier();
+	ToolMaterial terrasteelTier();
 
 	boolean requestManaExactForTool(ItemStack stack, Player player, int manaToGet, boolean remove);
 

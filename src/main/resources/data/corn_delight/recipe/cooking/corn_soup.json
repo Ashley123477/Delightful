@@ -1,26 +1,16 @@
 {
   "type": "farmersdelight:cooking",
   "ingredients": [
+    "#c:crops/corn",
+    "#c:foods/vegetable",
     {
-      "tag": "c:crops/corn"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "type": "neoforge:compound",
+      "neoforge:ingredient_type": "neoforge:compound",
       "children": [
-        {
-          "tag": "c:foods/meat/raw"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        }
+        "#c:foods/meat/raw",
+        "minecraft:brown_mushroom"
       ]
     },
-    {
-      "tag": "c:buckets/milk"
-    }
+    "#c:buckets/milk"
   ],
   "result": {
     "id": "corn_delight:corn_soup"
@@ -29,8 +19,8 @@
   "cookingtime": 200,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "corn_delight:corn_soup"
+      "type": "neoforge:registered",
+      "value": "corn_delight:corn_soup"
     }
   ]
 }

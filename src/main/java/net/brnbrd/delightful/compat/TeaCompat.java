@@ -11,10 +11,10 @@ public class TeaCompat {
 	}
 
 	public static Holder<MobEffect> getYellowTeaEffect() {
-		return MobEffects.DAMAGE_RESISTANCE;
+		return MobEffects.RESISTANCE;
 	}
 
 	public static Holder<MobEffect> getCaffeinated() {
-		return Util.effect(Modid.FR, "caffeinated", Util.effect(Modid.YH, "sober", MobEffects.DIG_SPEED));
+		return Util.effect(Modid.FR, "caffeinated", Util.effect(Modid.YH, "sober", MobEffects.HASTE));
 	}
 }

@@ -27,7 +27,11 @@ public class AddItemLootModifier extends LootModifier {
 	protected final boolean unique;
 
 	public AddItemLootModifier(LootItemCondition[] conditions, Item item, int minAmount, int maxAmount, boolean unique) {
-		super(conditions);
+		this(conditions, IGlobalLootModifier.DEFAULT_PRIORITY, item, minAmount, maxAmount, unique);
+	}
+
+	public AddItemLootModifier(LootItemCondition[] conditions, int priority, Item item, int minAmount, int maxAmount, boolean unique) {
+		super(conditions, priority);
 		this.item = item;
 		this.minAmount = minAmount;
 		this.maxAmount = maxAmount;

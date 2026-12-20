@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:forgotten_knife"
-  },
+  "ingredient": "delightful:forgotten_knife",
   "result": {
     "id": "undergarden:forgotten_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "undergarden:forgotten_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "undergarden:forgotten_nugget"
     }
   ]
 }

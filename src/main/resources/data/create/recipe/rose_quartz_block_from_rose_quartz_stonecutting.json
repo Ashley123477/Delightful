@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "tag": "c:gems/rose_quartz"
-  },
+  "ingredient": "#c:gems/rose_quartz",
   "result": {
     "id": "create:rose_quartz_block"
   },

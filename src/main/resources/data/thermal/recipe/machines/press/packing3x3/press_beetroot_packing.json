@@ -17,8 +17,8 @@
   "energy": 400,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:machine_press"
+      "type": "neoforge:registered",
+      "value": "thermal:machine_press"
     },
     {
       "type": "neoforge:mod_loaded",

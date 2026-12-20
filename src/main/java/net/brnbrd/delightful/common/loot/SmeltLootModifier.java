@@ -21,7 +21,11 @@ public class SmeltLootModifier extends LootModifier {
 	public static final MapCodec<SmeltLootModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst).apply(inst, SmeltLootModifier::new));
 
 	public SmeltLootModifier(LootItemCondition[] conditions) {
-		super(conditions);
+		this(conditions, IGlobalLootModifier.DEFAULT_PRIORITY);
+	}
+
+	public SmeltLootModifier(LootItemCondition[] conditions, int priority) {
+		super(conditions, priority);
 	}
 
 	@Override
@@ -32,15 +36,15 @@ public class SmeltLootModifier extends LootModifier {
 	@Override
 	protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
 		return generatedLoot.stream().map(stack -> {
-			ItemStack smelted = context.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(stack), context.getLevel())
-					.map(recipe -> recipe.value().getResultItem(context.getLevel().registryAccess()))
+			ItemStack smelted = context.getLevel().recipeAccess().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(stack), context.getLevel())
+					.map(recipe -> recipe.value().assemble(new SingleRecipeInput(stack)))
 					.filter(itemStack -> !itemStack.isEmpty())
 					.map(itemStack -> itemStack.copyWithCount(stack.getCount() * itemStack.getCount()))
 					.orElse(stack);
 			if (smelted == stack) {
 				return stack;
 			}
-			ExperienceOrb.award(context.getLevel(), context.getParam(LootContextParams.ORIGIN), context.getRandom().nextInt(3) + 1);
+			ExperienceOrb.award(context.getLevel(), context.getParameter(LootContextParams.ORIGIN), context.getRandom().nextInt(3) + 1);
 			return smelted;
 		}).collect(ObjectArrayList.toList());
 	}

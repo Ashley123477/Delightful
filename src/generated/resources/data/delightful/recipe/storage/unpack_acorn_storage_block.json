@@ -8,9 +8,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "delightful:acorn_sack"
-    }
+    "delightful:acorn_sack"
   ],
   "result": {
     "count": 9,

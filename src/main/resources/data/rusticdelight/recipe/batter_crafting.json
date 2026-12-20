@@ -1,24 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:crops/wheat"
-    },
-    {
-      "tag": "c:crops/wheat"
-    },
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "#c:buckets/milk",
+    "#c:eggs",
+    "#c:crops/wheat",
+    "#c:crops/wheat",
+    "minecraft:bowl",
+    "minecraft:bowl"
   ],
   "result": {
     "count": 2,
@@ -26,8 +14,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "rusticdelight:batter"
+      "type": "neoforge:registered",
+      "value": "rusticdelight:batter"
     }
   ]
 }

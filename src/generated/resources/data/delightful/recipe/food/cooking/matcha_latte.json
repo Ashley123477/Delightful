@@ -14,24 +14,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:glass_bottle"
   },
   "cookingtime": 100,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "tag": "c:matcha"
-    }
+    "#c:buckets/milk",
+    "minecraft:honey_bottle",
+    "#c:matcha"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:matcha_latte"
   }
 }

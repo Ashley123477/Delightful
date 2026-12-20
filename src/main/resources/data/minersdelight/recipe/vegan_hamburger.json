@@ -2,29 +2,19 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "item": "minersdelight:vegan_patty"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:foods/bread",
+    "minersdelight:vegan_patty",
+    "#c:foods/vegetable",
+    "#c:crops/tomato",
+    "#c:crops/onion"
   ],
   "result": {
     "id": "minersdelight:vegan_hamburger"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "minersdelight:vegan_hamburger"
+      "type": "neoforge:registered",
+      "value": "minersdelight:vegan_hamburger"
     },
     {
       "type": "neoforge:tag_empty",

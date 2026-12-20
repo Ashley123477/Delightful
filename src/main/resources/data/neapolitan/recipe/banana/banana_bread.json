@@ -2,23 +2,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "food",
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "item": "neapolitan:banana"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/dough",
+    "neapolitan:banana",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "neapolitan:banana_bread"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "neapolitan:banana_bread"
+      "type": "neoforge:registered",
+      "value": "neapolitan:banana_bread"
     }
   ]
 }

@@ -1,12 +1,8 @@
 {
   "type": "farmersdelight:cooking",
   "ingredients": [
-    {
-      "tag": "c:seeds/corn"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:seeds/corn",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "corn_delight:caramel_popcorn"
@@ -15,8 +11,8 @@
   "cookingtime": 200,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "corn_delight:caramel_popcorn"
+      "type": "neoforge:registered",
+      "value": "corn_delight:caramel_popcorn"
     },
     {
       "type": "neoforge:not",

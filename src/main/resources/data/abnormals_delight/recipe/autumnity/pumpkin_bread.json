@@ -1,24 +1,22 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "this_item:does_not_exist"
-    }
+    "this_item:does_not_exist"
   ],
   "result": {
     "id": "this_item:does_not_exist"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:false"
+      "type": "neoforge:never"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "autumnity:pumpkin_bread"
+      "type": "neoforge:registered",
+      "value": "autumnity:pumpkin_bread"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "this_item:does_not_exist"
+      "type": "neoforge:registered",
+      "value": "this_item:does_not_exist"
     }
   ]
 }

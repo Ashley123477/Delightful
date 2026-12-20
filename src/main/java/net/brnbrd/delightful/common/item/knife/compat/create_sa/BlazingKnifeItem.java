@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class BlazingKnifeItem extends DKnifeItem {
 	public BlazingKnifeItem(Properties properties) {
-		super(Tags.Items.INGOTS_GOLD, DelightfulTiers.BLAZING, properties, Modid.CSA);
+		super(Tags.Items.INGOTS_GOLD, DelightfulTiers.BLAZING.material(), properties, Modid.CSA);
 	}
 
 	// Tool takes no damage in Nether

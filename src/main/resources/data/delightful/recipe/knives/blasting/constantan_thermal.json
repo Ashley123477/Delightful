@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:constantan_knife"
-  },
+  "ingredient": "delightful:constantan_knife",
   "result": {
     "id": "thermal:constantan_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "thermal:constantan_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "thermal:constantan_nugget"
     }
   ]
 }

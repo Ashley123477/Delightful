@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "delightful:green_apple_crate"
-    }
+    "delightful:green_apple_crate"
   ],
   "result": {
     "count": 9,
@@ -11,8 +9,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:green_apple"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:green_apple"
     },
     {
       "type": "delightful:enabled",

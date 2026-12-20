@@ -6,18 +6,10 @@
   "cookingtime": 400,
   "experience": 2.0,
   "ingredients": [
-    {
-      "item": "sunflowerdelight:rosebud"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruit/melon"
-    },
-    {
-      "item": "minecraft:nether_wart"
-    }
+    "sunflowerdelight:rosebud",
+    "minecraft:sugar",
+    "#c:foods/fruit/melon",
+    "minecraft:nether_wart"
   ],
   "recipe_book_tab": "drinks",
   "result": {
@@ -25,12 +17,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "sunflowerdelight:rose_lemonade"
+      "type": "neoforge:registered",
+      "value": "sunflowerdelight:rose_lemonade"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "sunflowerdelight:rosebud"
+      "type": "neoforge:registered",
+      "value": "sunflowerdelight:rosebud"
     },
     {
       "type": "neoforge:tag_empty",

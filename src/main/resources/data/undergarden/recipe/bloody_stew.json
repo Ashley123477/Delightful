@@ -6,15 +6,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "undergarden:blood_mushroom"
-    },
-    {
-      "item": "undergarden:blood_mushroom"
-    },
-    {
-      "item": "undergarden:blood_mushroom"
-    }
+    "undergarden:blood_mushroom",
+    "undergarden:blood_mushroom",
+    "undergarden:blood_mushroom"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -22,12 +16,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:bloody_stew"
+      "type": "neoforge:registered",
+      "value": "undergarden:bloody_stew"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:blood_mushroom"
+      "type": "neoforge:registered",
+      "value": "undergarden:blood_mushroom"
     }
   ]
 }

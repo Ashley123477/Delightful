@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "delightful:bronze_knife"
-  },
+  "ingredient": "delightful:bronze_knife",
   "result": {
     "id": "thermal:bronze_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "thermal:bronze_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "thermal:bronze_nugget"
     }
   ]
 }

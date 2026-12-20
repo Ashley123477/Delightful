@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "delightful:mini_melon"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "delightful:mini_melon",
+    "minecraft:sugar",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "id": "farmersdelight:melon_juice"

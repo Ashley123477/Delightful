@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "delightful:tin_knife"
-  },
+  "ingredient": "delightful:tin_knife",
   "result": {
     "id": "mekanism:nugget_tin"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "mekanism:nugget_tin",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "mekanism:nugget_tin"
     }
   ]
 }

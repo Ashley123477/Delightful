@@ -13,13 +13,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import org.jetbrains.annotations.NotNull;
 
 public class FieryKnifeItem extends DKnifeItem {
 	public FieryKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("fiery"), DelightfulTiers.FIERY, properties, Modid.TF);
+		super(DelightfulItemTags.ingot("fiery"), DelightfulTiers.FIERY.material(), properties, Modid.TF);
 	}
 
 	@Override
@@ -47,11 +46,5 @@ public class FieryKnifeItem extends DKnifeItem {
 	@Override
 	public boolean supportsEnchantment(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
 		return !enchantment.is(Enchantments.FIRE_ASPECT) && super.supportsEnchantment(stack, enchantment);
-	}
-
-	@Override
-	public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-		return EnchantmentHelper.getEnchantmentsForCrafting(book).keySet().stream()
-			.noneMatch(enchantment -> enchantment.is(Enchantments.FIRE_ASPECT)) && super.isBookEnchantable(stack, book);
 	}
 }

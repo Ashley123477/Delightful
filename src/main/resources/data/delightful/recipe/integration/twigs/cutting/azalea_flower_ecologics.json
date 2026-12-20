@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "ecologics:azalea_flower"
-    }
+    "ecologics:azalea_flower"
   ],
   "result": [
     {
@@ -13,23 +11,24 @@
       }
     }
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "knife_dig"
-    },
-    {
-      "tag": "c:tools/knife"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "knife_dig"
+      },
+      "#c:tools/knife"
+    ]
+  },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "twigs:azalea_flowers"
+      "type": "neoforge:registered",
+      "value": "twigs:azalea_flowers"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "ecologics:azalea_flower"
+      "type": "neoforge:registered",
+      "value": "ecologics:azalea_flower"
     }
   ]
 }

@@ -1,21 +1,15 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "c:ingots/adamantite"
-  },
-  "base": {
-    "item": "farmersdelight:iron_knife"
-  },
+  "addition": "#c:ingots/adamantite",
+  "base": "farmersdelight:iron_knife",
   "result": {
     "id": "enlightened_end:adamantite_knife"
   },
-  "template": {
-    "item": "enlightened_end:ender_smithing_template"
-  },
+  "template": "enlightened_end:ender_smithing_template",
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "enlightened_end:adamantite_knife"
+      "type": "neoforge:registered",
+      "value": "enlightened_end:adamantite_knife"
     }
   ]
 }

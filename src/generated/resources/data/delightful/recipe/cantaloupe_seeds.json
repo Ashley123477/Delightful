@@ -12,12 +12,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "delightful:cantaloupe_slice"
-    }
+    "delightful:cantaloupe_slice"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:cantaloupe_seeds"
   }
 }

@@ -5,9 +5,7 @@
     "#"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:packed_mud"
-    }
+    "#": "minecraft:packed_mud"
   },
   "result": {
     "count": 2,
@@ -15,8 +13,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "quark:mud_pillar"
+      "type": "neoforge:registered",
+      "value": "quark:mud_pillar"
     },
     {
       "type": "delightful:mod_condition",
@@ -27,8 +25,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "environmental:chiseled_mud_bricks"
+      "type": "neoforge:registered",
+      "value": "environmental:chiseled_mud_bricks"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "experience": 0.35,
   "ingredients": [
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "minecraft:potion",
       "components": {
         "minecraft:potion_contents": {
@@ -21,8 +21,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "hearthandharvest:salt"
+      "type": "neoforge:registered",
+      "value": "hearthandharvest:salt"
     },
     {
       "type": "neoforge:not",

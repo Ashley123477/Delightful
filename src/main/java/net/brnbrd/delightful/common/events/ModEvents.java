@@ -14,7 +14,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -125,7 +125,7 @@ public class ModEvents {
 	public void buildContents(BuildCreativeModeTabContentsEvent event) {
 		Registry<Item> reg = BuiltInRegistries.ITEM;
 		
-		ResourceLocation TOAST_WITH_BLUEBERRIES = Util.rl(Modid.MOD, "toast_with_blueberries");
+		Identifier TOAST_WITH_BLUEBERRIES = Util.rl(Modid.MOD, "toast_with_blueberries");
 		// Delightful Items
 		if (event.getTab() == ModCreativeTabs.TAB_FARMERS_DELIGHT.get()) {
 			DelightfulItems.ITEMS.getEntries().stream()
@@ -143,14 +143,14 @@ public class ModEvents {
 			});
 		} else if (
 			Modid.MOD.loaded() &&
-			event.getTabKey().location().getNamespace().equals(Modid.MOD.get())
+			event.getTabKey().identifier().getNamespace().equals(Modid.MOD.get())
 		) {
 			if (
 				!Modid.NF.loaded() &&
 				reg.containsKey(TOAST_WITH_BLUEBERRIES) &&
-				reg.getTag(DelightfulItemTags.FRUITS_BLUEBERRIES).isPresent()
+				reg.get(DelightfulItemTags.FRUITS_BLUEBERRIES).isPresent()
 			) {
-				Item toast = reg.get(TOAST_WITH_BLUEBERRIES);
+				Item toast = reg.getValue(TOAST_WITH_BLUEBERRIES);
 				if (toast != null) event.accept(toast);
 			}
 		}

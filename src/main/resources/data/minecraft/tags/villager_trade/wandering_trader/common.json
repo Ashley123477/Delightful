@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "delightful:wandering_trader/emerald_salmonberry_pips",
+      "required": false
+    },
+    {
+      "id": "delightful:wandering_trader/emerald_cantaloupe_slice",
+      "required": false
+    },
+    {
+      "id": "delightful:wandering_trader/emerald_stuffed_cantaloupe_block",
+      "required": false
+    }
+  ]
+}

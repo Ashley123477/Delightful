@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "m": {
-      "tag": "c:ingots/ironwood"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:ingots/ironwood",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",

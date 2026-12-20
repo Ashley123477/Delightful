@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "nethers_exoticism:kiwano_peel"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#nethers_exoticism:kiwano_peel",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:kiwano_knife"
   }
 }

@@ -20,12 +20,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:device_tree_extractor"
+      "type": "neoforge:registered",
+      "value": "thermal:device_tree_extractor"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "autumnity:yellow_maple_sapling"
+      "type": "neoforge:registered",
+      "value": "autumnity:yellow_maple_sapling"
     }
   ]
 }

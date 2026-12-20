@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "c:cooked_fishes/tuna"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    }
+    "#c:foods/bread",
+    "#c:cooked_fishes/tuna",
+    "#c:foods/vegetable"
   ],
   "result": {
     "count": 1,
@@ -17,8 +11,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "spawn:tuna_sandwich"
+      "type": "neoforge:registered",
+      "value": "spawn:tuna_sandwich"
     }
   ]
 }

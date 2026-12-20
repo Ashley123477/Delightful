@@ -7,7 +7,7 @@ import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 
 public class ElectrumKnifeItem extends DKnifeItem {
 	public ElectrumKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("electrum"), DelightfulTiers.ELECTRUM, properties);
+		super(DelightfulItemTags.ingot("electrum"), DelightfulTiers.ELECTRUM.material(), properties);
 	}
 
 	@Override

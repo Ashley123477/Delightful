@@ -1,16 +1,18 @@
 package net.brnbrd.delightful.common.block;
 
+import net.minecraft.world.InteractionResult;
 import java.util.function.Supplier;
 
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.DelightfulConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+
+
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -49,7 +51,7 @@ public class SlicedMelonBlock extends Block implements ISliceable {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
 		return this.getSliceItem();
 	}
 
@@ -65,7 +67,7 @@ public class SlicedMelonBlock extends Block implements ISliceable {
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public @NotNull VoxelShape getOcclusionShape(@NotNull BlockState pState, @NotNull BlockGetter pLevel, @NotNull BlockPos pPos) {
+	protected @NotNull VoxelShape getOcclusionShape(@NotNull BlockState pState) {
 		return byBite(pState);
 	}
 
@@ -87,6 +89,11 @@ public class SlicedMelonBlock extends Block implements ISliceable {
 	@Override
 	public ItemStack getSliceItem() {
 		return Util.getStack(this.sliceItem, 1);
+	}
+
+	@Override
+	public Item getSlice() {
+		return this.sliceItem.get();
 	}
 
 	public ItemStack getJuiceItem() {
@@ -116,25 +123,18 @@ public class SlicedMelonBlock extends Block implements ISliceable {
 		} else if (!level.isClientSide()) {
 			ItemStack sliceStack = this.getSliceItem();
 			Item slice = sliceStack.getItem();
-			FoodProperties sliceFood = sliceStack.getFoodProperties(playerIn);
+			FoodProperties sliceFood = sliceStack.get(DataComponents.FOOD);
 			if (sliceFood != null) playerIn.getFoodData().eat(sliceFood);
-			if (sliceFood != null) {
-				for (FoodProperties.PossibleEffect pair : sliceFood.effects()) {
-					var effect = pair.effect();
-					if (effect != null && level.random.nextFloat() < pair.probability()) {
-						playerIn.addEffect(new MobEffectInstance(effect));
-					}
-				}
-			}
+			Util.applyConsumeEffects(level, sliceStack, playerIn);
 			int bites = state.getValue(BITES);
 			if (bites == this.getMaxBites()) {
 				level.removeBlock(pos, false);
 			} else if (bites < this.getMaxBites()) {
 				level.setBlock(pos, state.setValue(BITES, bites + 1), 3);
 			}
-			level.playSound(null, playerIn.blockPosition().above(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 1F, 1F);
+			level.playSound(null, playerIn.blockPosition().above(), SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 1F, 1F);
 		}
-		return InteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	protected InteractionResult cutSlice(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand, BlockHitResult hit) {
@@ -155,9 +155,9 @@ public class SlicedMelonBlock extends Block implements ISliceable {
 				player
 			);
 			level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 1F, 1F);
-			player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+			player.getItemInHand(hand).hurtAndBreak(1, player, hand.asEquipmentSlot());
 		}
-		return InteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	protected InteractionResult bottleJuice(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand) {
@@ -178,7 +178,7 @@ public class SlicedMelonBlock extends Block implements ISliceable {
 			ItemHandlerHelper.giveItemToPlayer(player, this.getJuiceItem(), 0);
 			level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1F, 1F);
 		}
-		return InteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
@@ -188,7 +188,7 @@ public class SlicedMelonBlock extends Block implements ISliceable {
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public int getAnalogOutputSignal(BlockState blockState, @NotNull Level level, @NotNull BlockPos pos) {
+	protected int getAnalogOutputSignal(BlockState blockState, @NotNull Level level, @NotNull BlockPos pos, Direction direction) {
 		return this.getMaxBites() - blockState.getValue(BITES);
 	}
 
@@ -205,7 +205,7 @@ public class SlicedMelonBlock extends Block implements ISliceable {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 		Player player, InteractionHand hand, BlockHitResult hit) {
 		return Util.itemInteraction(interact(state, level, pos, player, hand, hit));
 	}

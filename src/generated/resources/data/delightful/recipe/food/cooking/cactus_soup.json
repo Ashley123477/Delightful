@@ -7,26 +7,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:crops/cactus"
-    },
-    {
-      "tag": "c:crops/rice"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:crops/cactus",
+    "#c:crops/rice",
+    "#c:crops/tomato",
+    "#c:crops/onion"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:cactus_soup"
   }
 }

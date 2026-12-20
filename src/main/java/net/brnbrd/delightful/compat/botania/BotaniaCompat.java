@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.compat.botania;
 
+import net.brnbrd.delightful.common.item.DelightfulItems;
 import com.google.common.collect.Multimap;
 import com.mojang.logging.LogUtils;
 import java.util.function.Supplier;
@@ -18,17 +19,17 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import org.jetbrains.annotations.Nullable;
 
 // don't use either Botania's classes in here, go through the bridge
 public class BotaniaCompat {
 	public static final Supplier<Item> MANASTEEL =
-		() -> new ManasteelKnifeItem(new Item.Properties(), DelightfulItemTags.ingot("manasteel"), manasteel().get());
+		() -> new ManasteelKnifeItem(DelightfulItems.props(), DelightfulItemTags.ingot("manasteel"), manasteel().get());
 	public static final Supplier<Item> ELEMENTIUM =
-		() -> new ElementiumKnifeItem(new Item.Properties(), DelightfulItemTags.ingot("elementium"), elementium().get());
+		() -> new ElementiumKnifeItem(DelightfulItems.props(), DelightfulItemTags.ingot("elementium"), elementium().get());
 	public static final Supplier<Item> TERRA =
-		() -> new TerraKnifeItem(new Item.Properties(), DelightfulItemTags.ingot("terrasteel"), terrasteel().get());
+		() -> new TerraKnifeItem(DelightfulItems.props(), DelightfulItemTags.ingot("terrasteel"), terrasteel().get());
 
 	private static boolean resolved;
 	@Nullable private static BotaniaBridge bridge;
@@ -76,15 +77,15 @@ public class BotaniaCompat {
 		return api;
 	}
 
-	public static Supplier<Tier> manasteel() {
+	public static Supplier<ToolMaterial> manasteel() {
 		return () -> api().manasteelTier();
 	}
 
-	public static Supplier<Tier> elementium() {
+	public static Supplier<ToolMaterial> elementium() {
 		return () -> api().elementiumTier();
 	}
 
-	public static Supplier<Tier> terrasteel() {
+	public static Supplier<ToolMaterial> terrasteel() {
 		return () -> api().terrasteelTier();
 	}
 

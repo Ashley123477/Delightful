@@ -26,18 +26,11 @@
   "type": "farmersdelight:cooking",
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:foods/cheese"
-    },
-    {
-      "tag": "c:cooked_crab_meat"
-    }
+    "#c:foods/dough",
+    "#c:foods/cheese",
+    "#c:cooked_crab_meat"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:crab_rangoon"
   }
 }

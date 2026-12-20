@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:tortilla"
-    },
-    {
-      "tag": "twilightdelight:meef_cooked"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:tortilla",
+    "#twilightdelight:meef_cooked",
+    "#c:foods/vegetable",
+    "#c:crops/onion"
   ],
   "result": {
     "id": "twilightdelight:meef_wrap"
@@ -31,8 +23,8 @@
       "modid": "twilightdelight"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "twilightdelight:meef_wrap"
+      "type": "neoforge:registered",
+      "value": "twilightdelight:meef_wrap"
     }
   ]
 }

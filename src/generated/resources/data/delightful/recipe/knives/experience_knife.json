@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "create_sa:heap_of_experience"
-    },
-    "s": {
-      "tag": "create_sa:zinc_handle"
-    }
+    "m": "#create_sa:heap_of_experience",
+    "s": "#create_sa:zinc_handle"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:experience_knife"
   }
 }

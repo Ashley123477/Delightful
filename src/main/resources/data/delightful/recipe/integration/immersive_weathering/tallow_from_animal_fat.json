@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "delightful:animal_fat"
-    },
-    {
-      "item": "delightful:animal_fat"
-    }
+    "delightful:animal_fat",
+    "delightful:animal_fat"
   ],
   "result": {
     "count": 1,
@@ -18,8 +14,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "immersive_weathering:tallow",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "immersive_weathering:tallow"
     }
   ]
 }

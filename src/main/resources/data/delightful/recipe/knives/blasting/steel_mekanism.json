@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:steel_knife"
-  },
+  "ingredient": "delightful:steel_knife",
   "result": {
     "id": "mekanism:nugget_steel"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "mekanism:nugget_steel",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "mekanism:nugget_steel"
     }
   ]
 }

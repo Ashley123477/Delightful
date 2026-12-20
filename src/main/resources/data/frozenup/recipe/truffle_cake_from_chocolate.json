@@ -6,18 +6,10 @@
     "WBW"
   ],
   "key": {
-    "#": {
-      "tag": "c:chocolate"
-    },
-    "E": {
-      "tag": "c:eggs"
-    },
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "B": {
-      "item": "frozenup:truffle"
-    }
+    "#": "#c:chocolate",
+    "E": "#c:eggs",
+    "W": "#c:crops/wheat",
+    "B": "frozenup:truffle"
   },
   "result": {
     "count": 1,
@@ -32,8 +24,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "frozenup:truffle_cake"
+      "type": "neoforge:registered",
+      "value": "frozenup:truffle_cake"
     }
   ]
 }

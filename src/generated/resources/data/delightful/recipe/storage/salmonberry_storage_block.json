@@ -8,36 +8,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "delightful:salmonberries"
-    },
-    {
-      "item": "delightful:salmonberries"
-    },
-    {
-      "item": "delightful:salmonberries"
-    },
-    {
-      "item": "delightful:salmonberries"
-    },
-    {
-      "item": "delightful:salmonberries"
-    },
-    {
-      "item": "delightful:salmonberries"
-    },
-    {
-      "item": "delightful:salmonberries"
-    },
-    {
-      "item": "delightful:salmonberries"
-    },
-    {
-      "item": "delightful:salmonberries"
-    }
+    "delightful:salmonberries",
+    "delightful:salmonberries",
+    "delightful:salmonberries",
+    "delightful:salmonberries",
+    "delightful:salmonberries",
+    "delightful:salmonberries",
+    "delightful:salmonberries",
+    "delightful:salmonberries",
+    "delightful:salmonberries"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:salmonberry_sack"
   }
 }

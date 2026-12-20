@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class LeafKnifeItem extends DKnifeItem {
 	public LeafKnifeItem(Properties properties) {
-		super(DelightfulItemTags.SHARP_LEAF, DelightfulTiers.LEAF, properties, Modid.SE);
+		super(DelightfulItemTags.SHARP_LEAF, DelightfulTiers.LEAF.material(), properties, Modid.SE);
 	}
 
 	@Override

@@ -6,7 +6,7 @@ import net.brnbrd.delightful.Delightful;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.compat.Mods;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,10 +19,10 @@ import vectorwing.farmersdelight.common.block.PieBlock;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 
 public class DPieBlock extends PieBlock {
-	private final ResourceLocation pie;
+	private final Identifier pie;
 
-	public DPieBlock(Supplier<Item> pieSlice, ResourceLocation pie) {
-		super(Block.Properties.ofFullCopy(ModBlocks.APPLE_PIE.get()), pieSlice);
+	public DPieBlock(Supplier<Item> pieSlice, Identifier pie) {
+		super(DelightfulBlocks.copy(ModBlocks.APPLE_PIE.get()), pieSlice);
 		this.pie = pie;
 	}
 
@@ -44,8 +44,8 @@ public class DPieBlock extends PieBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
 		ItemStack stack = this.getStack();
-		return !stack.isEmpty() ? stack : super.getCloneItemStack(state, target, level, pos, player);
+		return !stack.isEmpty() ? stack : super.getCloneItemStack(level, pos, state, includeData, player);
 	}
 }

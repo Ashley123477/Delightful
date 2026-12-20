@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.item.knife.compat.ae2;
 
+import net.minecraft.world.item.ItemInstance;
 import java.util.List;
 
 import net.brnbrd.delightful.common.item.DelightfulTiers;
@@ -16,11 +17,11 @@ import org.jetbrains.annotations.Nullable;
 
 public class FluixKnifeItem extends DKnifeItem {
 	public FluixKnifeItem(Properties properties) {
-		super(DelightfulItemTags.FLUIX_BLOCK, DelightfulTiers.FLUIX, properties, Modid.AE2);
+		super(DelightfulItemTags.FLUIX_BLOCK, DelightfulTiers.FLUIX.material(), properties, Modid.AE2);
 	}
 
 	@Override
-	public int getEnchantmentLevel(ItemStack stack, Holder<Enchantment> enchantment) {
+	public int getEnchantmentLevel(ItemInstance stack, Holder<Enchantment> enchantment) {
 		if (enchantment.is(Enchantments.LOOTING)) {
 			return Math.max(1, super.getEnchantmentLevel(stack, enchantment));
 		}

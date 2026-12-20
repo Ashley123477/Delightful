@@ -10,7 +10,7 @@ import org.jetbrains.annotations.Nullable;
 public class RoseGoldKnifeItem extends DKnifeItem {
 
 	public RoseGoldKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ROSE_GOLD_INGOT, DelightfulTiers.ROSE_GOLD, properties, Modid.AA);
+		super(DelightfulItemTags.ROSE_GOLD_INGOT, DelightfulTiers.ROSE_GOLD.material(), properties, Modid.AA);
 	}
 
 	// has its own recipe json

@@ -1,17 +1,11 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "c:ingots/pearlescent"
-  },
-  "base": {
-    "item": "farmersdelight:diamond_knife"
-  },
+  "addition": "#c:ingots/pearlescent",
+  "base": "farmersdelight:diamond_knife",
   "result": {
     "id": "delightful:pearlescent_knife"
   },
-  "template": {
-    "item": "unusualend:pearlescent_upgrade_smithing_template"
-  },
+  "template": "unusualend:pearlescent_upgrade_smithing_template",
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",
@@ -29,8 +23,8 @@
       "modid": "unusualend"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "unusualend:pearlescent_upgrade_smithing_template"
+      "type": "neoforge:registered",
+      "value": "unusualend:pearlescent_upgrade_smithing_template"
     }
   ]
 }

@@ -6,24 +6,12 @@
   "cookingtime": 400,
   "experience": 2.0,
   "ingredients": [
-    {
-      "tag": "c:batter"
-    },
-    {
-      "tag": "c:syrup"
-    },
-    {
-      "item": "farmersdelight:pumpkin_slice"
-    },
-    {
-      "item": "farmersdelight:pumpkin_slice"
-    },
-    {
-      "item": "farmersdelight:pumpkin_slice"
-    },
-    {
-      "item": "farmersdelight:pumpkin_slice"
-    }
+    "#c:batter",
+    "#c:syrup",
+    "farmersdelight:pumpkin_slice",
+    "farmersdelight:pumpkin_slice",
+    "farmersdelight:pumpkin_slice",
+    "farmersdelight:pumpkin_slice"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -31,8 +19,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "rusticdelight:pumpkin_pancakes"
+      "type": "neoforge:registered",
+      "value": "rusticdelight:pumpkin_pancakes"
     }
   ]
 }

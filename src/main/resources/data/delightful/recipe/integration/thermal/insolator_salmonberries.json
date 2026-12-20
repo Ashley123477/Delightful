@@ -11,8 +11,8 @@
   ],
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:machine_insolator"
+      "type": "neoforge:registered",
+      "value": "thermal:machine_insolator"
     },
     {
       "type": "neoforge:mod_loaded",

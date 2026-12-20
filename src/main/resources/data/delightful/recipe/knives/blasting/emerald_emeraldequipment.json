@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:emerald_knife"
-  },
+  "ingredient": "delightful:emerald_knife",
   "result": {
     "id": "emeraldequipment:emerald_shard"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "emeraldequipment:emerald_shard",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "emeraldequipment:emerald_shard"
     }
   ]
 }

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "-": {
-      "tag": "c:rods/wooden"
-    },
-    "i": {
-      "tag": "c:ice_cubes"
-    },
-    "c": {
-      "tag": "c:crops/corn"
-    }
+    "-": "#c:rods/wooden",
+    "i": "#c:ice_cubes",
+    "c": "#c:crops/corn"
   },
   "pattern": [
     " cc",
@@ -23,8 +17,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "corn_delight:corn_popsicle"
+      "type": "neoforge:registered",
+      "value": "corn_delight:corn_popsicle"
     },
     {
       "type": "neoforge:not",

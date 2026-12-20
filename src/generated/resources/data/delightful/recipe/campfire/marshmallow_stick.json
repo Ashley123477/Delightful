@@ -16,11 +16,8 @@
   "category": "food",
   "cookingtime": 600,
   "experience": 0.5,
-  "ingredient": {
-    "item": "delightful:marshmallow_stick"
-  },
+  "ingredient": "delightful:marshmallow_stick",
   "result": {
-    "count": 1,
     "id": "delightful:cooked_marshmallow_stick"
   }
 }

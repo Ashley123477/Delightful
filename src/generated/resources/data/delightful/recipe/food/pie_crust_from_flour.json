@@ -11,19 +11,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "M": {
-      "tag": "c:buckets/milk"
-    },
-    "f": {
-      "tag": "c:flour"
-    }
+    "M": "#c:buckets/milk",
+    "f": "#c:flour"
   },
   "pattern": [
     "fMf",
     " f "
   ],
   "result": {
-    "count": 1,
     "id": "farmersdelight:pie_crust"
   }
 }

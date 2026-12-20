@@ -2,35 +2,21 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:vegetables/asparagus"
-    },
-    {
-      "tag": "c:vegetables/asparagus"
-    },
-    {
-      "tag": "c:vegetables/asparagus"
-    },
-    {
-      "tag": "c:vegetables/asparagus"
-    },
-    {
-      "item": "minecraft:ice"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "#c:vegetables/asparagus",
+    "#c:vegetables/asparagus",
+    "#c:vegetables/asparagus",
+    "#c:vegetables/asparagus",
+    "minecraft:ice",
+    "minecraft:honey_bottle",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "id": "sob:builder_smoothie"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "sob:builder_smoothie"
+      "type": "neoforge:registered",
+      "value": "sob:builder_smoothie"
     },
     {
       "type": "neoforge:not",

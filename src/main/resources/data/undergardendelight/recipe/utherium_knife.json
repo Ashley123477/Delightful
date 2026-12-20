@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:gems/utherium"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:gems/utherium",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
@@ -19,8 +15,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "undergardendelight:utherium_knife"
+      "type": "neoforge:registered",
+      "value": "undergardendelight:utherium_knife"
     },
     {
       "type": "neoforge:not",
@@ -35,4 +31,3 @@
     }
   ]
 }
-

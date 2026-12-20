@@ -7,7 +7,7 @@ import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 
 public class SilverKnifeItem extends DKnifeItem {
 	public SilverKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("silver"), DelightfulTiers.SILVER, properties);
+		super(DelightfulItemTags.ingot("silver"), DelightfulTiers.SILVER.material(), properties);
 	}
 
 	@Override

@@ -34,21 +34,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "c:cheese/mild/cream"
-    },
-    {
-      "tag": "delightful:aged_roes"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    }
+    "#c:foods/bread",
+    "#c:cheese/mild/cream",
+    "#delightful:aged_roes",
+    "minecraft:dried_kelp"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:roe_blini"
   }
 }

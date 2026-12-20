@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "minecraft:egg"
-    }
+    "#": "minecraft:egg"
   },
   "pattern": [
     "###",
@@ -17,8 +15,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "hearthandharvest:egg_crate"
+      "type": "neoforge:registered",
+      "value": "hearthandharvest:egg_crate"
     },
     {
       "type": "neoforge:not",

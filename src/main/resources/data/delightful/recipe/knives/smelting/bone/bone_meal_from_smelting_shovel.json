@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "boneequipment:bone_shovel"
-  },
+  "ingredient": "boneequipment:bone_shovel",
   "result": {
     "id": "minecraft:bone_meal"
   },
@@ -10,8 +8,8 @@
   "cookingtime": 100,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "boneequipment:bone_shovel"
+      "type": "neoforge:registered",
+      "value": "boneequipment:bone_shovel"
     }
   ]
 }

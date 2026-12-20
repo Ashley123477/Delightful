@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/prickly_pear"
-    },
-    {
-      "tag": "c:foods/fruit/prickly_pear"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "#c:foods/fruit/prickly_pear",
+    "#c:foods/fruit/prickly_pear",
+    "minecraft:sugar",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "id": "delightful:prickly_pear_juice"
@@ -32,8 +24,8 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "ecologics:cooked_prickly_pear"
+        "type": "neoforge:registered",
+        "value": "ecologics:cooked_prickly_pear"
       }
     }
   ]

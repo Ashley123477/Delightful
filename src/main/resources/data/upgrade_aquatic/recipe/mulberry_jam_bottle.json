@@ -6,18 +6,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "upgrade_aquatic:mulberry"
-    },
-    {
-      "item": "upgrade_aquatic:mulberry"
-    },
-    {
-      "item": "upgrade_aquatic:mulberry"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "upgrade_aquatic:mulberry",
+    "upgrade_aquatic:mulberry",
+    "upgrade_aquatic:mulberry",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -25,12 +17,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "upgrade_aquatic:mulberry_jam_bottle"
+      "type": "neoforge:registered",
+      "value": "upgrade_aquatic:mulberry_jam_bottle"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "upgrade_aquatic:mulberry"
+      "type": "neoforge:registered",
+      "value": "upgrade_aquatic:mulberry"
     }
   ]
 }

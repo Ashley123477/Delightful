@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "culturaldelights:cooked_squid"
-    }
+    "culturaldelights:cooked_squid"
   ],
   "result": [
     {
@@ -13,23 +11,24 @@
       }
     }
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "knife_dig"
-    },
-    {
-      "tag": "c:tools/knife"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "knife_dig"
+      },
+      "#c:tools/knife"
+    ]
+  },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "culturaldelights:cooked_squid"
+      "type": "neoforge:registered",
+      "value": "culturaldelights:cooked_squid"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "culturaldelights:cooked_calamari"
+      "type": "neoforge:registered",
+      "value": "culturaldelights:cooked_calamari"
     }
   ]
 }

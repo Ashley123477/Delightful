@@ -3,15 +3,9 @@
   "group": "rose_candy_craft",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "sunflowerdelight:rosebud"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "sunflowerdelight:rosebud",
+    "minecraft:honey_bottle",
+    "minecraft:sugar"
   ],
   "result": {
     "count": 8,
@@ -19,12 +13,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "sunflowerdelight:rose_candy"
+      "type": "neoforge:registered",
+      "value": "sunflowerdelight:rose_candy"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "sunflowerdelight:rosebud"
+      "type": "neoforge:registered",
+      "value": "sunflowerdelight:rosebud"
     }
   ]
 }

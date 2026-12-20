@@ -1,30 +1,22 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "wildberries:blackberry_pie_slice"
-    },
-    {
-      "item": "wildberries:blackberry_pie_slice"
-    },
-    {
-      "item": "wildberries:blackberry_pie_slice"
-    },
-    {
-      "item": "wildberries:blackberry_pie_slice"
-    }
+    "wildberries:blackberry_pie_slice",
+    "wildberries:blackberry_pie_slice",
+    "wildberries:blackberry_pie_slice",
+    "wildberries:blackberry_pie_slice"
   ],
   "result": {
     "id": "wildberries:blackberry_pie"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "wildberries:blackberry_pie"
+      "type": "neoforge:registered",
+      "value": "wildberries:blackberry_pie"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "wildberries:blackberry_pie_slice"
+      "type": "neoforge:registered",
+      "value": "wildberries:blackberry_pie_slice"
     }
   ]
 }

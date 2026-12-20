@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "ars_nouveau:red_archwood_log"
-    }
+    "ars_nouveau:red_archwood_log"
   ],
   "result": [
     {
@@ -21,13 +19,13 @@
     "sound_id": "minecraft:item.axe.strip"
   },
   "tool": {
-    "type": "farmersdelight:item_ability",
+    "neoforge:ingredient_type": "farmersdelight:item_ability",
     "action": "axe_strip"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:red_archwood_log"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:red_archwood_log"
     },
     {
       "type": "neoforge:not",

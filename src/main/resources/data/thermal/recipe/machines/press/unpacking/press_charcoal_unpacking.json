@@ -17,12 +17,12 @@
   "energy": 400,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:machine_press"
+      "type": "neoforge:registered",
+      "value": "thermal:machine_press"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:charcoal_block"
+      "type": "neoforge:registered",
+      "value": "thermal:charcoal_block"
     },
     {
       "type": "neoforge:mod_loaded",

@@ -22,19 +22,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:gems/amethyst"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:gems/amethyst",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:amethyst_knife"
   }
 }

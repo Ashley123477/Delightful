@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.item.food;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
@@ -33,6 +34,6 @@ public class EnderNectarItem extends DrinkItem {
 				}
 			}, Component.translatable("container.enderchest")));
 		player.awardStat(Stats.OPEN_ENDERCHEST);
-		PiglinAi.angerNearbyPiglins(player, true);
+		if (player.level() instanceof ServerLevel serverLevel) PiglinAi.angerNearbyPiglins(serverLevel, player, true);
 	}
 }

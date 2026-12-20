@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:drinks/tequila"
-    },
-    {
-      "tag": "c:juices/orange"
-    }
+    "#c:drinks/tequila",
+    "#c:juices/orange"
   ],
   "result": {
     "count": 2,
@@ -18,8 +14,8 @@
       "modid": "brewinandchewin"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "brewincompatdelight:tequila_sunrise"
+      "type": "neoforge:registered",
+      "value": "brewincompatdelight:tequila_sunrise"
     },
     {
       "type": "neoforge:not",

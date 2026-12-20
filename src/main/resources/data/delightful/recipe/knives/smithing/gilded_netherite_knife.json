@@ -1,17 +1,11 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "item": "additionaladditions:gold_ring"
-  },
-  "base": {
-    "item": "farmersdelight:netherite_knife"
-  },
+  "addition": "additionaladditions:gold_ring",
+  "base": "farmersdelight:netherite_knife",
   "result": {
     "id": "delightful:gilded_netherite_knife"
   },
-  "template": {
-    "item": "additionaladditions:gilded_netherite_upgrade"
-  },
+  "template": "additionaladditions:gilded_netherite_upgrade",
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",
@@ -22,12 +16,12 @@
       "modid": "additionaladditions"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "additionaladditions:gold_ring"
+      "type": "neoforge:registered",
+      "value": "additionaladditions:gold_ring"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "additionaladditions:gilded_netherite_upgrade"
+      "type": "neoforge:registered",
+      "value": "additionaladditions:gilded_netherite_upgrade"
     }
   ]
 }

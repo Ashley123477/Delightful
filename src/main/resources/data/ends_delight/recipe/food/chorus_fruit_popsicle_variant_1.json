@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:foods/fruit/chorus"
-    },
-    "i": {
-      "item": "minecraft:ice"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "c": "#c:foods/fruit/chorus",
+    "i": "minecraft:ice",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     " cc",
@@ -23,8 +17,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ends_delight:chorus_fruit_popsicle"
+      "type": "neoforge:registered",
+      "value": "ends_delight:chorus_fruit_popsicle"
     },
     {
       "type": "neoforge:tag_empty",

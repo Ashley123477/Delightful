@@ -6,15 +6,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "undergarden:ink_mushroom"
-    },
-    {
-      "item": "undergarden:ink_mushroom"
-    },
-    {
-      "item": "undergarden:ink_mushroom"
-    }
+    "undergarden:ink_mushroom",
+    "undergarden:ink_mushroom",
+    "undergarden:ink_mushroom"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -22,12 +16,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:inky_stew"
+      "type": "neoforge:registered",
+      "value": "undergarden:inky_stew"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:ink_mushroom"
+      "type": "neoforge:registered",
+      "value": "undergarden:ink_mushroom"
     }
   ]
 }

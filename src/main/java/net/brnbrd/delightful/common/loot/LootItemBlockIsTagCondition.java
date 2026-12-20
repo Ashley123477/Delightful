@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import org.jetbrains.annotations.NotNull;
 
 public class LootItemBlockIsTagCondition implements LootItemCondition {
@@ -20,13 +19,13 @@ public class LootItemBlockIsTagCondition implements LootItemCondition {
 	}
 
 	@Override
-	public @NotNull LootItemConditionType getType() {
-		return DelightfulLootItemConditions.IS_TAG.get();
+	public @NotNull MapCodec<LootItemBlockIsTagCondition> codec() {
+		return CODEC;
 	}
 
 	@Override
 	public boolean test(LootContext lootContext) {
-		BlockState state = lootContext.getParamOrNull(LootContextParams.BLOCK_STATE);
+		BlockState state = lootContext.getOptionalParameter(LootContextParams.BLOCK_STATE);
 		return state != null && state.is(this.tag);
 	}
 

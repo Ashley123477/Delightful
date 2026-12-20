@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "a": {
-      "item": "undergardendelight:gloomgourd_slice"
-    },
-    "O": {
-      "item": "farmersdelight:pie_crust"
-    },
-    "m": {
-      "tag": "undergarden:mushrooms"
-    },
-    "g": {
-      "item": "undergarden:glitterkelp"
-    }
+    "a": "undergardendelight:gloomgourd_slice",
+    "O": "farmersdelight:pie_crust",
+    "m": "#undergarden:mushrooms",
+    "g": "undergarden:glitterkelp"
   },
   "pattern": [
     "aaa",
@@ -30,12 +22,12 @@
       "value": "gloomgourd_pie_slice"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:gloomgourd_pie"
+      "type": "neoforge:registered",
+      "value": "undergarden:gloomgourd_pie"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "undergardendelight:gloomgourd_slice"
+      "type": "neoforge:registered",
+      "value": "undergardendelight:gloomgourd_slice"
     }
   ]
 }

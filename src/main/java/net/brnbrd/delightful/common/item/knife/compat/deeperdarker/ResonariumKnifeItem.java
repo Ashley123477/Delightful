@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class ResonariumKnifeItem extends DKnifeItem {
 	public ResonariumKnifeItem(Properties properties) {
-		super(DelightfulItemTags.RESONARIUM_PLATE, DelightfulTiers.RESONARIUM, properties, Modid.DD);
+		super(DelightfulItemTags.RESONARIUM_PLATE, DelightfulTiers.RESONARIUM.material(), properties, Modid.DD);
 	}
 
 	@Override

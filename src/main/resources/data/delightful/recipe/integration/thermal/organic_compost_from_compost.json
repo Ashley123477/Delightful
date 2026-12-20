@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:dirt"
-    },
-    {
-      "item": "farmersdelight:straw"
-    },
-    {
-      "item": "thermal:compost"
-    },
-    {
-      "item": "thermal:compost"
-    },
-    {
-      "item": "thermal:compost"
-    }
+    "minecraft:dirt",
+    "farmersdelight:straw",
+    "thermal:compost",
+    "thermal:compost",
+    "thermal:compost"
   ],
   "result": {
     "count": 1,
@@ -23,12 +13,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:compost"
+      "type": "neoforge:registered",
+      "value": "thermal:compost"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:device_composter"
+      "type": "neoforge:registered",
+      "value": "thermal:device_composter"
     }
   ]
 }

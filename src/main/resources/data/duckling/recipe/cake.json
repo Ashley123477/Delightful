@@ -6,25 +6,17 @@
     "CCC"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:milk_bucket"
-    },
-    "B": {
-      "item": "minecraft:sugar"
-    },
-    "C": {
-      "tag": "c:crops/wheat"
-    },
-    "E": {
-      "item": "duckling:duck_egg"
-    }
+    "A": "minecraft:milk_bucket",
+    "B": "minecraft:sugar",
+    "C": "#c:crops/wheat",
+    "E": "duckling:duck_egg"
   },
   "result": {
     "id": "minecraft:cake"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:false"
+      "type": "neoforge:never"
     }
   ]
 }

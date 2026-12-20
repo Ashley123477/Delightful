@@ -2,23 +2,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:tortilla"
-    },
-    {
-      "tag": "minersdelight:cooked_insect_meat"
-    },
-    {
-      "tag": "minersdelight:cooked_insect_meat"
-    }
+    "#c:tortilla",
+    "#minersdelight:cooked_insect_meat",
+    "#minersdelight:cooked_insect_meat"
   ],
   "result": {
     "id": "minersdelight:insect_wrap"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "minersdelight:insect_wrap"
+      "type": "neoforge:registered",
+      "value": "minersdelight:insect_wrap"
     },
     {
       "type": "neoforge:not",

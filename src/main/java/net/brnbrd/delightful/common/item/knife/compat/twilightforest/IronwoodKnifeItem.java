@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class IronwoodKnifeItem extends DKnifeItem {
 	public IronwoodKnifeItem(Item.Properties properties) {
-		super(DelightfulItemTags.ingot("ironwood"), DelightfulTiers.IRONWOOD, properties, Modid.TF);
+		super(DelightfulItemTags.ingot("ironwood"), DelightfulTiers.IRONWOOD.material(), properties, Modid.TF);
 	}
 
 	@Override

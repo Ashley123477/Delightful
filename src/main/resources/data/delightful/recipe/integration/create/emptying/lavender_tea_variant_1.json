@@ -31,8 +31,8 @@
       "modid": "create"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "windswept:lavender_tea"
+      "type": "neoforge:registered",
+      "value": "windswept:lavender_tea"
     }
   ]
 }

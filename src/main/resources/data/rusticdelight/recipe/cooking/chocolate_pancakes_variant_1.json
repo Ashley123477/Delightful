@@ -6,24 +6,12 @@
   "cookingtime": 400,
   "experience": 2.0,
   "ingredients": [
-    {
-      "tag": "c:batter"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:chocolate"
-    },
-    {
-      "tag": "c:chocolate"
-    },
-    {
-      "tag": "c:chocolate"
-    },
-    {
-      "tag": "c:chocolate"
-    }
+    "#c:batter",
+    "#c:buckets/milk",
+    "#c:chocolate",
+    "#c:chocolate",
+    "#c:chocolate",
+    "#c:chocolate"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -31,8 +19,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "rusticdelight:chocolate_pancakes"
+      "type": "neoforge:registered",
+      "value": "rusticdelight:chocolate_pancakes"
     },
     {
       "type": "neoforge:not",

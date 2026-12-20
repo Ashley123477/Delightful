@@ -23,19 +23,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "ancient_aether:valkyrum"
-    },
-    "s": {
-      "tag": "aether:skyroot_stick"
-    }
+    "m": "#ancient_aether:valkyrum",
+    "s": "#aether:skyroot_stick"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:valkyrum_knife"
   }
 }

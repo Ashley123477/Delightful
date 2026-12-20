@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "tag": "c:crops/wheat"
-    },
-    "O": {
-      "item": "farmersdelight:pie_crust"
-    },
-    "a": {
-      "item": "biomeswevegone:blueberries"
-    },
-    "x": {
-      "item": "minecraft:sugar"
-    }
+    "#": "#c:crops/wheat",
+    "O": "farmersdelight:pie_crust",
+    "a": "biomeswevegone:blueberries",
+    "x": "minecraft:sugar"
   },
   "pattern": [
     "###",
@@ -28,12 +20,12 @@
       "value": "blueberry_pie_slice"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:blueberry_pie"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:blueberry_pie"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:blueberries"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:blueberries"
     }
   ]
 }

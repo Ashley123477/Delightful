@@ -1,17 +1,11 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "c:ingots/enderite"
-  },
-  "base": {
-    "item": "farmersdelight:netherite_knife"
-  },
+  "addition": "#c:ingots/enderite",
+  "base": "farmersdelight:netherite_knife",
   "result": {
     "id": "delightful:enderite_knife"
   },
-  "template": {
-    "item": "lolenderite:enderite_upgrade_smithing_template"
-  },
+  "template": "lolenderite:enderite_upgrade_smithing_template",
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",
@@ -29,8 +23,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "lolenderite:enderite_upgrade_smithing_template"
+      "type": "neoforge:registered",
+      "value": "lolenderite:enderite_upgrade_smithing_template"
     }
   ]
 }

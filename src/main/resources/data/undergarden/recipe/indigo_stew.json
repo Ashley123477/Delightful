@@ -6,15 +6,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "undergarden:indigo_mushroom"
-    },
-    {
-      "item": "undergarden:indigo_mushroom"
-    },
-    {
-      "item": "undergarden:indigo_mushroom"
-    }
+    "undergarden:indigo_mushroom",
+    "undergarden:indigo_mushroom",
+    "undergarden:indigo_mushroom"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -22,12 +16,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:indigo_stew"
+      "type": "neoforge:registered",
+      "value": "undergarden:indigo_stew"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:indigo_mushroom"
+      "type": "neoforge:registered",
+      "value": "undergarden:indigo_mushroom"
     }
   ]
 }

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "item": "twilightforest:experiment_115"
-    },
-    {
-      "tag": "c:crops/beetroot"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:foods/bread",
+    "twilightforest:experiment_115",
+    "#c:crops/beetroot",
+    "#c:crops/tomato",
+    "#c:crops/onion"
   ],
   "result": {
     "id": "twilightdelight:ghast_burger"

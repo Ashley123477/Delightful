@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:brass_knife"
-  },
+  "ingredient": "delightful:brass_knife",
   "result": {
     "id": "create:brass_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "create:brass_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "create:brass_nugget"
     }
   ]
 }

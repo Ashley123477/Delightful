@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "unusualend:chorus_pie"
-    }
+    "unusualend:chorus_pie"
   ],
   "result": [
     {
@@ -13,23 +11,24 @@
       }
     }
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "knife_dig"
-    },
-    {
-      "tag": "c:tools/knife"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "knife_dig"
+      },
+      "#c:tools/knife"
+    ]
+  },
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",
       "value": "chorus_pie_slice"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "unusualend:chorus_pie"
+      "type": "neoforge:registered",
+      "value": "unusualend:chorus_pie"
     }
   ]
 }

@@ -28,32 +28,18 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:glass_bottle"
   },
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/glow_berries"
-    },
-    {
-      "tag": "c:foods/fruit/glow_berries"
-    },
-    {
-      "tag": "c:foods/fruit/glow_berries"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruit/glow_berries",
+    "#c:foods/fruit/glow_berries",
+    "#c:foods/fruit/glow_berries",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:glow_jam_jar"
   }
 }

@@ -8,7 +8,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.brnbrd.delightful.Util;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -22,19 +22,23 @@ public class ReplaceLootModifier extends LootModifier {
 	public static final Supplier<MapCodec<ReplaceLootModifier>> CODEC = Suppliers.memoize(() ->
 		RecordCodecBuilder.mapCodec(inst -> codecStart(inst).and(
 				inst.group(
-					ResourceLocation.CODEC.fieldOf("removed_item").forGetter((m) -> m.removedItem),
-					ResourceLocation.CODEC.fieldOf("added_item").forGetter((m) -> m.addedItem)
+					Identifier.CODEC.fieldOf("removed_item").forGetter((m) -> m.removedItem),
+					Identifier.CODEC.fieldOf("added_item").forGetter((m) -> m.addedItem)
 				)
 			)
 			.apply(inst, ReplaceLootModifier::new)));
-	private final ResourceLocation removedItem;
-	private final ResourceLocation addedItem;
+	private final Identifier removedItem;
+	private final Identifier addedItem;
 
 	/**
 	 * Replaces all instances of the specified item with another.
 	 */
-	protected ReplaceLootModifier(LootItemCondition[] conditions, ResourceLocation removedItem, ResourceLocation addedItem) {
-		super(conditions);
+	protected ReplaceLootModifier(LootItemCondition[] conditions, Identifier removedItem, Identifier addedItem) {
+		this(conditions, IGlobalLootModifier.DEFAULT_PRIORITY, removedItem, addedItem);
+	}
+
+	protected ReplaceLootModifier(LootItemCondition[] conditions, int priority, Identifier removedItem, Identifier addedItem) {
+		super(conditions, priority);
 		this.removedItem = removedItem;
 		this.addedItem = addedItem;
 	}

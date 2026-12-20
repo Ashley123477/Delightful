@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.151'
     id 'idea'
     id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
@@ -8,7 +8,7 @@ plugins {
 version = "${minecraft_version}-${mod_version}"
 group = 'net.brnbrd.delightful'
 base.archivesName = 'Delightful'
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 repositories {
     mavenCentral()
@@ -18,6 +18,20 @@ repositories {
         forRepository { maven { url = 'https://cursemaven.com' } }
         filter { includeGroup 'curse.maven' }
     }
+}
+
+// Compat for mods that aren't on 26.1 yet, search "TODO 26.1" for the code that uses it
+sourceSets.main.java {
+    exclude '**/compat/botania/VazkiiBotania.java'
+    exclude '**/compat/aether/DeepAetherCompat.java'
+    exclude '**/knife/compat/aether/deep_aether/SkyjadeKnifeItem.java'
+    exclude '**/knife/compat/aether/deep_aether/StratusKnifeItem.java'
+    exclude '**/compat/brewinandchewin/DBoozeItem.java'
+    exclude '**/compat/brewinandchewin/AgedRoeItem.java'
+    exclude '**/compat/brewinandchewin/CaviarItem.java'
+    exclude '**/compat/brewinandchewin/FermentedEnderNectarItem.java'
+    exclude '**/compat/brewinandchewin/BCEnderNectarCompat.java'
+    exclude '**/compat/brewinandchewin/BCLFLCompat.java'
 }
 
 sourceSets.main.resources {
@@ -36,8 +50,8 @@ neoForge {
             programArgument '--nogui'
         }
         data {
-            data()
-            programArguments.addAll '--mod', 'delightful', '--all', '--output', file('src/generated/resources').absolutePath, '--existing', file('src/main/resources').absolutePath, '--existing-mod', 'farmersdelight', '--existing-mod', 'undergarden'
+            clientData()
+            programArguments.addAll '--mod', 'delightful', '--all', '--output', file('src/generated/resources').absolutePath
         }
     }
     mods {
@@ -52,21 +66,15 @@ configurations {
 }
 
 dependencies {
-    compileOnly('vazkii.botania:botania-neoforge-1.21.1:457-20260922.100929-7') { transitive = false }
-    // Botania Revived, uses the same mod id as Botania
-    compileOnly('curse.maven:botania-revived-1725641:9695259') { transitive = false }
-    implementation 'maven.modrinth:farmers-delight:XTVZDOol'
-    compileOnly 'maven.modrinth:jei:Tn0dgwL0'
-    compileOnly 'maven.modrinth:jade:eYz2YBGT'
-    compileOnly 'maven.modrinth:appleskin:uAKA6Laj'
-    compileOnly 'maven.modrinth:aether:K5X5qMwG'
-    compileOnly 'maven.modrinth:deep-aether:MSW5emg8'
-    compileOnly 'maven.modrinth:the-undergarden:sY4KZ9q3'
-    compileOnly 'maven.modrinth:blueprint:FHOjk8Ez'
-    compileOnly 'maven.modrinth:neapolitan:RQ5qgaUC'
-    compileOnly 'maven.modrinth:brewin-and-chewin:MbcR48Ou'
-    compileOnly 'maven.modrinth:miners-delight:YUHbwbgQ'
-    localRuntime 'maven.modrinth:jei:Tn0dgwL0'
+    implementation files(project.farmers_delight_jar)
+    // Botania Revived (VelronDevs' NeoForge port): same 'botania' mod id, classes under velrondevs.botania
+    compileOnly('curse.maven:botania-revived-1725641:10478223') { transitive = false }
+    compileOnly 'maven.modrinth:jei:dptdI3yM'
+    compileOnly 'maven.modrinth:jade:Pr1h4azo'
+    compileOnly 'maven.modrinth:appleskin:i8MiVItH'
+    compileOnly 'maven.modrinth:the-undergarden:wPZj0xpR'
+    localRuntime 'maven.modrinth:jei:dptdI3yM'
+    localRuntime 'maven.modrinth:mezzconfig:lAPeodig'
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -127,7 +135,7 @@ publishMods {
         projectId = '1725251'
         accessToken = providers.environmentVariable('CURSEFORGE_TOKEN')
         minecraftVersions.add(project.minecraft_version)
-        javaVersions.add(JavaVersion.VERSION_21)
+        javaVersions.add(JavaVersion.VERSION_25)
         client = true
         server = true
         changelogType = 'markdown'

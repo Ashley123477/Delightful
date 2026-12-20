@@ -5,7 +5,7 @@ import net.brnbrd.delightful.common.block.CantaloupePlantBlock;
 import net.brnbrd.delightful.common.block.SalmonberryBushBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import snownee.jade.api.BlockAccessor;
@@ -36,7 +36,7 @@ public enum DCropProgress implements IBlockComponentProvider {
 	}
 
 	@Override
-	public ResourceLocation getUid() {
+	public Identifier getUid() {
 		return Util.delight("crop_progress");
 	}
 }

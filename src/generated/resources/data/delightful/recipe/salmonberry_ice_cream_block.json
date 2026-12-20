@@ -16,12 +16,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "i": {
-      "item": "delightful:salmonberry_ice_cream"
-    },
-    "s": {
-      "item": "minecraft:snow_block"
-    }
+    "i": "delightful:salmonberry_ice_cream",
+    "s": "minecraft:snow_block"
   },
   "pattern": [
     "sss",

@@ -2,7 +2,7 @@ package net.brnbrd.delightful.compat.brewinandchewin;
 
 import net.brnbrd.delightful.compat.Modid;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -10,7 +10,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 
 public class BrewinChewinCompat {
-	public static final ResourceLocation glowMarmalade = Modid.BC.rl("glow_berry_marmalade");
+	public static final Identifier glowMarmalade = Modid.BC.rl("glow_berry_marmalade");
 	public static final TagKey<Item> FERMENTED_DRINKS = Modid.BC.it("fermented_drinks");
 	public static final TagKey<Item> PIZZA_TOPPINGS = Modid.BC.it("foods/pizza_topping");
 
@@ -26,15 +26,16 @@ public class BrewinChewinCompat {
 		);
 	}
 
-	public static Item getEnderNectar() {
-		return BCEnderNectarCompat.ENDER_NECTAR.get();
-	}
+	// TODO 26.1: Brewin' and Chewin'
+	// public static Item getEnderNectar() {
+	// 	return BCEnderNectarCompat.ENDER_NECTAR.get();
+	// }
 
-	public static Item getAgedRoe() {
-		return BCLFLCompat.AGED_ROE.get();
-	}
+	// public static Item getAgedRoe() {
+	// 	return BCLFLCompat.AGED_ROE.get();
+	// }
 
-	public static Item getCaviar() {
-		return BCLFLCompat.CAVIAR.get();
-	}
+	// public static Item getCaviar() {
+	// 	return BCLFLCompat.CAVIAR.get();
+	// }
 }

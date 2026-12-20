@@ -22,8 +22,8 @@
   "temperature": 5,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:withering_dross"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:withering_dross"
     }
   ],
   "base_fluid": {

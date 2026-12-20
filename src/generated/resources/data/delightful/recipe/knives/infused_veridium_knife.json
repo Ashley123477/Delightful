@@ -23,19 +23,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/veridium"
-    },
-    "s": {
-      "tag": "aether:skyroot_stick"
-    }
+    "m": "#c:ingots/veridium",
+    "s": "#aether:skyroot_stick"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:infused_veridium_knife"
   }
 }

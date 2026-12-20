@@ -20,14 +20,14 @@ config="delightful.mixins.json"
 [[dependencies.delightful]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.253,)"
+versionRange="[26.1.2.130,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.delightful]]
 modId="minecraft"
 type="required"
-versionRange="[1.21.1,1.21.2)"
+versionRange="[26.1.2]"
 ordering="NONE"
 side="BOTH"
 

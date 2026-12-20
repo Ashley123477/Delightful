@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:raw_fishes/squid/tentacles"
-    },
-    {
-      "tag": "c:raw_fishes/squid/tentacles"
-    },
-    {
-      "item": "farmersdelight:cooked_rice"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    }
+    "#c:raw_fishes/squid/tentacles",
+    "#c:raw_fishes/squid/tentacles",
+    "farmersdelight:cooked_rice",
+    "minecraft:dried_kelp"
   ],
   "result": {
     "count": 2,
@@ -20,8 +12,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "culturaldelights:calamari_roll"
+      "type": "neoforge:registered",
+      "value": "culturaldelights:calamari_roll"
     },
     {
       "type": "neoforge:not",

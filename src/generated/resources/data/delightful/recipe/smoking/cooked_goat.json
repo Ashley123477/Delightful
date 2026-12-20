@@ -9,11 +9,8 @@
   "category": "food",
   "cookingtime": 100,
   "experience": 0.35,
-  "ingredient": {
-    "item": "delightful:raw_goat"
-  },
+  "ingredient": "delightful:raw_goat",
   "result": {
-    "count": 1,
     "id": "delightful:cooked_goat"
   }
 }

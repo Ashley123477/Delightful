@@ -2,26 +2,18 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/cooked_mutton"
-    },
-    {
-      "tag": "c:crops/wheat"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:eggs"
-    }
+    "#c:foods/cooked_mutton",
+    "#c:crops/wheat",
+    "minecraft:sugar",
+    "#c:eggs"
   ],
   "result": {
     "id": "windswept:mutton_pie"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "windswept:mutton_pie"
+      "type": "neoforge:registered",
+      "value": "windswept:mutton_pie"
     },
     {
       "type": "neoforge:not",

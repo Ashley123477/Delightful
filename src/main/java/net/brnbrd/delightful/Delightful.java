@@ -21,7 +21,7 @@ public class Delightful {
 
 	public Delightful(IEventBus modBus, ModContainer container) {
 		instance = this;
-		proxy = FMLEnvironment.dist == Dist.CLIENT ? new ClientProxy() : new CommonProxy();
+		proxy = FMLEnvironment.getDist() == Dist.CLIENT ? new ClientProxy() : new CommonProxy();
 		proxy.start(modBus);
 		container.registerConfig(ModConfig.Type.COMMON, DelightfulConfig.SPEC);
 	}

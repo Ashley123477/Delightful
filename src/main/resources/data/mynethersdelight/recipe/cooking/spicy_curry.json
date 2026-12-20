@@ -3,24 +3,12 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "mynethersdelight:curry_meats"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "delightful:hot_spices"
-    },
-    {
-      "tag": "c:crops/rice"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "item": "farmersdelight:pumpkin_slice"
-    }
+    "#mynethersdelight:curry_meats",
+    "#c:buckets/milk",
+    "#delightful:hot_spices",
+    "#c:crops/rice",
+    "#c:foods/vegetable",
+    "farmersdelight:pumpkin_slice"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -28,8 +16,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mynethersdelight:spicy_curry"
+      "type": "neoforge:registered",
+      "value": "mynethersdelight:spicy_curry"
     }
   ]
 }

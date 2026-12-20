@@ -1,17 +1,11 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "c:ingots/stratus"
-  },
-  "base": {
-    "item": "delightful:gravitite_knife"
-  },
+  "addition": "#c:ingots/stratus",
+  "base": "delightful:gravitite_knife",
   "result": {
     "id": "delightful:stratus_knife"
   },
-  "template": {
-    "item": "deep_aether:stratus_smithing_template"
-  },
+  "template": "deep_aether:stratus_smithing_template",
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",

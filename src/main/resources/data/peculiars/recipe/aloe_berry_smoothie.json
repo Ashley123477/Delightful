@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "atmospheric:aloe_leaves"
-    },
-    {
-      "tag": "c:foods/fruit/strawberry"
-    },
-    {
-      "tag": "c:ice_cubes"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "atmospheric:aloe_leaves",
+    "#c:foods/fruit/strawberry",
+    "#c:ice_cubes",
+    "#c:buckets/milk",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "count": 1,
@@ -23,8 +13,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "peculiars:aloe_berry_smoothie"
+      "type": "neoforge:registered",
+      "value": "peculiars:aloe_berry_smoothie"
     },
     {
       "type": "neoforge:not",
@@ -46,8 +36,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "atmospheric:aloe_leaves"
+      "type": "neoforge:registered",
+      "value": "atmospheric:aloe_leaves"
     }
   ]
 }

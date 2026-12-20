@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class ZaniteKnifeItem extends AetherKnifeItem {
 	public ZaniteKnifeItem(Properties properties) {
-		super(DelightfulItemTags.GEMS_ZANITE, DelightfulTiers.ZANITE, properties);
+		super(DelightfulItemTags.GEMS_ZANITE, DelightfulTiers.ZANITE.material(), properties);
 	}
 
 	@Override

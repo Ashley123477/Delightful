@@ -6,20 +6,16 @@
     "###"
   ],
   "key": {
-    "P": {
-      "tag": "c:foods/fruit/prickly_pear"
-    },
-    "#": {
-      "item": "minecraft:gold_nugget"
-    }
+    "P": "#c:foods/fruit/prickly_pear",
+    "#": "minecraft:gold_nugget"
   },
   "result": {
     "id": "sob:golden_prickly_pear"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "sob:golden_prickly_pear"
+      "type": "neoforge:registered",
+      "value": "sob:golden_prickly_pear"
     }
   ]
 }

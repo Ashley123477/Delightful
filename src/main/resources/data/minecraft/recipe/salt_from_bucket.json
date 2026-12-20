@@ -3,9 +3,7 @@
   "cookingtime": 100,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:water"
-    }
+    "#c:water"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -14,8 +12,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "hearthandharvest:salt"
+      "type": "neoforge:registered",
+      "value": "hearthandharvest:salt"
     },
     {
       "type": "neoforge:not",

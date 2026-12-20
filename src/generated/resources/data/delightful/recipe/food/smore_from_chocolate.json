@@ -15,21 +15,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "farmersdelight:honey_cookie"
-    },
-    {
-      "tag": "c:chocolate"
-    },
-    {
-      "tag": "delightful:roasted_marshmallows"
-    },
-    {
-      "item": "farmersdelight:honey_cookie"
-    }
+    "farmersdelight:honey_cookie",
+    "#c:chocolate",
+    "#delightful:roasted_marshmallows",
+    "farmersdelight:honey_cookie"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:smore"
   }
 }

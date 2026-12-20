@@ -1,17 +1,11 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "ae2:fluix_block"
-  },
-  "base": {
-    "tag": "delightful:quartz_knife"
-  },
+  "addition": "#ae2:fluix_block",
+  "base": "#delightful:quartz_knife",
   "result": {
     "id": "delightful:fluix_knife"
   },
-  "template": {
-    "item": "ae2:fluix_upgrade_smithing_template"
-  },
+  "template": "ae2:fluix_upgrade_smithing_template",
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",
@@ -29,8 +23,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "ae2:fluix_upgrade_smithing_template"
+      "type": "neoforge:registered",
+      "value": "ae2:fluix_upgrade_smithing_template"
     }
   ]
 }

@@ -15,21 +15,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "d": {
-      "tag": "c:foods/dough"
-    },
-    "g": {
-      "tag": "delightful:hot_spices"
-    },
-    "h": {
-      "item": "minecraft:honey_bottle"
-    },
-    "n": {
-      "tag": "c:cooked_nuts"
-    },
-    "s": {
-      "tag": "c:foods/fruit/citrus"
-    }
+    "d": "#c:foods/dough",
+    "g": "#delightful:hot_spices",
+    "h": "minecraft:honey_bottle",
+    "n": "#c:cooked_nuts",
+    "s": "#c:foods/fruit/citrus"
   },
   "pattern": [
     " h ",
@@ -37,7 +27,6 @@
     "sdg"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:baklava"
   }
 }

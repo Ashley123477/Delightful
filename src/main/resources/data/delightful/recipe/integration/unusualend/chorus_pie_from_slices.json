@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "delightful:chorus_pie_slice"
-    },
-    {
-      "item": "delightful:chorus_pie_slice"
-    },
-    {
-      "item": "delightful:chorus_pie_slice"
-    },
-    {
-      "item": "delightful:chorus_pie_slice"
-    }
+    "delightful:chorus_pie_slice",
+    "delightful:chorus_pie_slice",
+    "delightful:chorus_pie_slice",
+    "delightful:chorus_pie_slice"
   ],
   "result": {
     "id": "unusualend:chorus_pie"
@@ -23,8 +15,8 @@
       "value": "chorus_pie_slice"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "unusualend:chorus_pie"
+      "type": "neoforge:registered",
+      "value": "unusualend:chorus_pie"
     }
   ]
 }

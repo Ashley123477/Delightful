@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "C": {
-      "item": "minecraft:calcite"
-    },
-    "S": {
-      "tag": "c:snail_shells"
-    }
+    "C": "minecraft:calcite",
+    "S": "#c:snail_shells"
   },
   "pattern": [
     "CS",
@@ -18,8 +14,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "naturalist:shellstone"
+      "type": "neoforge:registered",
+      "value": "naturalist:shellstone"
     },
     {
       "type": "neoforge:not",

@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "delightful:enabled",
+      "value": "salmonberries"
+    },
+    {
+      "type": "delightful:enabled",
+      "value": "salmonberry_pips"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "gives": {
+    "id": "delightful:salmonberry_pips"
+  },
+  "max_uses": 5,
+  "xp": 1,
+  "reputation_discount": 1.0
+}

@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "frozenup:mug_of_milk"
-    },
-    {
-      "tag": "c:chocolate"
-    }
+    "frozenup:mug_of_milk",
+    "#c:chocolate"
   ],
   "result": {
     "id": "frozenup:mug_of_chocolate_milk"
@@ -20,8 +16,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "frozenup:mug_of_milk"
+      "type": "neoforge:registered",
+      "value": "frozenup:mug_of_milk"
     }
   ]
 }

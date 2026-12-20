@@ -1,19 +1,18 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "biomeswevegone:rose"
-    }
+    "biomeswevegone:rose"
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "knife_dig"
-    },
-    {
-      "tag": "c:tools/knife"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "knife_dig"
+      },
+      "#c:tools/knife"
+    ]
+  },
   "result": [
     {
       "item": {
@@ -24,14 +23,14 @@
   ],
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:rose"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:rose"
     },
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "farmersrespite:rose_hips"
+        "type": "neoforge:registered",
+        "value": "farmersrespite:rose_hips"
       }
     }
   ]

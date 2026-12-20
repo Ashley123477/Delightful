@@ -1,5 +1,7 @@
 package net.brnbrd.delightful;
 
+import java.util.function.Consumer;
+import net.minecraft.world.InteractionResult;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -17,25 +19,28 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+
+
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -60,19 +65,41 @@ public class Util {
 	public static final UUID BLOCK_REACH = UUID.fromString("C18598A9-F66A-44E7-9CE1-99B1EE178678");
 	public static final UUID ENTITY_REACH = UUID.fromString("61F992E6-276F-4D2B-88A7-823CB64BA459");
 
-	public static ResourceLocation rl(@NotNull String modid, @NotNull String path) {
-		return ResourceLocation.fromNamespaceAndPath(modid, path);
+	public static List<Component> tooltipList(Consumer<Component> tooltip) {
+		return new java.util.AbstractList<>() {
+			private int size;
+
+			@Override
+			public void add(int index, Component line) {
+				tooltip.accept(line);
+				this.size++;
+			}
+
+			@Override
+			public Component get(int index) {
+				throw new UnsupportedOperationException();
+			}
+
+			@Override
+			public int size() {
+				return this.size;
+			}
+		};
 	}
 
-	public static ResourceLocation rl(@NotNull Modid modid, @NotNull String path) {
+	public static Identifier rl(@NotNull String modid, @NotNull String path) {
+		return Identifier.fromNamespaceAndPath(modid, path);
+	}
+
+	public static Identifier rl(@NotNull Modid modid, @NotNull String path) {
 		return rl(modid.get(), path);
 	}
 
-	public static ResourceLocation rl(@NotNull String separated) {
-		return ResourceLocation.parse(separated);
+	public static Identifier rl(@NotNull String separated) {
+		return Identifier.parse(separated);
 	}
 
-	public static ResourceLocation rl(ItemLike itemLike) {
+	public static Identifier rl(ItemLike itemLike) {
 		if (itemLike instanceof Item item) {
 			Registry<Item> reg = BuiltInRegistries.ITEM;
 			if (reg.containsKey(BuiltInRegistries.ITEM.getKey(item))) return reg.getKey(item);
@@ -83,11 +110,11 @@ public class Util {
 		throw new IllegalArgumentException("Unregistered item: " + itemLike);
 	}
 
-	public static ResourceLocation rl(ItemStack stack) {
+	public static Identifier rl(ItemStack stack) {
 		return rl(stack.getItem());
 	}
 
-	public static ResourceLocation delight(String path) {
+	public static Identifier delight(String path) {
 		return rl(Delightful.MODID, path);
 	}
 
@@ -108,7 +135,7 @@ public class Util {
 		if (tag == null) {
 			return true;
 		}
-		return BuiltInRegistries.ITEM.getTag(tag).map(set -> set.size() == 0).orElse(true);
+		return BuiltInRegistries.ITEM.get(tag).map(set -> set.size() == 0).orElse(true);
 	}
 
 	// Returns true if tag has an entry or is null
@@ -116,7 +143,7 @@ public class Util {
 		if (tag == null) {
 			return true;
 		}
-		return BuiltInRegistries.ITEM.getTag(tag).map(set -> set.size() > 0).orElse(false);
+		return BuiltInRegistries.ITEM.get(tag).map(set -> set.size() > 0).orElse(false);
 	}
 
 	public static String tagName(TagKey<?> tagKey) {
@@ -147,7 +174,7 @@ public class Util {
 		return with(before, addition, 1);
 	}
 
-	public static boolean itemExists(final ResourceLocation location) {
+	public static boolean itemExists(final Identifier location) {
 		final String modid = location.getNamespace();
 		return (
 			(modid.equals(Delightful.MODID) || Mods.stringLoaded(modid)) &&
@@ -155,13 +182,13 @@ public class Util {
 		);
 	}
 
-	public static boolean blockExists(ResourceLocation location) {
+	public static boolean blockExists(Identifier location) {
 		return Mods.stringLoaded(location.getNamespace()) && BuiltInRegistries.BLOCK.containsKey(location);
 	}
 
 	@Nullable
-	public static Item item(ResourceLocation rl) {
-		return BuiltInRegistries.ITEM.get(rl);
+	public static Item item(Identifier rl) {
+		return BuiltInRegistries.ITEM.getValue(rl);
 	}
 
 	@Nullable
@@ -175,7 +202,7 @@ public class Util {
 	}
 
 	@NotNull
-	public static Item item(ResourceLocation location, @NotNull Item backup) {
+	public static Item item(Identifier location, @NotNull Item backup) {
 		if (itemExists(location)) {
 			Item item = item(location);
 			if (item != null) {
@@ -186,12 +213,12 @@ public class Util {
 	}
 
 	@NotNull
-	public static Item item(ResourceLocation location, @NotNull Supplier<Item> backup) {
+	public static Item item(Identifier location, @NotNull Supplier<Item> backup) {
 		return item(location, backup.get());
 	}
 
 	@NotNull
-	public static ItemStack itemStack(ResourceLocation location, @NotNull ItemStack backup) {
+	public static ItemStack itemStack(Identifier location, @NotNull ItemStack backup) {
 		if (itemExists(location)) {
 			Item returnItem = item(location);
 			if (returnItem != null) {
@@ -201,7 +228,7 @@ public class Util {
 		return backup;
 	}
 
-	public static boolean itemStackIs(ItemStack stack, ResourceLocation location) {
+	public static boolean itemStackIs(ItemStack stack, Identifier location) {
 		return itemExists(location) && stack.is(item(location));
 	}
 
@@ -216,11 +243,11 @@ public class Util {
 	}
 
 	@Nullable
-	public static Block block(ResourceLocation rl) {
-		return BuiltInRegistries.BLOCK.get(rl);
+	public static Block block(Identifier rl) {
+		return BuiltInRegistries.BLOCK.getValue(rl);
 	}
 
-	public static boolean effectExists(ResourceLocation effect) {
+	public static boolean effectExists(Identifier effect) {
 		return Mods.stringLoaded(effect.getNamespace()) && BuiltInRegistries.MOB_EFFECT.containsKey(effect);
 	}
 
@@ -234,10 +261,10 @@ public class Util {
 	}
 
 	@Nullable
-	public static Holder<MobEffect> effect(ResourceLocation effLocation, Holder<MobEffect>... backup) {
+	public static Holder<MobEffect> effect(Identifier effLocation, Holder<MobEffect>... backup) {
 		return (
 			effectExists(effLocation) ?
-			BuiltInRegistries.MOB_EFFECT.getHolder(effLocation).orElse(null) :
+			BuiltInRegistries.MOB_EFFECT.get(effLocation).orElse(null) :
 			getBackup(backup)
 		);
 	}
@@ -270,12 +297,28 @@ public class Util {
 		for (MobEffectInstance effect : effects) entity.addEffect(new MobEffectInstance(effect));
 	}
 
-	public static List<MobEffectInstance> getFoodEffects(@NotNull final FoodProperties food) {
-		return food.effects().stream().map(FoodProperties.PossibleEffect::effect).map(MobEffectInstance::new).toList();
+	// Applies the effects without eating the item
+	public static void applyConsumeEffects(@NotNull final Level level, @NotNull final ItemStack stack, @NotNull final LivingEntity entity) {
+		Consumable consumable = stack.get(DataComponents.CONSUMABLE);
+		if (consumable != null) {
+			for (ConsumeEffect effect : consumable.onConsumeEffects()) {
+				if (effect instanceof ApplyStatusEffectsConsumeEffect) effect.apply(level, stack, entity);
+			}
+		}
 	}
 
-	public static void addFoodEffects(@NotNull final LivingEntity entity, @NotNull final FoodProperties food) {
-		addEffects(entity, getFoodEffects(food));
+	public static Ingredient ingredient(TagKey<Item> tag) {
+		return Ingredient.of(itemTag(tag));
+	}
+
+	// Tags aren't loaded yet during registration
+	public static HolderSet<Item> itemTag(TagKey<Item> tag) {
+		try {
+			return BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.ITEM).getOrThrow(tag);
+		} catch (IllegalStateException frozen) {
+			return BuiltInRegistries.ITEM.get(tag).map(set -> (HolderSet<Item>) set)
+				.orElseGet(() -> HolderSet.emptyNamed(BuiltInRegistries.ITEM, tag));
+		}
 	}
 
 	public static ItemStack getStack(@Nullable Supplier<? extends Item> r, int... count) { // Only considers first vararg entry
@@ -284,8 +327,8 @@ public class Util {
 	}
 
 	@Nullable
-	public static EntityType<?> entity(ResourceLocation rl) {
-		return BuiltInRegistries.ENTITY_TYPE.get(rl);
+	public static EntityType<?> entity(Identifier rl) {
+		return BuiltInRegistries.ENTITY_TYPE.getValue(rl);
 	}
 
 	public static String nameSpace(ItemLike itemLike) {
@@ -401,14 +444,9 @@ public class Util {
 		);
 	}
 
-	public static ItemInteractionResult itemInteraction(InteractionResult result) {
-		return switch (result) {
-			case SUCCESS, SUCCESS_NO_ITEM_USED -> ItemInteractionResult.SUCCESS;
-			case CONSUME -> ItemInteractionResult.CONSUME;
-			case CONSUME_PARTIAL -> ItemInteractionResult.CONSUME_PARTIAL;
-			case FAIL -> ItemInteractionResult.FAIL;
-			case PASS -> ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-		};
+	public static InteractionResult itemInteraction(InteractionResult result) {
+		// PASS would skip the empty hand interaction
+		return result == InteractionResult.PASS ? InteractionResult.TRY_WITH_EMPTY_HAND : result;
 	}
 
 	public static MutableComponent info(String key) {

@@ -18,8 +18,8 @@
   "experience": 0.2,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:machine_refinery"
+      "type": "neoforge:registered",
+      "value": "thermal:machine_refinery"
     },
     {
       "type": "neoforge:mod_loaded",

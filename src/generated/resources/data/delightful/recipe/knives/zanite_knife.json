@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:gems/zanite"
-    },
-    "s": {
-      "tag": "aether:skyroot_stick"
-    }
+    "m": "#c:gems/zanite",
+    "s": "#aether:skyroot_stick"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:zanite_knife"
   }
 }

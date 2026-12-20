@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "c:raw_crab"
-    },
-    {
-      "tag": "c:crab_claw/cooked"
-    }
+    "#c:foods/bread",
+    "#c:raw_crab",
+    "#c:crab_claw/cooked"
   ],
   "result": {
     "count": 1,
@@ -17,8 +11,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "finsandtails:crab_sandwich"
+      "type": "neoforge:registered",
+      "value": "finsandtails:crab_sandwich"
     }
   ]
 }

@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "item": "farmersdelight:pumpkin_slice"
-    },
-    {
-      "tag": "c:syrup/syrup_bottle"
-    }
+    "#c:foods/dough",
+    "#c:foods/dough",
+    "farmersdelight:pumpkin_slice",
+    "#c:syrup/syrup_bottle"
   ],
   "result": {
     "count": 2,
@@ -21,8 +13,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "autumnity:pumpkin_bread"
+      "type": "neoforge:registered",
+      "value": "autumnity:pumpkin_bread"
     }
   ]
 }

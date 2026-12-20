@@ -18,8 +18,8 @@
       "modid": "vintagedelight"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "vintagedelight:peanut"
+      "type": "neoforge:registered",
+      "value": "vintagedelight:peanut"
     }
   ]
 }

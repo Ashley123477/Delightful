@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "delightful:blueberry_sack"
-    }
+    "delightful:blueberry_sack"
   ],
   "result": {
     "count": 9,
@@ -11,8 +9,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:blueberries"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:blueberries"
     },
     {
       "type": "delightful:enabled",

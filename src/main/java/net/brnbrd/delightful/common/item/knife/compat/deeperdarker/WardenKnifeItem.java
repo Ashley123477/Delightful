@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class WardenKnifeItem extends DKnifeItem {
 	public WardenKnifeItem(Properties properties) {
-		super(DelightfulItemTags.REINFORCED_ECHO_SHARD, DelightfulTiers.WARDEN, properties, Modid.DD);
+		super(DelightfulItemTags.REINFORCED_ECHO_SHARD, DelightfulTiers.WARDEN.material(), properties, Modid.DD);
 	}
 
 	@Override

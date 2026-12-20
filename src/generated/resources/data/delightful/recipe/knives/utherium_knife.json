@@ -26,19 +26,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:gems/utherium"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:gems/utherium",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:utherium_knife"
   }
 }

@@ -8,8 +8,8 @@
           "value": "bone_knife"
         },
         {
-          "type": "neoforge:item_exists",
-          "item": "minecraft:bone_meal"
+          "type": "neoforge:registered",
+          "value": "minecraft:bone_meal"
         }
       ]
     }

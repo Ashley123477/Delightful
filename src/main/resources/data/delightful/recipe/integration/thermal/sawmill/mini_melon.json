@@ -17,8 +17,8 @@
   "experience": 0.2,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:machine_sawmill"
+      "type": "neoforge:registered",
+      "value": "thermal:machine_sawmill"
     },
     {
       "type": "neoforge:mod_loaded",

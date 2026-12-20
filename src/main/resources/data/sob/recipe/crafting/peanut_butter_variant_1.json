@@ -6,26 +6,18 @@
   "cookingtime": 200,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:nuts/peanut"
-    },
-    {
-      "tag": "c:nuts/peanut"
-    },
-    {
-      "tag": "c:nuts/peanut"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:nuts/peanut",
+    "#c:nuts/peanut",
+    "#c:nuts/peanut",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "sob:peanut_butter"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "sob:peanut_butter"
+      "type": "neoforge:registered",
+      "value": "sob:peanut_butter"
     },
     {
       "type": "neoforge:not",

@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:plates/allthemodium"
-    },
-    "s": {
-      "tag": "c:rods/allthemodium"
-    }
+    "m": "#c:plates/allthemodium",
+    "s": "#c:rods/allthemodium"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:allthemodium_knife"
   }
 }

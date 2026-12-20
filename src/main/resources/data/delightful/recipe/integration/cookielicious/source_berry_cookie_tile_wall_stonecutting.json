@@ -1,9 +1,7 @@
 {
   "type": "minecraft:stonecutting",
   "count": 1,
-  "ingredient": {
-    "item": "delightful:source_berry_cookie_tiles"
-  },
+  "ingredient": "delightful:source_berry_cookie_tiles",
   "result": {
     "id": "delightful:source_berry_cookie_tile_wall"
   },

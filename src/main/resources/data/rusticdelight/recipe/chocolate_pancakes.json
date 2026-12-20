@@ -1,20 +1,18 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "this_item:does_not_exist"
-    }
+    "this_item:does_not_exist"
   ],
   "result": {
     "id": "this_item:does_not_exist"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "rusticdelight:chocolate_pancakes"
+      "type": "neoforge:registered",
+      "value": "rusticdelight:chocolate_pancakes"
     },
     {
-      "type": "neoforge:false"
+      "type": "neoforge:never"
     }
   ]
 }

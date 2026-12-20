@@ -6,18 +6,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:cheese/mild"
-    },
-    {
-      "tag": "c:foods/pasta"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:foods/raw_fish"
-    }
+    "#c:cheese/mild",
+    "#c:foods/pasta",
+    "#c:crops/tomato",
+    "#c:foods/raw_fish"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -25,8 +17,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:cheesy_pasta"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:cheesy_pasta"
     }
   ]
 }

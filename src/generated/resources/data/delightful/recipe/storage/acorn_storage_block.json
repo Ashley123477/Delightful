@@ -8,36 +8,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "delightful:acorn"
-    },
-    {
-      "item": "delightful:acorn"
-    },
-    {
-      "item": "delightful:acorn"
-    },
-    {
-      "item": "delightful:acorn"
-    },
-    {
-      "item": "delightful:acorn"
-    },
-    {
-      "item": "delightful:acorn"
-    },
-    {
-      "item": "delightful:acorn"
-    },
-    {
-      "item": "delightful:acorn"
-    },
-    {
-      "item": "delightful:acorn"
-    }
+    "delightful:acorn",
+    "delightful:acorn",
+    "delightful:acorn",
+    "delightful:acorn",
+    "delightful:acorn",
+    "delightful:acorn",
+    "delightful:acorn",
+    "delightful:acorn",
+    "delightful:acorn"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:acorn_sack"
   }
 }

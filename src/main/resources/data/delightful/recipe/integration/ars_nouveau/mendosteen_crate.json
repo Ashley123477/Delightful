@@ -1,41 +1,23 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    },
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    },
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    },
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    },
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    },
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    },
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    },
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    },
-    {
-      "item": "ars_nouveau:mendosteen_pod"
-    }
+    "ars_nouveau:mendosteen_pod",
+    "ars_nouveau:mendosteen_pod",
+    "ars_nouveau:mendosteen_pod",
+    "ars_nouveau:mendosteen_pod",
+    "ars_nouveau:mendosteen_pod",
+    "ars_nouveau:mendosteen_pod",
+    "ars_nouveau:mendosteen_pod",
+    "ars_nouveau:mendosteen_pod",
+    "ars_nouveau:mendosteen_pod"
   ],
   "result": {
     "id": "delightful:mendosteen_crate"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:mendosteen_pod"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:mendosteen_pod"
     },
     {
       "type": "delightful:enabled",

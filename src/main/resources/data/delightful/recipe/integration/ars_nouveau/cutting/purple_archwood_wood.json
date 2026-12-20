@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "ars_nouveau:purple_archwood_wood"
-    }
+    "ars_nouveau:purple_archwood_wood"
   ],
   "result": [
     {
@@ -21,13 +19,13 @@
     "sound_id": "minecraft:item.axe.strip"
   },
   "tool": {
-    "type": "farmersdelight:item_ability",
+    "neoforge:ingredient_type": "farmersdelight:item_ability",
     "action": "axe_strip"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:purple_archwood_wood"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:purple_archwood_wood"
     },
     {
       "type": "neoforge:not",

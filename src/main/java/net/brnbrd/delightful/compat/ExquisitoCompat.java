@@ -6,6 +6,6 @@ import net.minecraft.world.effect.MobEffects;
 
 public class ExquisitoCompat {
 	public static Holder<MobEffect> getResonance() {
-		return Modid.EXQ.effect("resonance", MobEffects.DIG_SPEED);
+		return Modid.EXQ.effect("resonance", MobEffects.HASTE);
 	}
 }

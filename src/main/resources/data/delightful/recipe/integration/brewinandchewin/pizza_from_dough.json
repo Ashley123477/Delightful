@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewinandchewin:flaxen_cheese_wedge"
-    },
-    {
-      "tag": "brewinandchewin:foods/pizza_topping"
-    },
-    {
-      "tag": "brewinandchewin:foods/pizza_topping"
-    },
-    {
-      "item": "farmersdelight:tomato_sauce"
-    },
-    {
-      "tag": "c:foods/dough/wheat"
-    }
+    "brewinandchewin:flaxen_cheese_wedge",
+    "#brewinandchewin:foods/pizza_topping",
+    "#brewinandchewin:foods/pizza_topping",
+    "farmersdelight:tomato_sauce",
+    "#c:foods/dough/wheat"
   ],
   "result": {
     "id": "brewinandchewin:pizza"
@@ -24,12 +14,12 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:pizza"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:pizza"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:flaxen_cheese_wedge"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:flaxen_cheese_wedge"
     }
   ]
 }

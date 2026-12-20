@@ -12,16 +12,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "delightful:cantaloupe_slice"
-    }
+    "c": "delightful:cantaloupe_slice"
   },
   "pattern": [
     "cc",
     "cc"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:cantaloupe"
   }
 }

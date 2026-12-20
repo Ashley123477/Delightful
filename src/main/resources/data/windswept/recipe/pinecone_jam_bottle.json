@@ -6,24 +6,12 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "windswept:pinecone"
-    },
-    {
-      "item": "windswept:pinecone"
-    },
-    {
-      "item": "windswept:pinecone"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "windswept:pinecone",
+    "windswept:pinecone",
+    "windswept:pinecone",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -31,12 +19,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "windswept:pinecone_jam_bottle"
+      "type": "neoforge:registered",
+      "value": "windswept:pinecone_jam_bottle"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "windswept:pinecone"
+      "type": "neoforge:registered",
+      "value": "windswept:pinecone"
     }
   ]
 }

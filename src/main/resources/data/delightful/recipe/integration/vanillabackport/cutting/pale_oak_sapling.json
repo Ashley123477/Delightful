@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "minecraft:pale_oak_sapling"
-    }
+    "minecraft:pale_oak_sapling"
   ],
   "result": [
     {
@@ -18,19 +16,20 @@
       "chance": 0.15
     }
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "axe_dig"
-    },
-    {
-      "tag": "minecraft:axes"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "axe_dig"
+      },
+      "#minecraft:axes"
+    ]
+  },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "minecraft:pale_oak_sapling"
+      "type": "neoforge:registered",
+      "value": "minecraft:pale_oak_sapling"
     },
     {
       "type": "delightful:enabled",

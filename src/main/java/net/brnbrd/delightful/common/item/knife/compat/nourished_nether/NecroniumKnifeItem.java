@@ -10,7 +10,7 @@ import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +19,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class NecroniumKnifeItem extends DKnifeItem {
 	public NecroniumKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("necronium"), DelightfulTiers.NECRONIUM, properties, Modid.NN);
+		super(DelightfulItemTags.ingot("necronium"), DelightfulTiers.NECRONIUM.material(), properties, Modid.NN);
 	}
 
 	@Override
@@ -28,18 +28,15 @@ public class NecroniumKnifeItem extends DKnifeItem {
 	}
 
 	@Override
-	public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
-		boolean supHurt = super.hurtEnemy(stack, target, attacker);
-		ResourceLocation stasisLoc = Util.rl("nourished_nether", "stasis");
+	public void hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
+		super.hurtEnemy(stack, target, attacker);
+		Identifier stasisLoc = Util.rl("nourished_nether", "stasis");
 		if (
-			supHurt &&
 			Util.effectExists(stasisLoc) &&
 			target.getRandom().nextInt(0, 3) == 0
 		) {
 			Holder<MobEffect> stasis = Util.effect(stasisLoc);
 			if (stasis != null) target.addEffect(new MobEffectInstance(stasis, 40, 0));
-			return true;
 		}
-		return supHurt;
 	}
 }

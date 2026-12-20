@@ -21,23 +21,15 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:stick"
   },
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:gems/rose_quartz"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/berry"
-    }
+    "#c:gems/rose_quartz",
+    "minecraft:sugar",
+    "#c:foods/berry"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:rock_candy"
   }
 }

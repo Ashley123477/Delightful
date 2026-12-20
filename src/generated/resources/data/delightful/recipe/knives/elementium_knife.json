@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/elementium"
-    },
-    "s": {
-      "tag": "botania:dreamwood_twig"
-    }
+    "m": "#c:ingots/elementium",
+    "s": "#botania:dreamwood_twig"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:elementium_knife"
   }
 }

@@ -1,15 +1,9 @@
 {
   "type": "farmersdelight:cooking",
   "ingredients": [
-    {
-      "item": "biomemakeover:purple_glowshroom"
-    },
-    {
-      "item": "biomemakeover:green_glowshroom"
-    },
-    {
-      "item": "biomemakeover:orange_glowshroom"
-    }
+    "biomemakeover:purple_glowshroom",
+    "biomemakeover:green_glowshroom",
+    "biomemakeover:orange_glowshroom"
   ],
   "result": {
     "id": "biomemakeover:glowshroom_stew"
@@ -21,8 +15,8 @@
   "cookingtime": 200,
   "neoforge:conditions": [
     {
-      "item": "biomemakeover:glowshroom_stew",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "biomemakeover:glowshroom_stew"
     }
   ]
 }

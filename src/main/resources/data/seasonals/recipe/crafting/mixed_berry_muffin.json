@@ -3,24 +3,12 @@
   "cookingtime": 200,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/sweet_berries"
-    },
-    {
-      "tag": "c:foods/fruit/glow_berries"
-    },
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruit/sweet_berries",
+    "#c:foods/fruit/glow_berries",
+    "#c:foods/dough",
+    "#c:buckets/milk",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "result": {
     "count": 2,
@@ -28,8 +16,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "seasonals:mixed_berry_muffin"
+      "type": "neoforge:registered",
+      "value": "seasonals:mixed_berry_muffin"
     }
   ]
 }

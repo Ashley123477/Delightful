@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewinandchewin:pizza_slice"
-    },
-    {
-      "item": "brewinandchewin:pizza_slice"
-    },
-    {
-      "item": "brewinandchewin:pizza_slice"
-    },
-    {
-      "item": "brewinandchewin:pizza_slice"
-    }
+    "brewinandchewin:pizza_slice",
+    "brewinandchewin:pizza_slice",
+    "brewinandchewin:pizza_slice",
+    "brewinandchewin:pizza_slice"
   ],
   "result": {
     "id": "brewinandchewin:pizza"
@@ -21,12 +13,12 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:pizza"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:pizza"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:pizza_slice"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:pizza_slice"
     }
   ]
 }

@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.network;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.knife.compat.botania.TerraKnifeItem;
 import net.brnbrd.delightful.compat.Modid;
@@ -39,6 +40,6 @@ public class DPacketHandler {
 	}
 
 	public static void sendLeftClick() {
-		PacketDistributor.sendToServer(LeftClick.INSTANCE);
+		ClientPacketDistributor.sendToServer(LeftClick.INSTANCE);
 	}
 }

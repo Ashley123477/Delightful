@@ -11,30 +11,18 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "delightful:cantaloupe"
   },
   "cookingtime": 400,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:crops/rice"
-    },
-    {
-      "tag": "c:foods/cooked_mutton"
-    },
-    {
-      "tag": "c:crops/onion"
-    },
-    {
-      "tag": "c:foods/berry"
-    },
-    {
-      "tag": "c:seeds"
-    }
+    "#c:crops/rice",
+    "#c:foods/cooked_mutton",
+    "#c:crops/onion",
+    "#c:foods/berry",
+    "#c:seeds"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:stuffed_cantaloupe_block"
   }
 }

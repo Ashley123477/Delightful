@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:tin_knife"
-  },
+  "ingredient": "delightful:tin_knife",
   "result": {
     "id": "caverns_and_chasms:tin_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "caverns_and_chasms:tin_nugget"
+      "type": "neoforge:registered",
+      "value": "caverns_and_chasms:tin_nugget"
     }
   ]
 }

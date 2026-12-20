@@ -2,26 +2,18 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "c:cooked_bat"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:crops/tomato"
-    }
+    "#c:foods/bread",
+    "#c:cooked_bat",
+    "#c:foods/vegetable",
+    "#c:crops/tomato"
   ],
   "result": {
     "id": "vampiresdelight:bat_taco"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "vampiresdelight:bat_taco"
+      "type": "neoforge:registered",
+      "value": "vampiresdelight:bat_taco"
     },
     {
       "type": "neoforge:tag_empty",

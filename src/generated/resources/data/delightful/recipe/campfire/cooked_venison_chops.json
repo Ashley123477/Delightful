@@ -9,11 +9,8 @@
   "category": "food",
   "cookingtime": 600,
   "experience": 0.35,
-  "ingredient": {
-    "item": "delightful:venison_chops"
-  },
+  "ingredient": "delightful:venison_chops",
   "result": {
-    "count": 1,
     "id": "delightful:cooked_venison_chops"
   }
 }

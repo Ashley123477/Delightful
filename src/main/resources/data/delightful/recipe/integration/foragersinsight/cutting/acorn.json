@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "delightful:acorn"
-    }
+    "delightful:acorn"
   ],
   "result": [
     {
@@ -13,13 +11,11 @@
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/mallets"
-  },
+  "tool": "#c:tools/mallets",
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "foragersinsight:acorn_meal"
+      "type": "neoforge:registered",
+      "value": "foragersinsight:acorn_meal"
     },
     {
       "type": "neoforge:not",

@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:zinc_knife"
-  },
+  "ingredient": "delightful:zinc_knife",
   "result": {
     "id": "create:zinc_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "create:zinc_nugget",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "create:zinc_nugget"
     }
   ]
 }

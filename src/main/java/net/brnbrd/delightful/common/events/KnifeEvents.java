@@ -22,7 +22,7 @@ public class KnifeEvents {
 	@SubscribeEvent
 	void onFireKnife(LivingDamageEvent.Post e) {
 		if (
-			e.getNewDamage() > 0 &&
+			e.getInflictedDamage() > 0 &&
 			(e.getSource().is(DamageTypes.PLAYER_ATTACK) || e.getSource().is(DamageTypes.MOB_ATTACK)
 				|| e.getSource().is(DamageTypes.MOB_ATTACK_NO_AGGRO)) &&
 			e.getSource().getEntity() instanceof LivingEntity living &&

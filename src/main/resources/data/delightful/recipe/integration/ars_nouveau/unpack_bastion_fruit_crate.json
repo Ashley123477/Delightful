@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "delightful:bastion_fruit_crate"
-    }
+    "delightful:bastion_fruit_crate"
   ],
   "result": {
     "count": 9,
@@ -11,8 +9,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:bastion_pod"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:bastion_pod"
     },
     {
       "type": "delightful:enabled",

@@ -3,24 +3,12 @@
   "cookingtime": 200,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/currant"
-    },
-    {
-      "tag": "c:foods/fruit/currant"
-    },
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruit/currant",
+    "#c:foods/fruit/currant",
+    "#c:foods/dough",
+    "#c:buckets/milk",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "result": {
     "count": 2,
@@ -28,8 +16,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "atmospheric:currant_muffin"
+      "type": "neoforge:registered",
+      "value": "atmospheric:currant_muffin"
     }
   ]
 }

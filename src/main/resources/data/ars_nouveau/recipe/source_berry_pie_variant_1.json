@@ -1,36 +1,24 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "ars_nouveau:magebloom"
-    },
-    {
-      "item": "ars_nouveau:source_berry"
-    },
-    {
-      "item": "ars_nouveau:source_berry"
-    },
-    {
-      "item": "ars_nouveau:source_berry"
-    }
+    "#c:eggs",
+    "minecraft:sugar",
+    "ars_nouveau:magebloom",
+    "ars_nouveau:source_berry",
+    "ars_nouveau:source_berry",
+    "ars_nouveau:source_berry"
   ],
   "result": {
     "id": "ars_nouveau:source_berry_pie"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:source_berry_pie"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:source_berry_pie"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:magebloom"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:magebloom"
     },
     {
       "type": "neoforge:not",

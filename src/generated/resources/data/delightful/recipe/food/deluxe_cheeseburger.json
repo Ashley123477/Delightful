@@ -19,36 +19,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "tag": "c:foods/cheese"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "tag": "c:foods/cheese"
-    },
-    {
-      "item": "farmersdelight:cooked_bacon"
-    },
-    {
-      "tag": "c:foods/leafy_green"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:foods/bread",
+    "farmersdelight:beef_patty",
+    "#c:foods/cheese",
+    "farmersdelight:beef_patty",
+    "#c:foods/cheese",
+    "farmersdelight:cooked_bacon",
+    "#c:foods/leafy_green",
+    "#c:crops/tomato",
+    "#c:crops/onion"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:deluxe_cheeseburger"
   }
 }

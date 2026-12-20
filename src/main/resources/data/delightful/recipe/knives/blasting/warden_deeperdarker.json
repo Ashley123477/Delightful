@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:warden_knife"
-  },
+  "ingredient": "delightful:warden_knife",
   "result": {
     "id": "minecraft:echo_shard"
   },

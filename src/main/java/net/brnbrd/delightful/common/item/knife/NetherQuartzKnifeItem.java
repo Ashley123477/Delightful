@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class NetherQuartzKnifeItem extends DKnifeItem {
 	public NetherQuartzKnifeItem(Properties properties) {
-		super(Tags.Items.GEMS_QUARTZ, DelightfulTiers.NETHER_QUARTZ, properties);
+		super(Tags.Items.GEMS_QUARTZ, DelightfulTiers.NETHER_QUARTZ.material(), properties);
 	}
 
 	@Override

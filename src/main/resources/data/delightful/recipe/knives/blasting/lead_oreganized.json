@@ -1,8 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "delightful:lead_knife"
-  },
+  "ingredient": "delightful:lead_knife",
   "result": {
     "id": "oreganized:lead_nugget"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "oreganized:lead_nugget"
+      "type": "neoforge:registered",
+      "value": "oreganized:lead_nugget"
     }
   ]
 }

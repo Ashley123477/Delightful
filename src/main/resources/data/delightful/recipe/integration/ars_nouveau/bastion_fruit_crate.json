@@ -1,41 +1,23 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "ars_nouveau:bastion_pod"
-    },
-    {
-      "item": "ars_nouveau:bastion_pod"
-    },
-    {
-      "item": "ars_nouveau:bastion_pod"
-    },
-    {
-      "item": "ars_nouveau:bastion_pod"
-    },
-    {
-      "item": "ars_nouveau:bastion_pod"
-    },
-    {
-      "item": "ars_nouveau:bastion_pod"
-    },
-    {
-      "item": "ars_nouveau:bastion_pod"
-    },
-    {
-      "item": "ars_nouveau:bastion_pod"
-    },
-    {
-      "item": "ars_nouveau:bastion_pod"
-    }
+    "ars_nouveau:bastion_pod",
+    "ars_nouveau:bastion_pod",
+    "ars_nouveau:bastion_pod",
+    "ars_nouveau:bastion_pod",
+    "ars_nouveau:bastion_pod",
+    "ars_nouveau:bastion_pod",
+    "ars_nouveau:bastion_pod",
+    "ars_nouveau:bastion_pod",
+    "ars_nouveau:bastion_pod"
   ],
   "result": {
     "id": "delightful:bastion_fruit_crate"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ars_nouveau:bastion_pod"
+      "type": "neoforge:registered",
+      "value": "ars_nouveau:bastion_pod"
     },
     {
       "type": "delightful:enabled",

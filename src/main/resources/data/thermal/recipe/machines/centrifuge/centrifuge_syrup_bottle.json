@@ -15,8 +15,8 @@
   "energy": 400,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:machine_centrifuge"
+      "type": "neoforge:registered",
+      "value": "thermal:machine_centrifuge"
     },
     {
       "type": "neoforge:mod_loaded",

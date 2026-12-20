@@ -2,23 +2,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "food",
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "item": "neapolitan:roasted_adzuki_beans"
-    },
-    {
-      "tag": "c:buckets/milk"
-    }
+    "#c:foods/dough",
+    "neapolitan:roasted_adzuki_beans",
+    "#c:buckets/milk"
   ],
   "result": {
     "id": "neapolitan:adzuki_bun"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "neapolitan:adzuki_bun"
+      "type": "neoforge:registered",
+      "value": "neapolitan:adzuki_bun"
     }
   ]
 }

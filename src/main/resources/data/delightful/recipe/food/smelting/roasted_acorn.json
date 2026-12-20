@@ -3,9 +3,7 @@
   "category": "food",
   "cookingtime": 200,
   "experience": 0.35,
-  "ingredient": {
-    "tag": "c:nuts/acorn"
-  },
+  "ingredient": "#c:nuts/acorn",
   "result": {
     "id": "delightful:roasted_acorn"
   },

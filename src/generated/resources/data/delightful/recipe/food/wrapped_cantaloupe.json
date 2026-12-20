@@ -12,15 +12,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/cantaloupe"
-    },
-    {
-      "tag": "c:foods/cooked_bacon"
-    }
+    "#c:foods/fruit/cantaloupe",
+    "#c:foods/cooked_bacon"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:wrapped_cantaloupe"
   }
 }

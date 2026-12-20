@@ -1,17 +1,11 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "deeperdarker:reinforced_echo_shard"
-  },
-  "base": {
-    "item": "farmersdelight:netherite_knife"
-  },
+  "addition": "#deeperdarker:reinforced_echo_shard",
+  "base": "farmersdelight:netherite_knife",
   "result": {
     "id": "delightful:warden_knife"
   },
-  "template": {
-    "item": "deeperdarker:warden_upgrade_smithing_template"
-  },
+  "template": "deeperdarker:warden_upgrade_smithing_template",
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",
@@ -29,8 +23,8 @@
       "modid": "deeperdarker"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "deeperdarker:warden_upgrade_smithing_template"
+      "type": "neoforge:registered",
+      "value": "deeperdarker:warden_upgrade_smithing_template"
     }
   ]
 }

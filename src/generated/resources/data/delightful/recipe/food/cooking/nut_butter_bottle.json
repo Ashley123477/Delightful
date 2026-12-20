@@ -25,29 +25,17 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:glass_bottle"
   },
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:nuts"
-    },
-    {
-      "tag": "c:nuts"
-    },
-    {
-      "tag": "c:nuts"
-    },
-    {
-      "item": "minecraft:kelp"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:nuts",
+    "#c:nuts",
+    "#c:nuts",
+    "minecraft:kelp",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:nut_butter_bottle"
   }
 }

@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 public class KnightmetalKnifeItem extends DKnifeItem {
 	public KnightmetalKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("knightmetal"), DelightfulTiers.KNIGHTMETAL, properties, Modid.TF);
+		super(DelightfulItemTags.ingot("knightmetal"), DelightfulTiers.KNIGHTMETAL.material(), properties, Modid.TF);
 		NeoForge.EVENT_BUS.addListener(this::onHurt);
 	}
 
@@ -38,7 +38,7 @@ public class KnightmetalKnifeItem extends DKnifeItem {
 				} else {
 					e.setAmount(e.getAmount() + 2);
 				}
-				((ServerLevel) target.level()).getChunkSource().broadcastAndSend(target, new ClientboundAnimatePacket(target, 5));
+				((ServerLevel) target.level()).getChunkSource().sendToTrackingPlayersAndSelf(target, new ClientboundAnimatePacket(target, 5));
 			}
 		}
 	}

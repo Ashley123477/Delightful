@@ -6,21 +6,11 @@
     "WBW"
   ],
   "key": {
-    "#": {
-      "tag": "c:buckets/milk"
-    },
-    "C": {
-      "item": "minecraft:cocoa_beans"
-    },
-    "E": {
-      "tag": "c:eggs"
-    },
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "B": {
-      "item": "frozenup:truffle"
-    }
+    "#": "#c:buckets/milk",
+    "C": "minecraft:cocoa_beans",
+    "E": "#c:eggs",
+    "W": "#c:crops/wheat",
+    "B": "frozenup:truffle"
   },
   "result": {
     "count": 1,
@@ -32,8 +22,8 @@
       "type": "neoforge:tag_empty"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "frozenup:truffle_cake"
+      "type": "neoforge:registered",
+      "value": "frozenup:truffle_cake"
     }
   ]
 }

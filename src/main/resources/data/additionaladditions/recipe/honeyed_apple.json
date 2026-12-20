@@ -1,20 +1,16 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "tag": "c:foods/fruit/apple"
-    }
+    "minecraft:honey_bottle",
+    "#c:foods/fruit/apple"
   ],
   "result": {
     "id": "additionaladditions:honeyed_apple"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "additionaladditions:honeyed_apple"
+      "type": "neoforge:registered",
+      "value": "additionaladditions:honeyed_apple"
     },
     {
       "type": "neoforge:not",

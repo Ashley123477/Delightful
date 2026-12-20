@@ -6,13 +6,13 @@ import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class StratusKnifeItem extends AetherKnifeItem implements GravititeWeapon {
-	public StratusKnifeItem(Properties props, Tier tier) {
+	public StratusKnifeItem(Properties props, ToolMaterial tier) {
 		super(DelightfulItemTags.INGOTS_STRATUS, tier, props, Modid.DA);
 	}
 

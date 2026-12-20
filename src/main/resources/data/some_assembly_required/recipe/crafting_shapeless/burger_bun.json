@@ -2,20 +2,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "food",
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:seeds"
-    }
+    "#c:foods/dough",
+    "#c:seeds"
   ],
   "result": {
     "id": "some_assembly_required:burger_bun"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "some_assembly_required:burger_bun"
+      "type": "neoforge:registered",
+      "value": "some_assembly_required:burger_bun"
     }
   ]
 }

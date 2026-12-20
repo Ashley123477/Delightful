@@ -6,12 +6,8 @@
   "cookingtime": 200,
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:nut_butter"
-    },
-    {
-      "tag": "c:nut_butter"
-    }
+    "#c:nut_butter",
+    "#c:nut_butter"
   ],
   "result": {
     "id": "minecraft:milk_bucket"

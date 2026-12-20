@@ -1,24 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "tag": "c:crops/wheat"
-    },
-    "a": {
-      "tag": "c:foods/fruit/chorus"
-    },
-    "m": {
-      "item": "unusualend:ender_firefly_egg"
-    },
-    "p": {
-      "item": "unusualend:chorus_petal"
-    },
-    "O": {
-      "item": "farmersdelight:pie_crust"
-    },
-    "x": {
-      "item": "minecraft:sugar"
-    }
+    "#": "#c:crops/wheat",
+    "a": "#c:foods/fruit/chorus",
+    "m": "unusualend:ender_firefly_egg",
+    "p": "unusualend:chorus_petal",
+    "O": "farmersdelight:pie_crust",
+    "x": "minecraft:sugar"
   },
   "pattern": [
     "###",
@@ -30,16 +18,16 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "unusualend:chorus_pie"
+      "type": "neoforge:registered",
+      "value": "unusualend:chorus_pie"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "unusualend:ender_firefly_egg"
+      "type": "neoforge:registered",
+      "value": "unusualend:ender_firefly_egg"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "unusualend:chorus_petal"
+      "type": "neoforge:registered",
+      "value": "unusualend:chorus_petal"
     }
   ]
 }

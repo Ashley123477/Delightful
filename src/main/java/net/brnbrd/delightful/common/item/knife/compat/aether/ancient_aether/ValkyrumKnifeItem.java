@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class ValkyrumKnifeItem extends AetherKnifeItem implements ValkyrumReach {
 	public ValkyrumKnifeItem(Properties properties) {
-		super(Modid.AAE.it("valkyrum"), DelightfulTiers.VALKYRUM, properties, Modid.AAE);
+		super(Modid.AAE.it("valkyrum"), DelightfulTiers.VALKYRUM.material(), properties, Modid.AAE);
 	}
 
 	public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {

@@ -6,15 +6,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "undergarden:veil_mushroom"
-    },
-    {
-      "item": "undergarden:veil_mushroom"
-    },
-    {
-      "item": "undergarden:veil_mushroom"
-    }
+    "undergarden:veil_mushroom",
+    "undergarden:veil_mushroom",
+    "undergarden:veil_mushroom"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -22,12 +16,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:veiled_stew"
+      "type": "neoforge:registered",
+      "value": "undergarden:veiled_stew"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "undergarden:veil_mushroom"
+      "type": "neoforge:registered",
+      "value": "undergarden:veil_mushroom"
     }
   ]
 }

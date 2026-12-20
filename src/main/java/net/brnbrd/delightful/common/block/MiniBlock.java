@@ -24,7 +24,7 @@ public class MiniBlock extends Block {
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public @NotNull VoxelShape getOcclusionShape(@NotNull BlockState pState, @NotNull BlockGetter pLevel, @NotNull BlockPos pPos) {
+	protected @NotNull VoxelShape getOcclusionShape(@NotNull BlockState pState) {
 		return Shapes.empty();
 	}
 }

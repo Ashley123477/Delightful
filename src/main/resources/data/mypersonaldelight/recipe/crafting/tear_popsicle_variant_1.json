@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "minecraft:ghast_tear"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    },
-    "i": {
-      "item": "minecraft:ice"
-    }
+    "#": "minecraft:ghast_tear",
+    "s": "#c:rods/wooden",
+    "i": "minecraft:ice"
   },
   "pattern": [
     " ii",
@@ -23,8 +17,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mynethersdelight:tear_popsicle"
+      "type": "neoforge:registered",
+      "value": "mynethersdelight:tear_popsicle"
     },
     {
       "type": "neoforge:tag_empty",

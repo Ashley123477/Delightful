@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "tag": "c:crops/bellpepper"
-    },
-    "v": {
-      "tag": "c:foods/vegetable"
-    },
-    "o": {
-      "tag": "c:crops/onion"
-    },
-    "t": {
-      "item": "farmersdelight:tomato_sauce"
-    },
-    "w": {
-      "tag": "c:crops/wheat"
-    }
+    "b": "#c:crops/bellpepper",
+    "v": "#c:foods/vegetable",
+    "o": "#c:crops/onion",
+    "t": "farmersdelight:tomato_sauce",
+    "w": "#c:crops/wheat"
   },
   "pattern": [
     " b ",
@@ -29,8 +19,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "veggiesdelight:vegan_pizza"
+      "type": "neoforge:registered",
+      "value": "veggiesdelight:vegan_pizza"
     }
   ]
 }

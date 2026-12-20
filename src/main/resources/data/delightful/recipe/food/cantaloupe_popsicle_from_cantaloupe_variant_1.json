@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "-": {
-      "tag": "c:rods/wooden"
-    },
-    "i": {
-      "item": "minecraft:ice"
-    },
-    "m": {
-      "item": "delightful:cantaloupe"
-    }
+    "-": "#c:rods/wooden",
+    "i": "minecraft:ice",
+    "m": "delightful:cantaloupe"
   },
   "pattern": [
     "im",

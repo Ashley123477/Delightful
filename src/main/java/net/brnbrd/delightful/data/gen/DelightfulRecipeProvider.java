@@ -18,12 +18,16 @@ import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.common.item.knife.Knives;
 import net.brnbrd.delightful.compat.Modid;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
-import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.criterion.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.data.recipes.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -34,7 +38,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.conditions.IConditionBuilder;
+import net.neoforged.neoforge.common.conditions.RegisteredCondition;
+import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
+import net.neoforged.neoforge.common.conditions.OrCondition;
+import net.neoforged.neoforge.common.conditions.AndCondition;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -50,13 +57,30 @@ import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 import vectorwing.farmersdelight.data.recipe.CookingRecipes;
 import vectorwing.farmersdelight.data.recipe.CuttingRecipes;
 
-public class DelightfulRecipeProvider extends RecipeProvider implements IConditionBuilder {
-	public DelightfulRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
-		super(output, lookup);
+public class DelightfulRecipeProvider extends RecipeProvider {
+	public DelightfulRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+		super(registries, output);
+	}
+
+	public static class Runner extends RecipeProvider.Runner {
+		public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+			super(output, registries);
+		}
+
+		@Override
+		protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+			return new DelightfulRecipeProvider(registries, output);
+		}
+
+		@Override
+		public @NotNull String getName() {
+			return "Delightful recipes";
+		}
 	}
 
 	@Override
-	protected void buildRecipes(@NotNull RecipeOutput finished) {
+	protected void buildRecipes() {
+		RecipeOutput finished = this.output;
 		// Cabinets
 		cabinet(DelightfulBlocks.QUARTZ_CABINET.get(), ModBlocks.WARPED_CABINET.get(), Blocks.POLISHED_BLACKSTONE, finished);
 		cabinet(DelightfulBlocks.BASALT_CABINET.get(), ModBlocks.CRIMSON_CABINET.get(), Blocks.POLISHED_BLACKSTONE, finished);
@@ -76,47 +100,47 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 		foodSmeltingRecipes("cooked_goat", DelightfulItems.RAW_GOAT.get(), DelightfulItems.COOKED_GOAT.get(), 0.35F, finished);
 
 		// Foods
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.NUT_BUTTER_AND_JAM_SANDWICH.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.NUT_BUTTER_AND_JAM_SANDWICH.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(DelightfulItemTags.NUT_BUTTER)
 			.requires(DelightfulItemTags.JAMS)
 			.unlockedBy("has_nut_butter", has(DelightfulItems.NUT_BUTTER_BOTTLE.get())),
 			"food/nut_butter_and_jam_sandwich", finished, enabled(DelightfulItems.NUT_BUTTER_AND_JAM_SANDWICH), not(tagEmpty(DelightfulItemTags.NUTS)), not(modLoaded(Modid.CT.get())));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_ROLL.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_ROLL.get())
 			.requires(DelightfulItemTags.AGED_ROES)
 			.requires(ModItems.COOKED_RICE.get())
 			.requires(Items.DRIED_KELP)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/roe_roll", finished, enabled(DelightfulItems.ROE_ROLL), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_BLINI.get())
 			.requires(DelightfulItemTags.PANCAKES)
 			.requires(DelightfulItemTags.CHEESE_MILD_CREAM)
 			.requires(DelightfulItemTags.AGED_ROES)
 			.requires(Items.DRIED_KELP)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/roe_blini", finished, enabled(DelightfulItems.ROE_BLINI), not(tagEmpty(DelightfulItemTags.PANCAKES)), not(tagEmpty(DelightfulItemTags.CHEESE_MILD_CREAM)), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_BLINI.get())
 			.requires(DelightfulItemTags.PANCAKES)
 			.requires(Util.it("c", "buckets/milk"))
 			.requires(DelightfulItemTags.AGED_ROES)
 			.requires(Items.DRIED_KELP)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/roe_blini_from_milk", finished, enabled(DelightfulItems.ROE_BLINI), not(tagEmpty(DelightfulItemTags.PANCAKES)), tagEmpty(DelightfulItemTags.CHEESE_MILD_CREAM), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_BLINI.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(DelightfulItemTags.CHEESE_MILD_CREAM)
 			.requires(DelightfulItemTags.AGED_ROES)
 			.requires(Items.DRIED_KELP)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/roe_blini_from_bread", finished, enabled(DelightfulItems.ROE_BLINI), tagEmpty(DelightfulItemTags.PANCAKES), not(tagEmpty(DelightfulItemTags.CHEESE_MILD_CREAM)), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.ROE_BLINI.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(Util.it("c", "buckets/milk"))
 			.requires(DelightfulItemTags.AGED_ROES)
 			.requires(Items.DRIED_KELP)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/roe_blini_from_bread_and_milk", finished, enabled(DelightfulItems.ROE_BLINI), tagEmpty(DelightfulItemTags.PANCAKES), tagEmpty(DelightfulItemTags.CHEESE_MILD_CREAM), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
 			.requires(DelightfulItemTags.PANCAKES)
 			.requires(DelightfulItemTags.CHEESE_MILD_CREAM)
 			.requires(DelightfulItemTags.AGED_ROES)
@@ -124,7 +148,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(DelightfulItemTags.FRUITS_SALMONBERRIES)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/salmon_and_roe_blini", finished, enabled(DelightfulItems.SALMON_AND_ROE_BLINI), not(tagEmpty(DelightfulItemTags.PANCAKES)), not(tagEmpty(DelightfulItemTags.CHEESE_MILD_CREAM)), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
 			.requires(DelightfulItemTags.PANCAKES)
 			.requires(Util.it("c", "buckets/milk"))
 			.requires(DelightfulItemTags.AGED_ROES)
@@ -132,7 +156,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(DelightfulItemTags.FRUITS_SALMONBERRIES)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/salmon_and_roe_blini_from_milk", finished, enabled(DelightfulItems.SALMON_AND_ROE_BLINI), not(tagEmpty(DelightfulItemTags.PANCAKES)), tagEmpty(DelightfulItemTags.CHEESE_MILD_CREAM), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(DelightfulItemTags.CHEESE_MILD_CREAM)
 			.requires(DelightfulItemTags.AGED_ROES)
@@ -140,7 +164,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(DelightfulItemTags.FRUITS_SALMONBERRIES)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/salmon_and_roe_blini_from_bread", finished, enabled(DelightfulItems.SALMON_AND_ROE_BLINI), tagEmpty(DelightfulItemTags.PANCAKES), not(tagEmpty(DelightfulItemTags.CHEESE_MILD_CREAM)), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(Util.it("c", "buckets/milk"))
 			.requires(DelightfulItemTags.AGED_ROES)
@@ -148,13 +172,13 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(DelightfulItemTags.FRUITS_SALMONBERRIES)
 			.unlockedBy("has_aged_roe", has(DelightfulItemTags.AGED_ROES)),
 			"food/salmon_and_roe_blini_from_bread_and_milk", finished, enabled(DelightfulItems.SALMON_AND_ROE_BLINI), tagEmpty(DelightfulItemTags.PANCAKES), tagEmpty(DelightfulItemTags.CHEESE_MILD_CREAM), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMON_AND_ROE_BLINI.get())
 			.requires(DelightfulItems.ROE_BLINI.get())
 			.requires(ModItems.SALMON_SLICE.get())
 			.requires(DelightfulItemTags.FRUITS_SALMONBERRIES)
 			.unlockedBy("has_roe_blini", has(DelightfulItems.ROE_BLINI.get())),
 			"food/salmon_and_roe_blini_from_roe_blini", finished, enabled(DelightfulItems.SALMON_AND_ROE_BLINI), enabled(DelightfulItems.ROE_BLINI), not(tagEmpty(DelightfulItemTags.ROE)), modLoaded(Modid.BC.get()), modLoaded(Modid.LFL.get()));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.CHEESEBURGER.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.CHEESEBURGER.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(ModItems.BEEF_PATTY.get())
 			.requires(DelightfulItemTags.CHEESE)
@@ -163,7 +187,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(CommonTags.Items.CROPS_ONION)
 			.unlockedBy("has_cheese", has(DelightfulItemTags.CHEESE)),
 			"food/cheeseburger", finished, enabled(DelightfulItems.CHEESEBURGER), tagEmpty(DelightfulItemTags.BURGER_BUN), not(tagEmpty(DelightfulItemTags.CHEESE)), not(modLoaded(Modid.VD.get())));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.CHEESEBURGER.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.CHEESEBURGER.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(ModItems.BEEF_PATTY.get())
 			.requires(Util.it("c", "buckets/milk"))
@@ -172,7 +196,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(CommonTags.Items.CROPS_ONION)
 			.unlockedBy("has_beef_patty", has(ModItems.BEEF_PATTY.get())),
 			"food/cheeseburger_from_milk", finished, enabled(DelightfulItems.CHEESEBURGER), tagEmpty(DelightfulItemTags.CHEESE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.CHEESEBURGER.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.CHEESEBURGER.get())
 			.requires(DelightfulItemTags.BURGER_BUN)
 			.requires(ModItems.BEEF_PATTY.get())
 			.requires(DelightfulItemTags.CHEESE)
@@ -181,12 +205,12 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(CommonTags.Items.CROPS_ONION)
 			.unlockedBy("has_beef_patty", has(ModItems.BEEF_PATTY.get())),
 			"food/cheeseburger_from_bun", finished, enabled(DelightfulItems.CHEESEBURGER), not(tagEmpty(DelightfulItemTags.BURGER_BUN)), not(tagEmpty(DelightfulItemTags.CHEESE)), not(modLoaded(Modid.VD.get())));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.CHEESEBURGER.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.CHEESEBURGER.get())
 			.requires(ModItems.HAMBURGER.get())
 			.requires(DelightfulItemTags.CHEESE)
 			.unlockedBy("has_hamburger", has(ModItems.HAMBURGER.get())),
 			"food/cheeseburger_from_hamburger", finished, enabled(DelightfulItems.CHEESEBURGER), not(tagEmpty(DelightfulItemTags.CHEESE)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.DELUXE_CHEESEBURGER.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.DELUXE_CHEESEBURGER.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(ModItems.BEEF_PATTY.get())
 			.requires(DelightfulItemTags.CHEESE)
@@ -198,7 +222,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(CommonTags.Items.CROPS_ONION)
 			.unlockedBy("has_bacon", has(ModItems.COOKED_BACON.get())),
 			"food/deluxe_cheeseburger", finished, enabled("deluxe_cheeseburger"), tagEmpty(DelightfulItemTags.BURGER_BUN), not(tagEmpty(DelightfulItemTags.CHEESE)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.DELUXE_CHEESEBURGER.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.DELUXE_CHEESEBURGER.get())
 			.requires(Util.it("c", "foods/bread"))
 			.requires(ModItems.BEEF_PATTY.get())
 			.requires(Util.it("c", "buckets/milk"))
@@ -210,7 +234,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(CommonTags.Items.CROPS_ONION)
 			.unlockedBy("has_bacon", has(ModItems.COOKED_BACON.get())),
 			"food/deluxe_cheeseburger_from_milk", finished, enabled("deluxe_cheeseburger"), tagEmpty(DelightfulItemTags.CHEESE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.DELUXE_CHEESEBURGER.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.DELUXE_CHEESEBURGER.get())
 			.requires(DelightfulItemTags.BURGER_BUN)
 			.requires(ModItems.BEEF_PATTY.get())
 			.requires(DelightfulItemTags.CHEESE)
@@ -222,14 +246,14 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(CommonTags.Items.CROPS_ONION)
 			.unlockedBy("has_bacon", has(ModItems.COOKED_BACON.get())),
 			"food/deluxe_cheeseburger_from_bun", finished, enabled("deluxe_cheeseburger"), not(tagEmpty(DelightfulItemTags.BURGER_BUN)), not(tagEmpty(DelightfulItemTags.CHEESE)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.DELUXE_CHEESEBURGER.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.DELUXE_CHEESEBURGER.get())
 			.requires(DelightfulItems.CHEESEBURGER.get())
 			.requires(ModItems.BEEF_PATTY.get())
 			.requires(DelightfulItemTags.CHEESE)
 			.requires(ModItems.COOKED_BACON.get())
 			.unlockedBy("has_cheeseburger", has(DelightfulItems.CHEESEBURGER.get())),
 			"food/deluxe_cheeseburger_from_cheeseburger", finished, enabled(DelightfulItems.DELUXE_CHEESEBURGER), enabled(DelightfulItems.CHEESEBURGER), not(tagEmpty(DelightfulItemTags.CHEESE)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.MARSHMALLOW_STICK.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.MARSHMALLOW_STICK.get())
 			.requires(DelightfulItemTags.MARSHMALLOW)
 			.requires(Tags.Items.RODS_WOODEN)
 			.unlockedBy("has_marshmallow", has(DelightfulItemTags.MARSHMALLOW)),
@@ -238,7 +262,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.unlockedBy("has_marshmallow_stick", has(DelightfulItems.MARSHMALLOW_STICK.get())),
 			"campfire/marshmallow_stick", finished,
 			enabled(DelightfulItems.COOKED_MARSHMALLOW_STICK), not(modLoaded(Modid.HH.get())));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SMORE.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SMORE.get())
 			.requires(ModItems.HONEY_COOKIE.get())
 			.requires(Items.COCOA_BEANS)
 			.requires(Util.it("c", "buckets/milk"))
@@ -247,20 +271,20 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(ModItems.HONEY_COOKIE.get())
 			.unlockedBy("has_cooked_marshmallow_stick", has(DelightfulItemTags.ROASTED_MARSHMALLOWS)),
 			"food/smore", finished, enabled(DelightfulItems.SMORE), tagEmpty(DelightfulItemTags.CHOCOLATE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SMORE.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SMORE.get())
 			.requires(ModItems.HONEY_COOKIE.get())
 			.requires(DelightfulItemTags.CHOCOLATE)
 			.requires(DelightfulItemTags.ROASTED_MARSHMALLOWS)
 			.requires(ModItems.HONEY_COOKIE.get())
 			.unlockedBy("has_cooked_marshmallow_stick", has(DelightfulItemTags.ROASTED_MARSHMALLOWS)),
 			"food/smore_from_chocolate", finished, enabled(DelightfulItems.SMORE), not(tagEmpty(DelightfulItemTags.CHOCOLATE)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.GLOW_JAM_COOKIE.get(), 8)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.GLOW_JAM_COOKIE.get(), 8)
 			.requires(DelightfulItemTags.JAMS_GLOW)
-			.requires(Ingredient.of(Util.it("c", "crops/wheat")), 2)
+			.requires(this.tag(Util.it("c", "crops/wheat")), 2)
 			.unlockedBy("has_glow_jam", has(DelightfulItemTags.JAMS_GLOW)),
 			"food/glow_jam_cookie", finished, enabled(DelightfulItems.GLOW_JAM_COOKIE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.HONEY_GLAZED_WALNUT.get(), 2)
-			.requires(Ingredient.of(DelightfulItemTags.NUTS_WALNUT), 2)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.HONEY_GLAZED_WALNUT.get(), 2)
+			.requires(this.tag(DelightfulItemTags.NUTS_WALNUT), 2)
 			.requires(Items.HONEY_BOTTLE)
 			.unlockedBy("has_walnut", has(DelightfulItemTags.NUTS_WALNUT)),
 			"food/honey_glazed_walnut", finished, enabled(DelightfulItems.HONEY_GLAZED_WALNUT), not(tagEmpty(DelightfulItemTags.NUTS_WALNUT)));
@@ -277,43 +301,43 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.addIngredient(Ingredient.of(Items.CHORUS_FRUIT, Items.ENDER_EYE))
 			.unlockedBy("has_ender_eye", has(Items.ENDER_EYE)),
 			"food/cooking/ender_nectar", finished, enabled(DelightfulItems.MATCHA_LATTE), enabled(DelightfulItems.ENDER_NECTAR), not(modLoaded(Modid.FR.get())), not(modLoaded(Modid.BC.get())));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.BERRY_MATCHA_LATTE.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.BERRY_MATCHA_LATTE.get(), 1)
 			.requires(Items.GLASS_BOTTLE)
 			.requires(DelightfulItems.MATCHA_LATTE.get())
 			.requires(Util.it("c", "foods/berry"))
 			.requires(Items.ICE)
 			.unlockedBy("has_matcha_latte", has(DelightfulItems.MATCHA_LATTE.get())),
 			"food/berry_matcha_latte", finished, enabled(DelightfulItems.MATCHA_LATTE), enabled(DelightfulItems.BERRY_MATCHA_LATTE), tagEmpty(DelightfulItemTags.ICE_CUBES));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.BERRY_MATCHA_LATTE.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.BERRY_MATCHA_LATTE.get(), 1)
 			.requires(Items.GLASS_BOTTLE)
 			.requires(DelightfulItems.MATCHA_LATTE.get())
 			.requires(Util.it("c", "foods/berry"))
 			.requires(DelightfulItemTags.ICE_CUBES)
 			.unlockedBy("has_matcha_latte", has(DelightfulItems.MATCHA_LATTE.get())),
 			"food/berry_matcha_latte_neapolitan", finished, enabled(DelightfulItems.MATCHA_LATTE), enabled(DelightfulItems.BERRY_MATCHA_LATTE), not(tagEmpty(DelightfulItemTags.ICE_CUBES)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.FIELD_SALAD.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.FIELD_SALAD.get(), 1)
 			.requires(Items.BOWL)
-			.requires(Ingredient.of(Util.it("c", "foods/leafy_green")), 2)
+			.requires(this.tag(Util.it("c", "foods/leafy_green")), 2)
 			.requires(DelightfulItems.CACTUS_STEAK.get())
 			.requires(Tags.Items.CROPS_CARROT)
 			.requires(DelightfulItemTags.FRUITS_SALMONBERRIES)
 			.requires(DelightfulItemTags.COOKED_NUTS)
 			.unlockedBy("has_cactus_steak", has(DelightfulItems.CACTUS_STEAK.get())),
 			"food/field_salad", finished, enabled(DelightfulItems.CACTUS_STEAK), enabled(DelightfulItems.FIELD_SALAD));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.NUT_DOUGH.get(), 3)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.NUT_DOUGH.get(), 3)
 			.requires(DelightfulItemTags.NUT_BUTTER)
 			.requires(Tags.Items.EGGS)
 			.unlockedBy("has_nut_butter", has(DelightfulItemTags.NUT_BUTTER)),
 			"food/nut_dough", finished, enabled(DelightfulItems.NUT_DOUGH));
-	wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.NUT_DOUGH.get(), 3)
-			.requires(Ingredient.of(DelightfulItemTags.DUSTS_FLOUR_NUT), 3)
+	wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.NUT_DOUGH.get(), 3)
+			.requires(this.tag(DelightfulItemTags.DUSTS_FLOUR_NUT), 3)
 			.requires(Tags.Items.EGGS)
 			.requires(Items.SUGAR)
 			.unlockedBy("has_nut_flour", has(DelightfulItemTags.DUSTS_FLOUR_NUT)),
 			"food/nut_dough_from_flour_and_eggs", finished, enabled(DelightfulItems.NUT_DOUGH), not(tagEmpty(DelightfulItemTags.DUSTS_FLOUR_NUT)));
 		sack(DelightfulItems.ACORN_SACK, DelightfulItems.ACORN.get(), "acorn", finished);
 		sack(DelightfulItems.SALMONBERRY_SACK, DelightfulItems.SALMONBERRIES.get(), "salmonberry", finished);
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_ICE_CREAM.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_ICE_CREAM.get(), 1)
 			.requires(Items.BOWL)
 			.requires(DelightfulItemTags.FRUITS_SALMONBERRIES)
 			.requires(Util.it("c", "buckets/milk"))
@@ -321,7 +345,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(Items.SUGAR)
 			.unlockedBy("has_ice_cubes", has(DelightfulItemTags.ICE_CUBES)),
 			"food/salmonberry_ice_cream", finished, enabled("salmonberry_ice_cream"), not(tagEmpty(DelightfulItemTags.ICE_CUBES)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_ICE_CREAM.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_ICE_CREAM.get(), 1)
 			.requires(Items.BOWL)
 			.requires(DelightfulItemTags.FRUITS_SALMONBERRIES)
 			.requires(Util.it("c", "buckets/milk"))
@@ -329,13 +353,13 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(Items.SUGAR)
 			.unlockedBy("has_ice", has(Items.ICE)),
 			"food/salmonberry_ice_cream_no_neapolitan", finished, enabled("salmonberry_ice_cream"), tagEmpty(DelightfulItemTags.ICE_CUBES));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_MILKSHAKE.get(), 3)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_MILKSHAKE.get(), 3)
 			.requires(Items.GLASS_BOTTLE, 3)
 			.requires(DelightfulItems.SALMONBERRY_ICE_CREAM.get())
 			.requires(Util.it("c", "buckets/milk"))
 			.unlockedBy("has_salmonberry_ice_cream", has(DelightfulItems.SALMONBERRY_ICE_CREAM.get())),
 			"food/salmonberry_milkshake", finished, enabled(DelightfulItems.SALMONBERRY_MILKSHAKE), enabled(DelightfulItems.SALMONBERRY_ICE_CREAM));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.MATCHA_ICE_CREAM.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.MATCHA_ICE_CREAM.get(), 1)
 			.requires(Items.BOWL)
 			.requires(DelightfulItemTags.MATCHA)
 			.requires(Util.it("c", "buckets/milk"))
@@ -343,7 +367,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(Items.SUGAR)
 			.unlockedBy("has_ice_cubes", has(DelightfulItemTags.ICE_CUBES)),
 			"food/matcha_ice_cream", finished, enabled(DelightfulItems.MATCHA_ICE_CREAM), not(tagEmpty(DelightfulItemTags.ICE_CUBES)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.MATCHA_ICE_CREAM.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.MATCHA_ICE_CREAM.get(), 1)
 			.requires(Items.BOWL)
 			.requires(DelightfulItemTags.MATCHA)
 			.requires(Util.it("c", "buckets/milk"))
@@ -351,13 +375,13 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.requires(Items.SUGAR)
 			.unlockedBy("has_ice", has(Items.ICE)),
 			"food/matcha_ice_cream_no_neapolitan", finished, enabled(DelightfulItems.MATCHA_ICE_CREAM), tagEmpty(DelightfulItemTags.ICE_CUBES));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.MATCHA_MILKSHAKE.get(), 3)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.MATCHA_MILKSHAKE.get(), 3)
 			.requires(Items.GLASS_BOTTLE, 3)
 			.requires(DelightfulItems.MATCHA_ICE_CREAM.get())
 			.requires(Util.it("c", "buckets/milk"))
 			.unlockedBy("has_matcha_ice_cream", has(DelightfulItems.MATCHA_ICE_CREAM.get())),
 			"food/matcha_milkshake", finished, enabled(DelightfulItems.MATCHA_MILKSHAKE), enabled(DelightfulItems.MATCHA_ICE_CREAM));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, DelightfulItems.BAKLAVA.get(), 1)
+		wrap(this.shaped(RecipeCategory.FOOD, DelightfulItems.BAKLAVA.get(), 1)
 			.pattern(" h ")
 			.pattern("nnn")
 			.pattern("sdg")
@@ -368,7 +392,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.define('g', DelightfulItemTags.HOT_SPICES)
 			.unlockedBy("has_nuts", has(DelightfulItemTags.COOKED_NUTS)),
 			"food/baklava", finished, enabled(DelightfulItems.BAKLAVA), not(tagEmpty(DelightfulItemTags.FRUITS_CITRUS)));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, DelightfulItems.BAKLAVA.get(), 1)
+		wrap(this.shaped(RecipeCategory.FOOD, DelightfulItems.BAKLAVA.get(), 1)
 			.pattern(" h ")
 			.pattern("nnn")
 			.pattern("sdg")
@@ -379,11 +403,11 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.define('g', DelightfulItemTags.HOT_SPICES)
 			.unlockedBy("has_nuts", has(DelightfulItemTags.COOKED_NUTS)),
 			"food/baklava_no_citrus", finished, enabled(DelightfulItems.BAKLAVA), tagEmpty(DelightfulItemTags.FRUITS_CITRUS));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.BAKLAVA.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.BAKLAVA.get(), 1)
 			.requires(DelightfulItems.BAKLAVA_SLICE.get(), 4)
 			.unlockedBy("has_baklava_slice", has(DelightfulItems.BAKLAVA_SLICE.get())),
 			"food/baklava_from_slices", finished, enabled(DelightfulItems.BAKLAVA));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_PIE.get(), 1)
+		wrap(this.shaped(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_PIE.get(), 1)
 			.pattern("###")
 			.pattern("aaa")
 			.pattern("xOx")
@@ -393,19 +417,19 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.define('O', ModItems.PIE_CRUST.get())
 			.unlockedBy("has_pie_crust", has(ModItems.PIE_CRUST.get())),
 			"food/salmonberry_pie", finished, enabled(DelightfulItems.SALMONBERRY_PIE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_PIE.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.SALMONBERRY_PIE.get(), 1)
 			.requires(DelightfulItems.SALMONBERRY_PIE_SLICE.get(), 4)
 			.unlockedBy("has_salmonberry_pie_slice", has(DelightfulItems.SALMONBERRY_PIE_SLICE.get())),
 			"food/salmonberry_pie_from_slices", finished, enabled(DelightfulItems.SALMONBERRY_PIE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, DelightfulItems.SALMONBERRY_PIPS.get())
+		wrap(this.shapeless(RecipeCategory.MISC, DelightfulItems.SALMONBERRY_PIPS.get())
 			.requires(DelightfulItems.SALMONBERRIES.get())
 			.unlockedBy("has_salmonberries", has(DelightfulItemTags.FRUITS_SALMONBERRIES)),
 			"salmonberry_pips", finished, enabled("salmonberry_pips"));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.CANTALOUPE_SLICE.get(), 2)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.CANTALOUPE_SLICE.get(), 2)
 			.requires(DelightfulItems.CANTALOUPE.get())
 			.unlockedBy("has_cantaloupe", has(DelightfulItems.CANTALOUPE.get())),
 			"cantaloupe_slice", finished, enabled(DelightfulItems.CANTALOUPE), enabled(DelightfulItems.CANTALOUPE_SLICE));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, DelightfulItems.CANTALOUPE.get(), 1)
+		wrap(this.shaped(RecipeCategory.FOOD, DelightfulItems.CANTALOUPE.get(), 1)
 			.pattern("cc")
 			.pattern("cc")
 			.define('c', DelightfulItems.CANTALOUPE_SLICE.get())
@@ -413,7 +437,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			"cantaloupe_from_slices", finished, enabled(DelightfulItems.CANTALOUPE), enabled(DelightfulItems.CANTALOUPE_SLICE));
 		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItems.CANTALOUPE.get()), CuttingRecipes.KNIVES, DelightfulItems.CANTALOUPE_SLICE.get(), 4),
 			"cutting/cantaloupe", finished, enabled(DelightfulItems.CANTALOUPE), enabled(DelightfulItems.CANTALOUPE_SLICE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.CANTALOUPE_SEEDS.get())
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.CANTALOUPE_SEEDS.get())
 			.requires(DelightfulItems.CANTALOUPE_SLICE.get())
 			.unlockedBy("has_cantaloupe", has(DelightfulItemTags.FRUITS_CANTALOUPE)),
 			"cantaloupe_seeds", finished, enabled(DelightfulItems.CANTALOUPE), enabled(DelightfulItems.CANTALOUPE_SEEDS));
@@ -425,12 +449,12 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.addIngredient(Util.it("c", "seeds"))
 			.unlockedBy("has_cantaloupe", has(DelightfulItems.CANTALOUPE.get())),
 			"food/cooking/stuffed_cantaloupe", finished, enabled(DelightfulItems.STUFFED_CANTALOUPE), enabled(DelightfulItems.CANTALOUPE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.WRAPPED_CANTALOUPE.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.WRAPPED_CANTALOUPE.get(), 1)
 			.requires(DelightfulItemTags.FRUITS_CANTALOUPE)
 			.requires(Util.it("c", "foods/cooked_bacon"))
 			.unlockedBy("has_cantaloupe_slice", has(DelightfulItemTags.FRUITS_CANTALOUPE)),
 			"food/wrapped_cantaloupe", finished, enabled(DelightfulItems.WRAPPED_CANTALOUPE), enabled(DelightfulItems.CANTALOUPE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DelightfulItems.CANTALOUPE_BREAD.get(), 1)
+		wrap(this.shapeless(RecipeCategory.FOOD, DelightfulItems.CANTALOUPE_BREAD.get(), 1)
 			.requires(Util.it("c", "foods/dough"))
 			.requires(DelightfulItemTags.FRUITS_CANTALOUPE)
 			.requires(Items.SUGAR)
@@ -447,23 +471,23 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.unlockedBy("has_animal_fat", has(DelightfulItems.ANIMAL_FAT.get())),
 			"cooking/animal_oil_bottle", finished, enabled(DelightfulItems.ANIMAL_OIL_BOTTLE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(DelightfulItems.JAM_JAR.get(), 1, CookingRecipes.NORMAL_COOKING, 0.35F, Items.GLASS_BOTTLE)
-			.addIngredient(Ingredient.of(DelightfulItemTags.FRUITS), 3)
+			.addIngredient(this.tag(DelightfulItemTags.FRUITS), 3)
 			.addIngredient(Items.SUGAR, 2)
 			.unlockedBy("has_fruit", has(DelightfulItemTags.FRUITS)),
 			"food/cooking/jam_jar", finished, enabled(DelightfulItems.JAM_JAR), not(modLoaded(Modid.BC.get())), not(modLoaded(Modid.HH.get())), not(modLoaded(Modid.FRD.get())));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(DelightfulItems.GLOW_JAM_JAR.get(), 1, CookingRecipes.NORMAL_COOKING, 0.35F, Items.GLASS_BOTTLE)
-			.addIngredient(Ingredient.of(DelightfulItemTags.FRUITS_GLOW_BERRIES), 3)
+			.addIngredient(this.tag(DelightfulItemTags.FRUITS_GLOW_BERRIES), 3)
 			.addIngredient(Items.SUGAR, 3)
 			.unlockedBy("has_glow_berries", has(DelightfulItemTags.FRUITS_GLOW_BERRIES)),
 			"food/cooking/glow_jam_jar", finished, enabled(DelightfulItems.GLOW_JAM_JAR), not(modLoaded(Modid.BC.get())), not(modLoaded(Modid.HH.get())), not(modLoaded(Modid.FRD.get())));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(DelightfulItems.NUT_BUTTER_BOTTLE.get(), 1, CookingRecipes.NORMAL_COOKING, 0.35F, Items.GLASS_BOTTLE)
-			.addIngredient(Ingredient.of(DelightfulItemTags.NUTS), 3)
+			.addIngredient(this.tag(DelightfulItemTags.NUTS), 3)
 			.addIngredient(Items.KELP)
 			.addIngredient(Items.SUGAR)
 			.unlockedBy("has_nuts", has(DelightfulItemTags.NUTS)),
 			"food/cooking/nut_butter_bottle", finished, enabled(DelightfulItems.NUT_BUTTER_BOTTLE), not(tagEmpty(DelightfulItemTags.NUTS)), tagEmpty(DelightfulItemTags.SALT), not(modLoaded(Modid.VD.get())));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(DelightfulItems.NUT_BUTTER_BOTTLE.get(), 1, CookingRecipes.NORMAL_COOKING, 0.35F, Items.GLASS_BOTTLE)
-			.addIngredient(Ingredient.of(DelightfulItemTags.NUTS), 3)
+			.addIngredient(this.tag(DelightfulItemTags.NUTS), 3)
 			.addIngredient(Items.KELP)
 			.addIngredient(DelightfulItemTags.SALT)
 			.addIngredient(Items.SUGAR)
@@ -553,40 +577,40 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.addIngredient(Items.HONEY_BOTTLE, 2)
 			.addIngredient(DelightfulItems.CHOPPED_CLOVER.get(), 4),
 			"food/clover_honey", finished, enabled("clover_honey"), enabled(DelightfulItems.CHOPPED_CLOVER), or(modLoaded(Modid.BB.get()), not(tagEmpty(DelightfulItemTags.CLOVER))));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.WHEAT_DOUGH.get(), 3)
-			.requires(Ingredient.of(DelightfulItemTags.DUSTS_FLOUR_WHEAT), 3)
+		wrap(this.shapeless(RecipeCategory.MISC, ModItems.WHEAT_DOUGH.get(), 3)
+			.requires(this.tag(DelightfulItemTags.DUSTS_FLOUR_WHEAT), 3)
 			.requires(Tags.Items.EGGS)
 			.unlockedBy("has_wheat_flour", has(DelightfulItemTags.DUSTS_FLOUR_WHEAT)),
 			"food/wheat_dough_from_flour_and_eggs", finished, not(tagEmpty(DelightfulItemTags.DUSTS_FLOUR_WHEAT)));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PIE_CRUST.get(), 1)
+		wrap(this.shaped(RecipeCategory.MISC, ModItems.PIE_CRUST.get(), 1)
 			.pattern("fAf")
 			.pattern(" f ")
 			.define('f', Util.it("c", "crops/wheat"))
 			.define('A', DelightfulItems.ANIMAL_FAT.get())
 			.unlockedBy("has_fat", has(DelightfulItems.ANIMAL_FAT.get())),
 			"food/pie_crust_from_fat", finished, enabled(DelightfulItems.ANIMAL_FAT));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PIE_CRUST.get(), 1)
+		wrap(this.shaped(RecipeCategory.MISC, ModItems.PIE_CRUST.get(), 1)
 			.pattern("fMf")
 			.pattern(" f ")
 			.define('f', DelightfulItemTags.FLOUR)
 			.define('M', Util.it("c", "buckets/milk"))
 			.unlockedBy("has_flour", has(DelightfulItemTags.FLOUR)),
 			"food/pie_crust_from_flour", finished, not(tagEmpty(DelightfulItemTags.FLOUR)));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PIE_CRUST.get(), 1)
+		wrap(this.shaped(RecipeCategory.MISC, ModItems.PIE_CRUST.get(), 1)
 			.pattern("fAf")
 			.pattern(" f ")
 			.define('f', DelightfulItemTags.FLOUR)
 			.define('A', DelightfulItems.ANIMAL_FAT.get())
 			.unlockedBy("has_flour", has(DelightfulItemTags.FLOUR)),
 			"food/pie_crust_from_flour_and_fat", finished, enabled(DelightfulItems.ANIMAL_FAT), not(tagEmpty(DelightfulItemTags.FLOUR)));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.TORCH, 8)
+		wrap(this.shaped(RecipeCategory.DECORATIONS, Items.TORCH, 8)
 			.define('o', DelightfulItems.ANIMAL_OIL_BOTTLE.get())
 			.define('s', Tags.Items.RODS_WOODEN)
 			.pattern("o")
 			.pattern("s")
 			.unlockedBy("has_oil_bottle", has(DelightfulItems.ANIMAL_OIL_BOTTLE.get())),
 			"torch_from_animal_oil_bottle", finished, enabled(DelightfulItems.ANIMAL_OIL_BOTTLE));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.CANDLE, 1)
+		wrap(this.shaped(RecipeCategory.DECORATIONS, Items.CANDLE, 1)
 			.define('f', DelightfulItems.ANIMAL_FAT.get())
 			.define('s', Tags.Items.STRINGS)
 			.pattern("s")
@@ -600,10 +624,10 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.DARK_OAK_SAPLING), CuttingRecipes.AXES, Items.STICK, 1)
 			.addResultWithChance(DelightfulItems.ACORN.get(), 0.2F, 1),
 			"cutting/dark_oak_sapling", finished, enabled(DelightfulItems.ACORN));
-		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItemTags.TEA_LEAVES_GREEN), CuttingRecipes.SHOVELS, Items.GREEN_DYE, 1)
+		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(this.tag(DelightfulItemTags.TEA_LEAVES_GREEN), CuttingRecipes.SHOVELS, Items.GREEN_DYE, 1)
 			.addResultWithChance(DelightfulItems.MATCHA.get(), 0.5F, 1),
 			"cutting/green_tea_leaves", finished, enabled(DelightfulItems.MATCHA), not(tagEmpty(DelightfulItemTags.TEA_LEAVES_GREEN)), not(modLoaded(Modid.YH.get())));
-		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItemTags.CLOVER), CuttingRecipes.KNIVES, DelightfulItems.CHOPPED_CLOVER.get(), 2),
+		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(this.tag(DelightfulItemTags.CLOVER), CuttingRecipes.KNIVES, DelightfulItems.CHOPPED_CLOVER.get(), 2),
 			"cutting/clover", finished, enabled(DelightfulItems.CHOPPED_CLOVER), not(tagEmpty(DelightfulItemTags.CLOVER)));
 		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItems.BAKLAVA.get()), CuttingRecipes.KNIVES, DelightfulItems.BAKLAVA_SLICE.get(), 4),
 			"cutting/baklava", finished, enabled(DelightfulItems.BAKLAVA), enabled(DelightfulItems.BAKLAVA_SLICE));
@@ -611,19 +635,19 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			"cutting/salmonberry_pie", finished, enabled("salmonberry_pie"), enabled("salmonberry_pie_slice"));
 		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItems.MINI_MELON.get()), CuttingRecipes.KNIVES, Items.MELON_SLICE, 4),
 			"cutting/mini_melon", finished, enabled(DelightfulItems.MINI_MELON));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, DelightfulItems.MINI_MELON.get(), 1)
+		wrap(this.shaped(RecipeCategory.FOOD, DelightfulItems.MINI_MELON.get(), 1)
 			.pattern("mm")
 			.pattern("mm")
 			.define('m', Items.MELON_SLICE)
 			.unlockedBy("has_melon_slice", has(Items.MELON_SLICE)),
 			"mini_melon_from_slices", finished, enabled(DelightfulItems.MINI_MELON));
-		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItemTags.RAW_VENISON_COMPAT), CuttingRecipes.KNIVES, DelightfulItems.VENISON_CHOPS.get(), 2),
+		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(this.tag(DelightfulItemTags.RAW_VENISON_COMPAT), CuttingRecipes.KNIVES, DelightfulItems.VENISON_CHOPS.get(), 2),
 			"cutting/raw_venison", finished, enabled(DelightfulItems.VENISON_CHOPS), not(tagEmpty(DelightfulItemTags.RAW_VENISON_COMPAT)), tagEmpty(DelightfulItemTags.RAW_VENISON_CHOP_COMPAT));
-		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItemTags.COOKED_VENISON_COMPAT), CuttingRecipes.KNIVES, DelightfulItems.COOKED_VENISON_CHOPS.get(), 2),
+		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(this.tag(DelightfulItemTags.COOKED_VENISON_COMPAT), CuttingRecipes.KNIVES, DelightfulItems.COOKED_VENISON_CHOPS.get(), 2),
 			"cutting/cooked_venison", finished, enabled(DelightfulItems.COOKED_VENISON_CHOPS), not(tagEmpty(DelightfulItemTags.COOKED_VENISON_COMPAT)), tagEmpty(DelightfulItemTags.COOKED_VENISON_CHOP_COMPAT));
 		wrap(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItems.CACTUS_STEAK.get()), CuttingRecipes.KNIVES, Items.GREEN_DYE, 1),
 			"cutting/cactus_steak", finished, enabled(DelightfulItems.CACTUS_STEAK));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.MELON_SLICE, 2)
+		wrap(this.shapeless(RecipeCategory.MISC, Items.MELON_SLICE, 2)
 			.requires(DelightfulItems.MINI_MELON.get())
 			.unlockedBy("has_mini_melon", has(DelightfulItems.MINI_MELON.get())),
 			"melon_slice", finished, enabled(DelightfulItems.MINI_MELON));
@@ -745,7 +769,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 
 		// Unwrappables
 		ConditionalRecipes.builder()
-			.addRecipe(f -> ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CHOCOLATE_PIE.get(), 1)
+			.addRecipe(f -> this.shaped(RecipeCategory.FOOD, ModItems.CHOCOLATE_PIE.get(), 1)
 			.pattern("ccc")
 			.pattern("mmm")
 			.pattern("xOx")
@@ -756,7 +780,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.unlockedBy("has_pie_crust", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.PIE_CRUST.get()))
 			.save(f))
 			.addCondition(not(tagEmpty(DelightfulItemTags.CHOCOLATE)))
-			.addRecipe(f -> ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CHOCOLATE_PIE.get(), 1)
+			.addRecipe(f -> this.shaped(RecipeCategory.FOOD, ModItems.CHOCOLATE_PIE.get(), 1)
 			.pattern("ccc")
 			.pattern("mmm")
 			.pattern("xOx")
@@ -769,12 +793,12 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 			.build(finished, Util.rl(ModItems.CHOCOLATE_PIE.get()));
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(DelightfulItems.WILD_SALMONBERRIES.get()), CuttingRecipes.KNIVES, DelightfulItems.SALMONBERRIES.get(), 2)
 			.addResultWithChance(Items.ORANGE_DYE, 0.5F)
-			.save(finished, Util.delight("cutting/wild_salmonberries"));
+			.save(finished, key(Util.delight("cutting/wild_salmonberries")));
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.DEAD_BUSH), CuttingRecipes.AXES, Items.STICK, 2)
-			.save(finished, Util.delight("cutting/dead_bush"));
+			.save(finished, key(Util.delight("cutting/dead_bush")));
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.SUGAR_CANE), CuttingRecipes.KNIVES, Items.SUGAR, 1)
 			.addResultWithChance(Items.SUGAR, 0.5F, 1)
-			.save(finished, Util.delight("cutting/sugar_cane"));
+			.save(finished, key(Util.delight("cutting/sugar_cane")));
 	}
 
 	private void wrap(RecipeBuilder builder, String name, RecipeOutput consumer, ICondition... conds) {
@@ -786,7 +810,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 		if (Modid.D.item(name) instanceof IConfigured conf) {
 			for (Modid conflict : conf.getConflicts()) conditions.add(new NotCondition(new ModLoadedCondition(conflict.get())));
 		}
-		builder.save(consumer.withConditions(conditions.toArray(ICondition[]::new)), Util.rl(modid, name));
+		builder.save(consumer.withConditions(conditions.toArray(ICondition[]::new)), key(Util.rl(modid, name)));
 	}
 
 	private void wrap(CuttingBoardRecipeBuilder builder, String name, RecipeOutput consumer, ICondition... conds) {
@@ -794,7 +818,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 	}
 
 	private void wrap(CuttingBoardRecipeBuilder builder, String modid, String name, RecipeOutput consumer, ICondition... conds) {
-		builder.save(consumer.withConditions(conds), Util.rl(modid, name));
+		builder.save(consumer.withConditions(conds), key(Util.rl(modid, name)));
 	}
 
 	private void wrap(CookingPotRecipeBuilder builder, String name, RecipeOutput consumer, ICondition... conds) {
@@ -803,15 +827,15 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 
 	private void wrap(CookingPotRecipeBuilder builder, String modid, String name, RecipeOutput consumer, ICondition... conds) {
 		builder.setRecipeBookTab(CookingPotRecipeBookTab.MISC);
-		builder.save(consumer.withConditions(conds), Util.rl(modid, name));
+		builder.save(consumer.withConditions(conds), key(Util.rl(modid, name)));
 	}
 
 	private void sack(DeferredHolder<Item, Item> sack, ItemLike ingredient, String name, RecipeOutput finished) {
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, sack.get(), 1)
+		wrap(this.shapeless(RecipeCategory.BUILDING_BLOCKS, sack.get(), 1)
 			.requires(ingredient, 9)
 			.unlockedBy("has_" + name, has(ingredient)),
 			"storage/" + name + "_storage_block", finished, enabled(sack));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ingredient, 9)
+		wrap(this.shapeless(RecipeCategory.MISC, ingredient, 9)
 			.requires(sack.get(), 1)
 			.unlockedBy("has_" + name + "_storage_block", has(sack.get())),
 			"storage/unpack_" + name + "_storage_block", finished, enabled(sack));
@@ -821,7 +845,7 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 		String path = Util.name(block);
 		ConditionalRecipes.builder()
 			.addCondition(enabled(path))
-			.addRecipe(f -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, block, 1)
+			.addRecipe(f -> this.shaped(RecipeCategory.DECORATIONS, block, 1)
 			.define('b', ((DelightfulCabinetBlock) block).getIngredient())
 			.define('c', wood)
 			.define('t', counter)
@@ -862,8 +886,8 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 				}
 			}
 			if (knife.getRecipeType() == RecipeType.CRAFTING) {
-				wrap(ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, knife)
-					.define('m', Ingredient.of(tag))
+				wrap(this.shaped(RecipeCategory.COMBAT, knife)
+					.define('m', tag)
 					.define('s', knife.getRod())
 					.pattern("m")
 					.pattern("s")
@@ -873,18 +897,18 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 		}
 	}
 
-	private void knifeSmeltAndBlast(DKnifeItem knife, String metal, ResourceLocation nugget, RecipeOutput finished) {
+	private void knifeSmeltAndBlast(DKnifeItem knife, String metal, Identifier nugget, RecipeOutput finished) {
 		ConditionalRecipes.builder()
 			.addCondition(and(enabled(Util.name(knife)), itemExists(nugget.getNamespace(), nugget.getPath())))
-			.addRecipe(f -> SimpleCookingRecipeBuilder.smelting(Ingredient.of(knife), RecipeCategory.COMBAT, Objects.requireNonNull(Util.item(nugget)), 0.1F, 200)
-			.unlockedBy("has_" + metal + "_knife", InventoryChangeTrigger.TriggerInstance.hasItems(knife))
-			.save(f, Util.delight("knives/smelting/" + metal + "_" + nugget.getNamespace())))
+			.addRecipe(f -> SimpleCookingRecipeBuilder.smelting(Ingredient.of(knife), RecipeCategory.COMBAT, CookingBookCategory.MISC, Objects.requireNonNull(Util.item(nugget)), 0.1F, 200)
+			.unlockedBy("has_" + metal + "_knife", has(knife))
+			.save(f, key(Util.delight("knives/smelting/" + metal + "_" + nugget.getNamespace()))))
 			.build(finished, Delightful.MODID, "knives/smelting/" + metal + "_" + nugget.getNamespace());
 		ConditionalRecipes.builder()
 			.addCondition(and(enabled(Util.name(knife)), itemExists(nugget.getNamespace(), nugget.getPath())))
-			.addRecipe(f -> SimpleCookingRecipeBuilder.blasting(Ingredient.of(knife), RecipeCategory.COMBAT, Objects.requireNonNull(Util.item(nugget)), 0.1F, 100)
-			.unlockedBy("has_" + metal + "_knife", InventoryChangeTrigger.TriggerInstance.hasItems(knife))
-			.save(f, Util.delight("knives/blasting/" + metal + "_" + nugget.getNamespace())))
+			.addRecipe(f -> SimpleCookingRecipeBuilder.blasting(Ingredient.of(knife), RecipeCategory.COMBAT, CookingBookCategory.MISC, Objects.requireNonNull(Util.item(nugget)), 0.1F, 100)
+			.unlockedBy("has_" + metal + "_knife", has(knife))
+			.save(f, key(Util.delight("knives/blasting/" + metal + "_" + nugget.getNamespace()))))
 			.build(finished, Delightful.MODID, "knives/blasting/" + metal + "_" + nugget.getNamespace());
 	}
 
@@ -897,12 +921,40 @@ public class DelightfulRecipeProvider extends RecipeProvider implements IConditi
 	}
 
 	private void foodSmeltingRecipes(String name, ItemLike ingredient, ItemLike result, float experience, RecipeOutput consumer) {
-		wrap(SimpleCookingRecipeBuilder.smelting(Ingredient.of(ingredient), RecipeCategory.FOOD, result, experience, 200).unlockedBy(name, has(ingredient)), "smelting/" + name, consumer, enabled(name));
+		wrap(SimpleCookingRecipeBuilder.smelting(Ingredient.of(ingredient), RecipeCategory.FOOD, CookingBookCategory.FOOD, result, experience, 200).unlockedBy(name, has(ingredient)), "smelting/" + name, consumer, enabled(name));
 		wrap(SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ingredient), RecipeCategory.FOOD, result, experience, 600).unlockedBy(name, has(ingredient)), "campfire/" + name, consumer, enabled(name));
 		wrap(SimpleCookingRecipeBuilder.smoking(Ingredient.of(ingredient), RecipeCategory.FOOD, result, experience, 100).unlockedBy(name, has(ingredient)), "smoking/" + name, consumer, enabled(name));
 	}
 
 	private ShapedRecipeBuilder shaped(RecipeCategory category, DeferredHolder<Item, Item> returns, int count) {
-		return ShapedRecipeBuilder.shaped(category, returns.get(), count);
+		return this.shaped(category, (ItemLike) returns.get(), count);
+	}
+
+	private static ResourceKey<Recipe<?>> key(Identifier id) {
+		return ResourceKey.create(Registries.RECIPE, id);
+	}
+
+	private ICondition not(ICondition condition) {
+		return new NotCondition(condition);
+	}
+
+	private ICondition and(ICondition... conditions) {
+		return new AndCondition(List.of(conditions));
+	}
+
+	private ICondition or(ICondition... conditions) {
+		return new OrCondition(List.of(conditions));
+	}
+
+	private ICondition modLoaded(String modid) {
+		return new ModLoadedCondition(modid);
+	}
+
+	private ICondition tagEmpty(TagKey<Item> tag) {
+		return new TagEmptyCondition<>(tag);
+	}
+
+	private ICondition itemExists(String namespace, String path) {
+		return new RegisteredCondition<>(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(namespace, path)));
 	}
 }

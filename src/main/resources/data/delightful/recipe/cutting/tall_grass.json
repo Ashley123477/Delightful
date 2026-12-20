@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "minecraft:tall_grass"
-    }
+    "minecraft:tall_grass"
   ],
   "result": [
     {
@@ -14,7 +12,5 @@
       "chance": 0.3
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  }
+  "tool": "#c:tools/knife"
 }

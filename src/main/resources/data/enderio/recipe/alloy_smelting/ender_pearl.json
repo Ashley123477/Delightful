@@ -15,8 +15,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "enderio:alloy_smelter"
+      "type": "neoforge:registered",
+      "value": "enderio:alloy_smelter"
     },
     {
       "type": "neoforge:not",

@@ -35,8 +35,8 @@
       "modid": "tide"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "caverns_and_chasms:caviar"
+      "type": "neoforge:registered",
+      "value": "caverns_and_chasms:caviar"
     }
   ],
   "base_fluid": {

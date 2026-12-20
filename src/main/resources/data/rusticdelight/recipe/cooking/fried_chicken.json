@@ -6,18 +6,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "rusticdelight:cooking_oil"
-    },
-    {
-      "tag": "c:batter"
-    },
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "tag": "c:foods/onion"
-    }
+    "#rusticdelight:cooking_oil",
+    "#c:batter",
+    "#c:foods/raw_chicken",
+    "#c:foods/onion"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -25,8 +17,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "rusticdelight:fried_chicken"
+      "type": "neoforge:registered",
+      "value": "rusticdelight:fried_chicken"
     }
   ]
 }

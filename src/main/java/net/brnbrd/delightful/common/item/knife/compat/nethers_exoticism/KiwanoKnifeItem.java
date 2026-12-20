@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class KiwanoKnifeItem extends DKnifeItem {
 	public KiwanoKnifeItem(Properties properties) {
-		super(DelightfulItemTags.KIWANO_PEEL, DelightfulTiers.KIWANO, properties, Modid.NE);
+		super(DelightfulItemTags.KIWANO_PEEL, DelightfulTiers.KIWANO.material(), properties, Modid.NE);
 	}
 
 	@Override

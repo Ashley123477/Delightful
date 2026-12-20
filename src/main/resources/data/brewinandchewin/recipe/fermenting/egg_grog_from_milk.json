@@ -19,8 +19,8 @@
   "temperature": 3,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "brewinandchewin:egg_grog"
+      "type": "neoforge:registered",
+      "value": "brewinandchewin:egg_grog"
     },
     {
       "type": "neoforge:tag_empty",

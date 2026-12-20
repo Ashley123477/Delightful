@@ -19,7 +19,7 @@ import net.brnbrd.delightful.common.item.DelightfulItems;
 import net.brnbrd.delightful.common.item.food.GreenTeaLeavesItem;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.data.tags.DelightfulItemTags;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -33,7 +33,7 @@ import vectorwing.farmersdelight.common.utility.TextUtils;
 @ParametersAreNonnullByDefault
 @SuppressWarnings("unused")
 public class JEIPlugin implements IModPlugin {
-	private static final ResourceLocation ID = Util.delight("jei_plugin");
+	private static final Identifier ID = Util.delight("jei_plugin");
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
@@ -242,7 +242,7 @@ public class JEIPlugin implements IModPlugin {
 	}
 
 	@Override
-	public @NotNull ResourceLocation getPluginUid() {
+	public @NotNull Identifier getPluginUid() {
 		return ID;
 	}
 }

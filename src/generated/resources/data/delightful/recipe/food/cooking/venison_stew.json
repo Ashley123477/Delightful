@@ -18,26 +18,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:raw_venison"
-    },
-    {
-      "tag": "c:crops/carrot"
-    },
-    {
-      "tag": "c:crops/potato"
-    },
-    {
-      "item": "delightful:animal_fat"
-    }
+    "#c:raw_venison",
+    "#c:crops/carrot",
+    "#c:crops/potato",
+    "delightful:animal_fat"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:venison_stew"
   }
 }

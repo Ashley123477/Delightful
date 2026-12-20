@@ -12,30 +12,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:foods/leafy_green"
-    },
-    {
-      "tag": "c:foods/leafy_green"
-    },
-    {
-      "item": "delightful:cactus_steak"
-    },
-    {
-      "tag": "c:crops/carrot"
-    },
-    {
-      "tag": "c:foods/fruit/salmonberries"
-    },
-    {
-      "tag": "c:cooked_nuts"
-    }
+    "minecraft:bowl",
+    "#c:foods/leafy_green",
+    "#c:foods/leafy_green",
+    "delightful:cactus_steak",
+    "#c:crops/carrot",
+    "#c:foods/fruit/salmonberries",
+    "#c:cooked_nuts"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:field_salad"
   }
 }

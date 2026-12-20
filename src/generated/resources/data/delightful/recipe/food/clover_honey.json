@@ -28,24 +28,12 @@
   "type": "farmersdelight:cooking",
   "experience": 0.35,
   "ingredients": [
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "delightful:chopped_clover"
-    },
-    {
-      "item": "delightful:chopped_clover"
-    },
-    {
-      "item": "delightful:chopped_clover"
-    },
-    {
-      "item": "delightful:chopped_clover"
-    }
+    "minecraft:honey_bottle",
+    "minecraft:honey_bottle",
+    "delightful:chopped_clover",
+    "delightful:chopped_clover",
+    "delightful:chopped_clover",
+    "delightful:chopped_clover"
   ],
   "result": {
     "count": 3,

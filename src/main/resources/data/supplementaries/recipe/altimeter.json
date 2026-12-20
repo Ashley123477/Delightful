@@ -6,15 +6,9 @@
     " s "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:copper_ingot"
-    },
-    "0": {
-      "item": "minecraft:redstone"
-    },
-    "s": {
-      "tag": "c:ingots/silver"
-    }
+    "1": "minecraft:copper_ingot",
+    "0": "minecraft:redstone",
+    "s": "#c:ingots/silver"
   },
   "result": {
     "count": 1,
@@ -22,8 +16,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "supplementaries:altimeter"
+      "type": "neoforge:registered",
+      "value": "supplementaries:altimeter"
     },
     {
       "type": "delightful:mod_condition",

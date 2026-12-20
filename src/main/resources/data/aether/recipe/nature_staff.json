@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "/": {
-      "tag": "aether:skyroot_stick"
-    },
-    "Z": {
-      "tag": "aether:gems/zanite"
-    }
+    "/": "#aether:skyroot_stick",
+    "Z": "#aether:gems/zanite"
   },
   "pattern": [
     " Z",
@@ -19,8 +15,8 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "aether:nature_staff"
+      "type": "neoforge:registered",
+      "value": "aether:nature_staff"
     }
   ]
 }

@@ -29,27 +29,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:burger_bun"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "tag": "c:foods/cheese"
-    },
-    {
-      "tag": "c:foods/leafy_green"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:burger_bun",
+    "farmersdelight:beef_patty",
+    "#c:foods/cheese",
+    "#c:foods/leafy_green",
+    "#c:crops/tomato",
+    "#c:crops/onion"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:cheeseburger"
   }
 }

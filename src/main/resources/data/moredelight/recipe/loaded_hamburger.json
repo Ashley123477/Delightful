@@ -2,35 +2,21 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:foods/cooked_bacon"
-    },
-    {
-      "tag": "c:foods/cooked_egg"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:foods/bread",
+    "farmersdelight:beef_patty",
+    "#c:foods/vegetable",
+    "#c:crops/tomato",
+    "#c:foods/cooked_bacon",
+    "#c:foods/cooked_egg",
+    "#c:crops/onion"
   ],
   "result": {
     "id": "moredelight:loaded_hamburger"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "moredelight:loaded_hamburger"
+      "type": "neoforge:registered",
+      "value": "moredelight:loaded_hamburger"
     },
     {
       "type": "neoforge:tag_empty",

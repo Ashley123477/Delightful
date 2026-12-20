@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:burger_bun"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "tag": "c:foods/cheese"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:burger_bun",
+    "farmersdelight:beef_patty",
+    "#c:foods/cheese",
+    "#c:foods/vegetable",
+    "#c:crops/tomato",
+    "#c:crops/onion"
   ],
   "result": {
     "id": "vintagedelight:cheese_burger"

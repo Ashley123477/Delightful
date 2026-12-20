@@ -3,24 +3,12 @@
   "cookingtime": 400,
   "experience": 2.0,
   "ingredients": [
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:crops/wheat"
-    },
-    {
-      "tag": "c:crops/wheat"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:buckets/milk",
+    "#c:eggs",
+    "#c:crops/wheat",
+    "#c:crops/wheat",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -37,8 +25,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "supplementaries:pancake"
+      "type": "neoforge:registered",
+      "value": "supplementaries:pancake"
     },
     {
       "type": "neoforge:tag_empty",

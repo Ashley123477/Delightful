@@ -21,7 +21,7 @@ public class PearlescentKnifeItem extends DKnifeItem {
 	private final Lazy<Multimap<Holder<Attribute>, AttributeModifier>> defaultModifiers;
 
 	public PearlescentKnifeItem(Properties properties) {
-		super(DelightfulItemTags.INGOTS_PEARLESCENT, DelightfulTiers.PEARLESCENT, properties, Modid.UE);
+		super(DelightfulItemTags.INGOTS_PEARLESCENT, DelightfulTiers.PEARLESCENT.material(), properties, Modid.UE);
 		this.defaultModifiers = Lazy.of(() -> {
 			ImmutableMultimap.Builder<Holder<Attribute>, AttributeModifier> builder = ImmutableMultimap.builder();
 			builder.put(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(Util.delight("block_reach"), 1.5D, AttributeModifier.Operation.ADD_VALUE));

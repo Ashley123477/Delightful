@@ -35,8 +35,8 @@
       "modid": "farmersrespite"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "farmersrespite:strong_yellow_tea"
+      "type": "neoforge:registered",
+      "value": "farmersrespite:strong_yellow_tea"
     },
     {
       "type": "delightful:enabled",

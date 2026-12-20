@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "delightful:osmium_knife"
-  },
+  "ingredient": "delightful:osmium_knife",
   "result": {
     "id": "mekanism:nugget_osmium"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "mekanism:nugget_osmium",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "mekanism:nugget_osmium"
     }
   ]
 }

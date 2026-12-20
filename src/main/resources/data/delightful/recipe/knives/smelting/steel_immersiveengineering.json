@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "delightful:steel_knife"
-  },
+  "ingredient": "delightful:steel_knife",
   "result": {
     "id": "immersiveengineering:nugget_steel"
   },
@@ -14,8 +12,8 @@
       "type": "delightful:enabled"
     },
     {
-      "item": "immersiveengineering:nugget_steel",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "immersiveengineering:nugget_steel"
     }
   ]
 }

@@ -27,18 +27,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "delightful:roe_blini"
-    },
-    {
-      "item": "farmersdelight:salmon_slice"
-    },
-    {
-      "tag": "c:foods/fruit/salmonberries"
-    }
+    "delightful:roe_blini",
+    "farmersdelight:salmon_slice",
+    "#c:foods/fruit/salmonberries"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:salmon_and_roe_blini"
   }
 }

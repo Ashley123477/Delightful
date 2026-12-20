@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.block;
 
+import net.minecraft.world.InteractionResult;
 import com.mojang.serialization.MapCodec;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulItems;
@@ -9,8 +10,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -34,9 +35,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.NotNull;
 
-public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock {
+public class SalmonberryBushBlock extends VegetationBlock implements BonemealableBlock {
 	@Override
-	protected MapCodec<SalmonberryBushBlock> codec() {
+	protected MapCodec<? extends VegetationBlock> codec() {
 		return simpleCodec(SalmonberryBushBlock::new);
 	}
 	public static final int MAX_AGE = 4;
@@ -50,7 +51,7 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
 		return state.getValue(AGE) <= 2 ? Util.getStack(DelightfulItems.SALMONBERRY_PIPS) : DelightfulItems.SALMONBERRIES.get().getDefaultInstance();
 	}
 
@@ -77,8 +78,8 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 			int speed = 20;
 			Biome biome = pLevel.getBiome(pPos).value();
 			if (pLevel.isRainingAt(pPos) &&
-					biome.getPrecipitationAt(pPos) == Biome.Precipitation.RAIN &&
-					biome.warmEnoughToRain(pPos)) { // Hard raining ON the block
+					biome.getPrecipitationAt(pPos, pLevel.getSeaLevel()) == Biome.Precipitation.RAIN &&
+					biome.warmEnoughToRain(pPos, pLevel.getSeaLevel())) { // Hard raining ON the block
 				speed -= 15;
 			} else if (pLevel.isRaining()) { // Level just raining
 				speed -= 12;
@@ -99,12 +100,12 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 		if (!maxAge && player.getItemInHand(hand).is(Items.BONE_MEAL)) {
 			return InteractionResult.PASS;
 		} else if (state.getValue(AGE) > 2) {
-			popResource(level, pos, Util.getStack(DelightfulItems.SALMONBERRIES, (maxAge ? 2 + level.random.nextInt(2) : 1)));
-			level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.8F + level.random.nextFloat() * 0.4F);
+			popResource(level, pos, Util.getStack(DelightfulItems.SALMONBERRIES, (maxAge ? 2 + level.getRandom().nextInt(2) : 1)));
+			level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.8F + level.getRandom().nextFloat() * 0.4F);
 			BlockState blockstate = state.setValue(AGE, 1);
 			level.setBlock(pos, blockstate, 2);
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockstate));
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.SUCCESS;
 		} else {
 			return super.useWithoutItem(state, level, pos, player, hit);
 		}
@@ -135,7 +136,7 @@ public class SalmonberryBushBlock extends BushBlock implements BonemealableBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 		Player player, InteractionHand hand, BlockHitResult hit) {
 		return Util.itemInteraction(interact(state, level, pos, player, hand, hit));
 	}

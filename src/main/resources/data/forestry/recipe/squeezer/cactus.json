@@ -17,8 +17,8 @@
   "time": 10,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "forestry:squeezer"
+      "type": "neoforge:registered",
+      "value": "forestry:squeezer"
     },
     {
       "type": "neoforge:not",

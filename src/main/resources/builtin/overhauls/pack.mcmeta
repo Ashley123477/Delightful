@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 34,
-    "description": "Addons in an FD style, by championhestu"
+    "description": "Addons in an FD style, by championhestu",
+    "min_format": 84,
+    "max_format": 84
   }
 }

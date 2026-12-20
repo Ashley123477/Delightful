@@ -21,32 +21,18 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:coconut"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "item": "farmersdelight:tomato_sauce"
-    },
-    {
-      "tag": "c:crops/ginger"
-    },
-    {
-      "tag": "c:tea_leaves"
-    }
+    "#c:coconut",
+    "#c:buckets/milk",
+    "#c:foods/raw_chicken",
+    "farmersdelight:tomato_sauce",
+    "#c:crops/ginger",
+    "#c:tea_leaves"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:coconut_curry"
   }
 }

@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class LargeAmethystKnifeItem extends DKnifeItem {
 	public LargeAmethystKnifeItem(Properties properties) {
-		super(DelightfulItemTags.gem("large_amethyst"), DelightfulTiers.LARGE_AMETHYST, properties, Modid.OAD);
+		super(DelightfulItemTags.gem("large_amethyst"), DelightfulTiers.LARGE_AMETHYST.material(), properties, Modid.OAD);
 	}
 
 	@Override

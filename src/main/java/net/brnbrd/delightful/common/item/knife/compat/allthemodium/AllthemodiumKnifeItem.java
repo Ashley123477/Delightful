@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.item.knife.compat.allthemodium;
 
+import net.brnbrd.delightful.Util;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -17,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class AllthemodiumKnifeItem extends DKnifeItem {
 	public AllthemodiumKnifeItem(Properties properties) {
-		super(DelightfulItemTags.PLATES_ALLTHEMODIUM, DelightfulTiers.ALLTHEMODIUM, properties, Modid.ATM);
+		super(DelightfulItemTags.PLATES_ALLTHEMODIUM, DelightfulTiers.ALLTHEMODIUM.material(), properties, Modid.ATM);
 	}
 
 	@Override
@@ -34,7 +35,7 @@ public class AllthemodiumKnifeItem extends DKnifeItem {
 
 	@Override
 	public Ingredient getRod() {
-		return Ingredient.of(DelightfulItemTags.RODS_ALLTHEMODIUM);
+		return Util.ingredient(DelightfulItemTags.RODS_ALLTHEMODIUM);
 	}
 
 	@Override
@@ -50,10 +51,5 @@ public class AllthemodiumKnifeItem extends DKnifeItem {
 	@Override
 	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
 		return 0;
-	}
-
-	@Override
-	public boolean isEnchantable(@NotNull ItemStack stack) {
-		return true;
 	}
 }

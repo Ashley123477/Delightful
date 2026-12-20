@@ -10,7 +10,7 @@ import org.jetbrains.annotations.Nullable;
 public class GildedNetheriteKnifeItem extends DKnifeItem {
 
 	public GildedNetheriteKnifeItem(Properties properties) {
-		super(DelightfulItemTags.GOLD_RING, DelightfulTiers.GILDED_NETHERITE, properties, Modid.AA);
+		super(DelightfulItemTags.GOLD_RING, DelightfulTiers.GILDED_NETHERITE.material(), properties, Modid.AA);
 	}
 
 	@Override

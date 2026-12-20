@@ -4,18 +4,10 @@
   "cookingtime": 100,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:crops/ginger"
-    }
+    "#c:buckets/milk",
+    "#c:eggs",
+    "minecraft:sugar",
+    "#c:crops/ginger"
   ],
   "container": {
     "id": "minecraft:glass_bottle"
@@ -37,8 +29,8 @@
       "modid": "snowyspirit"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "snowyspirit:eggnog"
+      "type": "neoforge:registered",
+      "value": "snowyspirit:eggnog"
     },
     {
       "type": "delightful:mod_condition",

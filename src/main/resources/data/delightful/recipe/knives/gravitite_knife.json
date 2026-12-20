@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "aether:enchanted_gravitite"
-    },
-    "s": {
-      "tag": "aether:skyroot_stick"
-    }
+    "m": "#aether:enchanted_gravitite",
+    "s": "#aether:skyroot_stick"
   },
   "pattern": [
     "m",

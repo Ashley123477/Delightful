@@ -2,20 +2,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "c:cooked_fishes/squid"
-    }
+    "#c:foods/bread",
+    "#c:cooked_fishes/squid"
   ],
   "result": {
     "id": "minersdelight:squid_sandwich"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "minersdelight:squid_sandwich"
+      "type": "neoforge:registered",
+      "value": "minersdelight:squid_sandwich"
     },
     {
       "type": "neoforge:not",

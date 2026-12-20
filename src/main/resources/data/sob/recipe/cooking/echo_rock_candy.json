@@ -20,8 +20,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "sob:echo_rock_candy"
+      "type": "neoforge:registered",
+      "value": "sob:echo_rock_candy"
     },
     {
       "type": "neoforge:mod_loaded",

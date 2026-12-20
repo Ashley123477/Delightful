@@ -33,6 +33,9 @@ run-*/
 logs/
 *.log
 
+# local validation builds and worlds
+validation/
+
 # generated data cache (rebuilt by runData)
 **/src/generated/**/.cache/
 
@@ -52,3 +55,12 @@ secrets.properties
 # OS files
 .DS_Store
 Thumbs.db
+
+# local folders and notes
+/.*/
+!/.github/
+*-tmp/
+/*.md
+!/README.md
+!/CHANGELOG.md
+src/gameTest/

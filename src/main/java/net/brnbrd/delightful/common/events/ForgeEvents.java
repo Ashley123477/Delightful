@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.events;
 
+import net.minecraft.world.InteractionResult;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.brnbrd.delightful.common.item.food.RockCandyItem;
 import java.util.List;
@@ -17,14 +18,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.trading.ItemCost;
-import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -33,7 +31,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
-import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class ForgeEvents {
@@ -78,24 +75,6 @@ public class ForgeEvents {
 		}
 	}
 
-	@SubscribeEvent
-	void onWanderingTrader(WandererTradesEvent e) {
-		final List<VillagerTrades.ItemListing> trades = e.getGenericTrades();
-		if (Util.enabled(DelightfulItems.SALMONBERRIES) && Util.enabled(DelightfulItems.SALMONBERRY_PIPS)) {
-			trades.add((ent, r) -> new MerchantOffer(new ItemCost(Items.EMERALD, 2), Util.getStack(DelightfulItems.SALMONBERRY_PIPS), 5, 1, 1));
-		}
-		if (Util.enabled(DelightfulItems.CANTALOUPE) && Util.enabled(DelightfulItems.CANTALOUPE_SLICE)) {
-			trades.add((ent, r) -> new MerchantOffer(new ItemCost(Items.EMERALD, 3), Util.getStack(DelightfulItems.CANTALOUPE_SLICE, 8), 5, 1, 1));
-		}
-		if (
-			Util.enabled(DelightfulItems.CANTALOUPE) &&
-			Util.enabled(DelightfulItems.STUFFED_CANTALOUPE_BLOCK) &&
-			Util.enabled(DelightfulItems.STUFFED_CANTALOUPE)
-		) {
-			trades.add((ent, r) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), Util.getStack(DelightfulItems.STUFFED_CANTALOUPE_BLOCK, 1), 3, 1, 1));
-		}
-	}
-
 	// let other mods go first
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	void onInteract(UseItemOnBlockEvent e) {
@@ -122,7 +101,7 @@ public class ForgeEvents {
 			}
 			if (newBlock instanceof ISliceable slice) {
 				boolean client = level.isClientSide();
-				e.cancelWithResult(ItemInteractionResult.sidedSuccess(client));
+				e.cancelWithResult(InteractionResult.SUCCESS);
 				if (!client) {
 					slice(newBlock.defaultBlockState(), slice.getSliceItem(), level, pos, player, e.getHand());
 				}
@@ -135,6 +114,6 @@ public class ForgeEvents {
 		if (!world.setBlock(pos, block, 3)) return;
 		Util.dropOrGive(slice, world, pos, player);
 		world.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 1F, 1F);
-		player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+		player.getItemInHand(hand).hurtAndBreak(1, player, hand.asEquipmentSlot());
 	}
 }

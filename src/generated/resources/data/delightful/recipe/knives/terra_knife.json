@@ -19,19 +19,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/terrasteel"
-    },
-    "s": {
-      "tag": "botania:livingwood_twig"
-    }
+    "m": "#c:ingots/terrasteel",
+    "s": "#botania:livingwood_twig"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:terra_knife"
   }
 }

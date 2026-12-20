@@ -17,8 +17,8 @@
       "modid": "brewinandchewin"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "snowyspirit:eggnog"
+      "type": "neoforge:registered",
+      "value": "snowyspirit:eggnog"
     }
   ],
   "can_fill": true,

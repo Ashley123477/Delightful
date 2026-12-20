@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "delightful:animal_fat"
-    },
-    {
-      "item": "minecraft:bone_meal"
-    },
-    {
-      "tag": "c:foods/raw_meat"
-    },
-    {
-      "tag": "c:crops/rice"
-    }
+    "delightful:animal_fat",
+    "minecraft:bone_meal",
+    "#c:foods/raw_meat",
+    "#c:crops/rice"
   ],
   "recipe_book_tab": "misc",
   "result": {

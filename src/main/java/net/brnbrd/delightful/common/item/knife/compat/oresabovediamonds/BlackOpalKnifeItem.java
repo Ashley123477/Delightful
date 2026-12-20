@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class BlackOpalKnifeItem extends DKnifeItem {
 	public BlackOpalKnifeItem(Properties properties) {
-		super(DelightfulItemTags.gem("black_opal"), DelightfulTiers.BLACK_OPAL, properties, Modid.OAD);
+		super(DelightfulItemTags.gem("black_opal"), DelightfulTiers.BLACK_OPAL.material(), properties, Modid.OAD);
 	}
 
 	@Override

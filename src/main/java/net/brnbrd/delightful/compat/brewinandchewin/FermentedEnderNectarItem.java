@@ -1,5 +1,7 @@
 package net.brnbrd.delightful.compat.brewinandchewin;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.List;
 
 import net.brnbrd.delightful.Util;
@@ -27,10 +29,11 @@ public class FermentedEnderNectarItem extends DBoozeItem {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull List<Component> comps, @NotNull TooltipFlag pIsAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext level, @NotNull TooltipDisplay display, @NotNull Consumer<Component> tooltipOut, @NotNull TooltipFlag pIsAdvanced) {
+		List<Component> comps = Util.tooltipList(tooltipOut);
 		if (Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
 			comps.add(Util.fdTooltip(Util.name(this)).withStyle(ChatFormatting.BLUE));
 		}
-		super.appendHoverText(stack, level, comps, pIsAdvanced);
+		super.appendHoverText(stack, level, display, tooltipOut, pIsAdvanced);
 	}
 }

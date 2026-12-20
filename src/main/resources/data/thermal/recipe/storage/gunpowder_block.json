@@ -6,17 +6,15 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:gunpowder"
-    }
+    "#": "minecraft:gunpowder"
   },
   "result": {
     "id": "thermal:gunpowder_block"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:gunpowder_block"
+      "type": "neoforge:registered",
+      "value": "thermal:gunpowder_block"
     },
     {
       "type": "neoforge:or",

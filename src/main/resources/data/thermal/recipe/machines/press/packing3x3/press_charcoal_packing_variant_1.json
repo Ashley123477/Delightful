@@ -17,8 +17,8 @@
   "energy": 400,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:machine_press"
+      "type": "neoforge:registered",
+      "value": "thermal:machine_press"
     },
     {
       "type": "neoforge:mod_loaded",
@@ -28,8 +28,8 @@
       "type": "neoforge:and",
       "values": [
         {
-          "type": "neoforge:item_exists",
-          "item": "quark:charcoal_block"
+          "type": "neoforge:registered",
+          "value": "quark:charcoal_block"
         },
         {
           "type": "delightful:mod_condition",

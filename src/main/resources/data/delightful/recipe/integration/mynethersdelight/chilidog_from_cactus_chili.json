@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "delightful:cactus_chili"
-    },
-    {
-      "item": "mynethersdelight:hotdog"
-    },
-    {
-      "item": "mynethersdelight:hotdog"
-    }
+    "delightful:cactus_chili",
+    "mynethersdelight:hotdog",
+    "mynethersdelight:hotdog"
   ],
   "result": {
     "count": 2,
@@ -17,12 +11,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mynethersdelight:chilidog"
+      "type": "neoforge:registered",
+      "value": "mynethersdelight:chilidog"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "mynethersdelight:hotdog"
+      "type": "neoforge:registered",
+      "value": "mynethersdelight:hotdog"
     }
   ]
 }

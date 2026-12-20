@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class ObsdianInfusedEnderiteKnifeItem extends DKnifeItem {
 	public ObsdianInfusedEnderiteKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("obsidian_infused_enderite"), DelightfulTiers.OBSIDIAN_INFUSED_ENDERITE, properties, Modid.LE);
+		super(DelightfulItemTags.ingot("obsidian_infused_enderite"), DelightfulTiers.OBSIDIAN_INFUSED_ENDERITE.material(), properties, Modid.LE);
 	}
 
 	@Override

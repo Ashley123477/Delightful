@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 public class UtheriumKnifeItem extends DKnifeItem {
 	public UtheriumKnifeItem(Properties properties) {
-		super(DelightfulItemTags.gem("utherium"), DelightfulTiers.UTHERIUM, properties, Modid.UG);
+		super(DelightfulItemTags.gem("utherium"), DelightfulTiers.UTHERIUM.material(), properties, Modid.UG);
 		NeoForge.EVENT_BUS.addListener(this::onHurt);
 	}
 
@@ -35,7 +35,7 @@ public class UtheriumKnifeItem extends DKnifeItem {
 			this.enabled() &&
 			e.getSource().getEntity() instanceof Player player &&
 			player.getMainHandItem().is(this) &&
-			e.getEntity().getType().is(TagKey.create(Registries.ENTITY_TYPE, Modid.UG.rl("rotspawn")))
+			e.getEntity().is(TagKey.create(Registries.ENTITY_TYPE, Modid.UG.rl("rotspawn")))
 		) {
 			e.setAmount(e.getAmount() * 1.5F);
 		}

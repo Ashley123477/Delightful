@@ -1,48 +1,95 @@
 package net.brnbrd.delightful.data.gen;
 
-import java.util.Objects;
-
+import com.mojang.math.Quadrant;
 import net.brnbrd.delightful.Delightful;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.block.*;
 import net.brnbrd.delightful.compat.Modid;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ModelInstance;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
+import net.neoforged.neoforge.client.model.generators.template.FaceBuilder;
+import net.neoforged.neoforge.client.model.generators.template.ElementBuilder;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.CabinetBlock;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
 
-public class DelightfulBlockStateProvider extends BlockStateProvider {
-	public DelightfulBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
-		super(output, Delightful.MODID, exFileHelper);
-		if (!Modid.UG.loaded()) {
-			exFileHelper.trackGenerated(Modid.UG.rl("block/gloomgourd_side"), PackType.CLIENT_RESOURCES, ".png", "textures");
-			exFileHelper.trackGenerated(Modid.UG.rl("block/gloomgourd_top"), PackType.CLIENT_RESOURCES, ".png", "textures");
-		}
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.stream.Stream;
+
+public class DelightfulBlockStateProvider extends ModelProvider {
+	// These are in src/main/resources
+	private static final List<String> HANDWRITTEN = List.of(
+		"baklava",
+		"matcha_milkshake_cauldron",
+		"salmonberry_milkshake_cauldron",
+		"source_berry_milkshake_cauldron"
+	);
+	private static final TextureSlot INNER = TextureSlot.create("inner");
+	private final Set<Identifier> createdModels = new HashSet<>();
+	private Consumer<net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator> blockStateOutput;
+	private BiConsumer<Identifier, ModelInstance> modelOutput;
+
+	public DelightfulBlockStateProvider(PackOutput output) {
+		super(output, Delightful.MODID);
 	}
 
 	@Override
-	protected void registerStatesAndModels() {
+	protected Stream<? extends Holder<Block>> getKnownBlocks() {
+		return super.getKnownBlocks().filter(h -> !HANDWRITTEN.contains(h.getKey().identifier().getPath()));
+	}
+
+	@Override
+	protected Stream<? extends Holder<Item>> getKnownItems() {
+		return Stream.empty();
+	}
+
+	@Override
+	public String getName() {
+		return "Block States - " + Delightful.MODID;
+	}
+
+	@Override
+	protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+		this.createdModels.clear();
+		this.blockStateOutput = blockModels.blockStateOutput;
+		this.modelOutput = blockModels.modelOutput;
+
 		this.wildCropBlock(DelightfulBlocks.WILD_SALMONBERRIES.get());
 		this.stageBlock(DelightfulBlocks.SALMONBERRY_BUSH.get(), SalmonberryBushBlock.AGE);
 		this.existingStageBlock(DelightfulBlocks.CANTALOUPE_PLANT.get(), CantaloupePlantBlock.AGE);
 		this.sackBlock(DelightfulBlocks.SALMONBERRY_SACK.get(), "salmonberry");
 		this.sackBlock(DelightfulBlocks.ACORN_SACK.get(), "acorn");
-		this.miniBlock((MiniBlock) DelightfulBlocks.CANTALOUPE.get(),
+		this.miniBlock(DelightfulBlocks.CANTALOUPE.get(),
 				this.resourceBlock("cantaloupe_side_small"), this.resourceBlock("cantaloupe_top"));
-		this.miniBlock((MiniBlock) DelightfulBlocks.MINI_MELON.get(),
+		this.miniBlock(DelightfulBlocks.MINI_MELON.get(),
 				Modid.MC.rl("block/melon_side"), Modid.MC.rl("block/melon_top"));
 		this.slicedMiniBlock((SlicedMiniMelonBlock) DelightfulBlocks.SLICED_MINI_MELON.get(),
 				"melon", Modid.MC.rl("block/melon_side"), Modid.MC.rl("block/melon_top"));
@@ -76,235 +123,284 @@ public class DelightfulBlockStateProvider extends BlockStateProvider {
 		this.crateBlock(DelightfulBlocks.GREEN_APPLE_CRATE.get(), "green_apple", true);
 		this.crateBlock(DelightfulBlocks.YUCCA_FRUIT_CRATE.get(), "yucca_fruit", false);
 		this.crateBlock(DelightfulBlocks.BAOBAB_FRUIT_CRATE.get(), "baobab_fruit", false);
-		this.feastBlock(DelightfulBlocks.STUFFED_CANTALOUPE_BLOCK.get());
+		this.feastBlock((FeastBlock) DelightfulBlocks.STUFFED_CANTALOUPE_BLOCK.get());
 		this.simpleBlock(DelightfulBlocks.GLOW_JAM_COOKIE_TILES.get());
-		this.stairsBlock(DelightfulBlocks.GLOW_JAM_COOKIE_TILE_STAIRS.get(),
-			this.resourceBlock("glow_jam_cookie_tiles"));
-		this.slabBlock(DelightfulBlocks.GLOW_JAM_COOKIE_TILE_SLAB.get(),
-			this.resourceBlock("glow_jam_cookie_tiles"), this.resourceBlock("glow_jam_cookie_tiles"));
-		this.wallBlock(DelightfulBlocks.GLOW_JAM_COOKIE_TILE_WALL.get(),
-			this.resourceBlock("glow_jam_cookie_tiles"));
+		this.tileFamily(DelightfulBlocks.GLOW_JAM_COOKIE_TILES.get(), DelightfulBlocks.GLOW_JAM_COOKIE_TILE_STAIRS.get(),
+			DelightfulBlocks.GLOW_JAM_COOKIE_TILE_SLAB.get(), DelightfulBlocks.GLOW_JAM_COOKIE_TILE_WALL.get());
 		this.simpleBlock(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILES.get());
-		this.stairsBlock(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_STAIRS.get(),
-			this.resourceBlock("source_berry_cookie_tiles"));
-		this.slabBlock(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_SLAB.get(),
-			this.resourceBlock("source_berry_cookie_tiles"), this.resourceBlock("source_berry_cookie_tiles"));
-		this.wallBlock(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_WALL.get(),
-			this.resourceBlock("source_berry_cookie_tiles"));
+		this.tileFamily(DelightfulBlocks.SOURCE_BERRY_COOKIE_TILES.get(), DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_STAIRS.get(),
+			DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_SLAB.get(), DelightfulBlocks.SOURCE_BERRY_COOKIE_TILE_WALL.get());
 		this.roeBlock(DelightfulBlocks.STURGEON_ROE.get());
 	}
 
 	// Adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.19/src/main/java/vectorwing/farmersdelight/data/BlockStates.java
 	public void stageBlock(Block block, IntegerProperty ageProperty) {
-		getVariantBuilder(block).forAllStates(state -> {
-			String stageName = Util.name(block) + "_stage" + state.getValue(ageProperty);
-			return ConfiguredModel.builder()
-					.modelFile(models().cross(stageName, resourceBlock(stageName)).renderType("cutout")).build();
-		});
+		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+			.with(PropertyDispatch.initial(ageProperty).generate(age -> {
+				String stageName = Util.name(block) + "_stage" + age;
+				return BlockModelGenerators.plainVariant(this.createModel(this.resourceBlock(stageName), ModelTemplates.CROSS,
+					TextureMapping.cross(this.texture(this.resourceBlock(stageName)))));
+			})));
 	}
 
 	// Adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.19/src/main/java/vectorwing/farmersdelight/data/BlockStates.java
 	public void feastBlock(FeastBlock block) {
-		getVariantBuilder(block)
-				.forAllStates(state -> {
-					IntegerProperty servingsProperty = block.getServingsProperty();
-					int servings = state.getValue(servingsProperty);
-					String suffix = "_stage" + (block.getMaxServings() - servings);
-					if (servings == 0) {
-						suffix = block.hasLeftovers ? "_leftover" : "_stage" + (servingsProperty.getPossibleValues().toArray().length - 2);
-					}
-					return ConfiguredModel.builder()
-							.modelFile(existingModel(Util.name(block) + suffix))
-							.rotationY(((int) state.getValue(FeastBlock.FACING).toYRot() + 180) % 360)
-							.build();
-				});
+		String name = Util.name(block);
+		IntegerProperty servingsProperty = block.getServingsProperty();
+		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+			.with(PropertyDispatch.initial(FeastBlock.FACING, servingsProperty).generate((facing, servings) -> {
+				String suffix = "_stage" + (block.getMaxServings() - servings);
+				if (servings == 0) {
+					suffix = block.hasLeftovers ? "_leftover" : "_stage" + (servingsProperty.getPossibleValues().size() - 2);
+				}
+				return this.rotated(this.resourceBlock(name + suffix), facing);
+			})));
 	}
 
 	public void existingStageBlock(Block block, IntegerProperty ageProperty) {
-		getVariantBuilder(block).forAllStates(state -> {
-			String stageName = Util.name(block) + "_stage" + state.getValue(ageProperty);
-			return ConfiguredModel.builder().modelFile(existingModel(stageName)).build();
-		});
+		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+			.with(PropertyDispatch.initial(ageProperty).generate(age ->
+				BlockModelGenerators.plainVariant(this.resourceBlock(Util.name(block) + "_stage" + age)))));
 	}
 
 	public void sackBlock(Block block, String cropName) {
-		this.simpleBlock(block,
-				models().cubeBottomTop(Util.name(block),
-						resourceBlock(cropName + "_sack"),
-						resourceBlock(cropName + "_sack_bottom"),
-						resourceBlock(cropName + "_sack_top"))
-		);
+		this.simpleBlock(block, this.cubeBottomTop(block,
+			this.resourceBlock(cropName + "_sack"),
+			this.resourceBlock(cropName + "_sack_bottom"),
+			this.resourceBlock(cropName + "_sack_top")));
 	}
 
 	public void crateBlock(Block block, String cropName, boolean customBottom) {
-		this.simpleBlock(block,
-				models().cubeBottomTop(Util.name(block),
-						resourceBlock(cropName + "_crate_side"),
-						customBottom ?
-								resourceBlock(cropName + "_crate_bottom") :
-								Util.rl(FarmersDelight.MODID, "block/crate_bottom"),
-						resourceBlock(cropName + "_crate_top")));
+		this.simpleBlock(block, this.cubeBottomTop(block,
+			this.resourceBlock(cropName + "_crate_side"),
+			customBottom ?
+				this.resourceBlock(cropName + "_crate_bottom") :
+				Util.rl(FarmersDelight.MODID, "block/crate_bottom"),
+			this.resourceBlock(cropName + "_crate_top")));
 	}
 
 	public void wildCropBlock(Block block) {
-		this.simpleBlock(block, models().cross(Util.name(block), resourceBlock(Util.name(block))).renderType("cutout"));
+		this.simpleBlock(block, this.createModel(this.blockLocation(block), ModelTemplates.CROSS,
+			TextureMapping.cross(this.texture(this.resourceBlock(Util.name(block))))));
 	}
 
 	public void cabinet(Block block) {
 		String path = Util.name(block);
 		String type = path.replace("_cabinet", Util.EMPTY_STR).trim();
-		this.horizontalBlock(block, state -> {
-			String suffix = state.getValue(CabinetBlock.OPEN) ? "_open" : Util.EMPTY_STR;
-			return models().orientableWithBottom(path + suffix,
-					resourceBlock(type + "_cabinet_side"),
-					resourceBlock(type + "_cabinet_front" + suffix),
-					resourceBlock(type + "_cabinet_bottom"),
-					resourceBlock(type + "_cabinet_top"));
-		});
+		Identifier closed = this.cabinetModel(path, type, Util.EMPTY_STR);
+		Identifier open = this.cabinetModel(path, type, "_open");
+		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+			.with(PropertyDispatch.initial(CabinetBlock.FACING, CabinetBlock.OPEN).generate((facing, opened) ->
+				this.rotated(opened ? open : closed, facing))));
 	}
 
-	public void miniBlock(MiniBlock block, ResourceLocation side, ResourceLocation top) {
-		this.simpleBlock(block, models().getBuilder(Util.name(block))
-				.ao(false)
-				.texture("side", side)
-				.texture("top", top)
-				.texture("particle", side)
-				.element().from(3f, 0f, 3f).to(13f, 10f, 13f)
-				.face(Direction.NORTH).texture("#side").end()
-				.face(Direction.EAST).texture("#side").end()
-				.face(Direction.SOUTH).texture("#side").end()
-				.face(Direction.WEST).texture("#side").end()
-				.face(Direction.UP).texture("#top").end()
-				.face(Direction.DOWN).texture("#top").end().end()
-				.transforms()
-				.transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
-				.rotation(75f, 45f, 0f).translation(0f, 2.5f, 0f)
-				.scale(0.375f, 0.375f, 0.375f).end()
-				.transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
-				.rotation(75f, 45f, 0f).translation(0f, 2.5f, 0f)
-				.scale(0.375f, 0.375f, 0.375f).end()
-				.transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
-				.rotation(0f, 45f, 0f).scale(0.4f, 0.4f, 0.4f).end()
-				.transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
-				.rotation(0f, 225f, 0f).scale(0.4f, 0.4f, 0.4f).end()
-				.transform(ItemDisplayContext.GROUND)
-				.translation(0f, 3f, 0f).scale(0.25f, 0.25f, 0.25f).end()
-				.transform(ItemDisplayContext.GUI)
-				.rotation(30f, 225f, 0f).scale(0.625f, 0.625f, 0.625f).end()
-				.transform(ItemDisplayContext.HEAD)
-				.translation(0f, 14.25f, 0f).end()
-				.transform(ItemDisplayContext.FIXED)
-				.scale(0.5f, 0.5f, 0.5f).end().end()
-		);
+	private Identifier cabinetModel(String path, String type, String suffix) {
+		TextureMapping mapping = new TextureMapping()
+			.put(TextureSlot.SIDE, this.texture(this.resourceBlock(type + "_cabinet_side")))
+			.put(TextureSlot.FRONT, this.texture(this.resourceBlock(type + "_cabinet_front" + suffix)))
+			.put(TextureSlot.BOTTOM, this.texture(this.resourceBlock(type + "_cabinet_bottom")))
+			.put(TextureSlot.TOP, this.texture(this.resourceBlock(type + "_cabinet_top")));
+		return this.createModel(this.resourceBlock(path + suffix), ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM, mapping);
 	}
 
-	public void bigSlicedMelonBlock(Block block, ResourceLocation inside, ResourceLocation side, ResourceLocation top) {
+	public void miniBlock(Block block, Identifier side, Identifier top) {
+		ExtendedModelTemplateBuilder builder = ExtendedModelTemplateBuilder.builder()
+			.requiredTextureSlot(TextureSlot.SIDE)
+			.requiredTextureSlot(TextureSlot.TOP)
+			.requiredTextureSlot(TextureSlot.PARTICLE)
+			.ambientOcclusion(false)
+			.element(e -> {
+				e.from(3f, 0f, 3f).to(13f, 10f, 13f);
+				sideFaces(e);
+				e.face(Direction.UP, f -> f.texture(TextureSlot.TOP));
+				e.face(Direction.DOWN, f -> f.texture(TextureSlot.TOP));
+			});
+		miniTransforms(builder);
+		this.simpleBlock(block, this.createModel(this.blockLocation(block), builder.build(), new TextureMapping()
+			.put(TextureSlot.SIDE, this.texture(side))
+			.put(TextureSlot.TOP, this.texture(top))
+			.put(TextureSlot.PARTICLE, this.texture(side))));
+	}
+
+	public void bigSlicedMelonBlock(Block block, Identifier inside, Identifier side, Identifier top) {
 		if (block instanceof ISliceable slice) {
-			String name = Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(block)).getPath();
-			getVariantBuilder(block).forAllStates(state -> {
-						int bites = state.getValue(slice.getBitesProperty());
-						return ConfiguredModel.builder().modelFile(models().getBuilder(name + "_bite" + bites)
-								.ao(false)
-								.texture("inside", inside)
-								.texture("side", side)
-								.texture("top", top)
-								.texture("particle", side)
-								.element().from(0f, 0f, 0f).to(16f, slice.getHeight(bites), 16f)
-								.face(Direction.NORTH).texture("#side").end()
-								.face(Direction.EAST).texture("#side").end()
-								.face(Direction.SOUTH).texture("#side").end()
-								.face(Direction.WEST).texture("#side").end()
-								.face(Direction.UP).texture("#inside").end()
-								.face(Direction.DOWN).texture("#top").end().end()
-						).build();
-					}
-			);
+			String name = Util.name(block);
+			this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+				.with(PropertyDispatch.initial(slice.getBitesProperty()).generate(bites -> {
+					ExtendedModelTemplateBuilder builder = ExtendedModelTemplateBuilder.builder()
+						.requiredTextureSlot(TextureSlot.INSIDE)
+						.requiredTextureSlot(TextureSlot.SIDE)
+						.requiredTextureSlot(TextureSlot.TOP)
+						.requiredTextureSlot(TextureSlot.PARTICLE)
+						.ambientOcclusion(false)
+						.element(e -> {
+							e.from(0f, 0f, 0f).to(16f, slice.getHeight(bites), 16f);
+							sideFaces(e);
+							e.face(Direction.UP, f -> f.texture(TextureSlot.INSIDE));
+							e.face(Direction.DOWN, f -> f.texture(TextureSlot.TOP));
+						});
+					return BlockModelGenerators.plainVariant(this.createModel(this.resourceBlock(name + "_bite" + bites), builder.build(),
+						new TextureMapping()
+							.put(TextureSlot.INSIDE, this.texture(inside))
+							.put(TextureSlot.SIDE, this.texture(side))
+							.put(TextureSlot.TOP, this.texture(top))
+							.put(TextureSlot.PARTICLE, this.texture(side))));
+				})));
 		}
 	}
 
-	public void slicedMiniBlock(SlicedMiniMelonBlock block, String alias, ResourceLocation side, ResourceLocation top) {
-		String name = Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(block)).getPath();
-		getVariantBuilder(block).forAllStates(state -> {
-					int bites = state.getValue(block.getBitesProperty());
-					return ConfiguredModel.builder().modelFile(models().getBuilder(name + "_bite" + bites)
-							.ao(false)
-							.texture("inside", resourceBlock(alias + "_inside_small"))
-							.texture("side", side)
-							.texture("top", top)
-							.texture("particle", side)
-							.element().from(3f, 0f, 3f).to(13f, block.getHeight(bites), 13f)
-							.face(Direction.NORTH).texture("#side").end()
-							.face(Direction.EAST).texture("#side").end()
-							.face(Direction.SOUTH).texture("#side").end()
-							.face(Direction.WEST).texture("#side").end()
-							.face(Direction.UP).uvs(3f, 6f, 13f, 16f).texture("#inside").end()
-							.face(Direction.DOWN).texture("#top").end().end()
-							.transforms()
-							.transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
-							.rotation(75f, 45f, 0f).translation(0f, 2.5f, 0f)
-							.scale(0.375f, 0.375f, 0.375f).end()
-							.transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
-							.rotation(75f, 45f, 0f).translation(0f, 2.5f, 0f)
-							.scale(0.375f, 0.375f, 0.375f).end()
-							.transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
-							.rotation(0f, 45f, 0f).scale(0.4f, 0.4f, 0.4f).end()
-							.transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
-							.rotation(0f, 225f, 0f).scale(0.4f, 0.4f, 0.4f).end()
-							.transform(ItemDisplayContext.GROUND)
-							.translation(0f, 3f, 0f).scale(0.25f, 0.25f, 0.25f).end()
-							.transform(ItemDisplayContext.GUI)
-							.rotation(30f, 225f, 0f).scale(0.625f, 0.625f, 0.625f).end()
-							.transform(ItemDisplayContext.HEAD)
-							.translation(0f, 14.25f, 0f).end()
-							.transform(ItemDisplayContext.FIXED)
-							.scale(0.5f, 0.5f, 0.5f).end().end()
-					).build();
-				}
-		);
+	public void slicedMiniBlock(SlicedMiniMelonBlock block, String alias, Identifier side, Identifier top) {
+		String name = Util.name(block);
+		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+			.with(PropertyDispatch.initial(block.getBitesProperty()).generate(bites -> {
+				ExtendedModelTemplateBuilder builder = ExtendedModelTemplateBuilder.builder()
+					.requiredTextureSlot(TextureSlot.INSIDE)
+					.requiredTextureSlot(TextureSlot.SIDE)
+					.requiredTextureSlot(TextureSlot.TOP)
+					.requiredTextureSlot(TextureSlot.PARTICLE)
+					.ambientOcclusion(false)
+					.element(e -> {
+						e.from(3f, 0f, 3f).to(13f, block.getHeight(bites), 13f);
+						sideFaces(e);
+						e.face(Direction.UP, f -> f.uvs(3f, 6f, 13f, 16f).texture(TextureSlot.INSIDE));
+						e.face(Direction.DOWN, f -> f.texture(TextureSlot.TOP));
+					});
+				miniTransforms(builder);
+				return BlockModelGenerators.plainVariant(this.createModel(this.resourceBlock(name + "_bite" + bites), builder.build(),
+					new TextureMapping()
+						.put(TextureSlot.INSIDE, this.texture(this.resourceBlock(alias + "_inside_small")))
+						.put(TextureSlot.SIDE, this.texture(side))
+						.put(TextureSlot.TOP, this.texture(top))
+						.put(TextureSlot.PARTICLE, this.texture(side))));
+			})));
+	}
+
+	private static void sideFaces(ElementBuilder e) {
+		Consumer<FaceBuilder> side = f -> f.texture(TextureSlot.SIDE);
+		e.face(Direction.NORTH, side);
+		e.face(Direction.EAST, side);
+		e.face(Direction.SOUTH, side);
+		e.face(Direction.WEST, side);
+	}
+
+	private static void miniTransforms(ExtendedModelTemplateBuilder builder) {
+		builder
+			.transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, t -> t.rotation(75f, 45f, 0f).translation(0f, 2.5f, 0f).scale(0.375f, 0.375f, 0.375f))
+			.transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND, t -> t.rotation(75f, 45f, 0f).translation(0f, 2.5f, 0f).scale(0.375f, 0.375f, 0.375f))
+			.transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, t -> t.rotation(0f, 45f, 0f).scale(0.4f, 0.4f, 0.4f))
+			.transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND, t -> t.rotation(0f, 225f, 0f).scale(0.4f, 0.4f, 0.4f))
+			.transform(ItemDisplayContext.GROUND, t -> t.translation(0f, 3f, 0f).scale(0.25f, 0.25f, 0.25f))
+			.transform(ItemDisplayContext.GUI, t -> t.rotation(30f, 225f, 0f).scale(0.625f, 0.625f, 0.625f))
+			.transform(ItemDisplayContext.HEAD, t -> t.translation(0f, 14.25f, 0f))
+			.transform(ItemDisplayContext.FIXED, t -> t.scale(0.5f, 0.5f, 0.5f));
 	}
 
 	// Adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.19/src/main/java/vectorwing/farmersdelight/data/BlockStates.java
-	public void pieBlock(DeferredHolder<? extends Block, ? extends Block> block) {
-		getVariantBuilder(block.get()).forAllStates(state -> {
-					int bites = state.getValue(PieBlock.BITES);
-					String name = Util.name(block);
-					String suffix = bites > 0 ? "_slice" + bites : Util.EMPTY_STR;
-					var mod = models()
-							.withExistingParent("block/template_" + name + suffix, Util.rl(FarmersDelight.MODID, "template_pie" + suffix))
-							.texture("top", resourceBlock(name + "_top"))
-							.texture("bottom", resourceBlock(name + "_bottom"))
-							.texture("side", resourceBlock(name + "_side"))
-							.texture("particle", resourceBlock(name + "_top"));
-					if (bites > 0) {
-						mod.texture("inner", resourceBlock(name + "_inner"));
-					}
-					return ConfiguredModel.builder().modelFile(mod)
-							.rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360).build();
+	public void pieBlock(DeferredHolder<? extends Block, ? extends Block> holder) {
+		Block block = holder.get();
+		String name = Util.name(block);
+		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+			.with(PropertyDispatch.initial(PieBlock.BITES, PieBlock.FACING).generate((bites, facing) -> {
+				String suffix = bites > 0 ? "_slice" + bites : Util.EMPTY_STR;
+				TextureMapping mapping = new TextureMapping()
+					.put(TextureSlot.TOP, this.texture(this.resourceBlock(name + "_top")))
+					.put(TextureSlot.BOTTOM, this.texture(this.resourceBlock(name + "_bottom")))
+					.put(TextureSlot.SIDE, this.texture(this.resourceBlock(name + "_side")))
+					.put(TextureSlot.PARTICLE, this.texture(this.resourceBlock(name + "_top")));
+				ModelTemplate template = bites > 0 ?
+					template(Util.rl(FarmersDelight.MODID, "block/template_pie" + suffix), TextureSlot.BOTTOM, INNER, TextureSlot.PARTICLE, TextureSlot.SIDE, TextureSlot.TOP) :
+					template(Util.rl(FarmersDelight.MODID, "block/template_pie"), TextureSlot.BOTTOM, TextureSlot.PARTICLE, TextureSlot.SIDE, TextureSlot.TOP);
+				if (bites > 0) {
+					mapping.put(INNER, this.texture(this.resourceBlock(name + "_inner")));
 				}
-		);
+				return this.rotated(this.createModel(this.resourceBlock("template_" + name + suffix), template, mapping), facing);
+			})));
 	}
 
 	private void roeBlock(Block block) {
-		getVariantBuilder(block).forAllStates(state -> {
-			String name = Util.name(block);
-			return ConfiguredModel.builder().modelFile(models()
-				.withExistingParent(name, vanillaBlock("frogspawn"))
-				.texture("particle", resourceBlock(name))
-				.texture("texture", resourceBlock(name))
-				.renderType("translucent")
-			).build();
-		});
+		String name = Util.name(block);
+		this.simpleBlock(block, this.createModel(this.blockLocation(block),
+			template(vanillaBlock("frogspawn"), TextureSlot.PARTICLE, TextureSlot.TEXTURE),
+			new TextureMapping()
+				.put(TextureSlot.PARTICLE, this.texture(this.resourceBlock(name)))
+				.put(TextureSlot.TEXTURE, this.texture(this.resourceBlock(name)))));
 	}
 
-	public ModelFile existingModel(String path) {
-		return new ModelFile.ExistingModelFile(resourceBlock(path), models().existingFileHelper);
+	private void tileFamily(Block base, Block stairs, Block slab, Block wall) {
+		Identifier full = this.blockLocation(base);
+		Material tex = this.texture(full);
+		TextureMapping mapping = new TextureMapping()
+			.put(TextureSlot.BOTTOM, tex)
+			.put(TextureSlot.TOP, tex)
+			.put(TextureSlot.SIDE, tex)
+			.put(TextureSlot.WALL, tex);
+		this.blockStateOutput.accept(BlockModelGenerators.createStairs(stairs,
+			BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_INNER.create(stairs, mapping, this.modelOutput)),
+			BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_STRAIGHT.create(stairs, mapping, this.modelOutput)),
+			BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_OUTER.create(stairs, mapping, this.modelOutput))));
+		this.blockStateOutput.accept(BlockModelGenerators.createSlab(slab,
+			BlockModelGenerators.plainVariant(ModelTemplates.SLAB_BOTTOM.create(slab, mapping, this.modelOutput)),
+			BlockModelGenerators.plainVariant(ModelTemplates.SLAB_TOP.create(slab, mapping, this.modelOutput)),
+			BlockModelGenerators.plainVariant(full)));
+		this.blockStateOutput.accept(BlockModelGenerators.createWall(wall,
+			BlockModelGenerators.plainVariant(ModelTemplates.WALL_POST.create(wall, mapping, this.modelOutput)),
+			BlockModelGenerators.plainVariant(ModelTemplates.WALL_LOW_SIDE.create(wall, mapping, this.modelOutput)),
+			BlockModelGenerators.plainVariant(ModelTemplates.WALL_TALL_SIDE.create(wall, mapping, this.modelOutput))));
 	}
 
-	public ResourceLocation resourceBlock(String path) {
+	private void simpleBlock(Block block) {
+		this.simpleBlock(block, this.createModel(this.blockLocation(block), ModelTemplates.CUBE_ALL,
+			TextureMapping.cube(this.texture(this.blockLocation(block)))));
+	}
+
+	private void simpleBlock(Block block, Identifier model) {
+		this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
+	}
+
+	private Identifier cubeBottomTop(Block block, Identifier side, Identifier bottom, Identifier top) {
+		return this.createModel(this.blockLocation(block), ModelTemplates.CUBE_BOTTOM_TOP, new TextureMapping()
+			.put(TextureSlot.SIDE, this.texture(side))
+			.put(TextureSlot.BOTTOM, this.texture(bottom))
+			.put(TextureSlot.TOP, this.texture(top)));
+	}
+
+	private MultiVariant rotated(Identifier model, Direction facing) {
+		return BlockModelGenerators.variant(BlockModelGenerators.plainModel(model).withYRot(quadrant((int) facing.toYRot() + 180)));
+	}
+
+	private Identifier createModel(Identifier target, ModelTemplate template, TextureMapping mapping) {
+		if (this.createdModels.add(target)) {
+			template.create(target, mapping, this.modelOutput);
+		}
+		return target;
+	}
+
+	private static ModelTemplate template(Identifier parent, TextureSlot... slots) {
+		return new ModelTemplate(Optional.of(parent), Optional.empty(), slots);
+	}
+
+	private static Quadrant quadrant(int degrees) {
+		return switch (((degrees % 360) + 360) % 360) {
+			case 90 -> Quadrant.R90;
+			case 180 -> Quadrant.R180;
+			case 270 -> Quadrant.R270;
+			default -> Quadrant.R0;
+		};
+	}
+
+	private Identifier blockLocation(Block block) {
+		return ModelLocationUtils.getModelLocation(block);
+	}
+
+	private Material texture(Identifier id) {
+		return new Material(id);
+	}
+
+	public Identifier resourceBlock(String path) {
 		return Util.delight("block/" + path);
 	}
 
-	public static ResourceLocation vanillaBlock(String path) {
+	public static Identifier vanillaBlock(String path) {
 		return Modid.MC.rl("block/" + path);
 	}
 }

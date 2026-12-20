@@ -19,21 +19,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "delightful:cheeseburger"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "tag": "c:foods/cheese"
-    },
-    {
-      "item": "farmersdelight:cooked_bacon"
-    }
+    "delightful:cheeseburger",
+    "farmersdelight:beef_patty",
+    "#c:foods/cheese",
+    "farmersdelight:cooked_bacon"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:deluxe_cheeseburger"
   }
 }

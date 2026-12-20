@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "thermal:gunpowder_block"
-    }
+    "thermal:gunpowder_block"
   ],
   "result": {
     "count": 9,
@@ -12,8 +10,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:gunpowder_block"
+      "type": "neoforge:registered",
+      "value": "thermal:gunpowder_block"
     },
     {
       "type": "neoforge:or",

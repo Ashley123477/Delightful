@@ -6,24 +6,20 @@
   "cookingtime": 200,
   "experience": 0.35,
   "ingredients": [
-    {
-      "item": "autumnity:sap_bottle"
-    },
-    {
-      "item": "autumnity:sap_bottle"
-    }
+    "autumnity:sap_bottle",
+    "autumnity:sap_bottle"
   ],
   "result": {
     "id": "autumnity:syrup_bottle"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "autumnity:sap_bottle"
+      "type": "neoforge:registered",
+      "value": "autumnity:sap_bottle"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "autumnity:syrup_bottle"
+      "type": "neoforge:registered",
+      "value": "autumnity:syrup_bottle"
     },
     {
       "type": "neoforge:mod_loaded",

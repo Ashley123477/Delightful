@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class GildedQuartzKnifeItem extends DKnifeItem {
 	public GildedQuartzKnifeItem(Properties properties) {
-		super(DelightfulItemTags.POLISHED_ROSE_QUARTZ, DelightfulTiers.GILDED_QUARTZ, properties, Modid.CSA);
+		super(DelightfulItemTags.POLISHED_ROSE_QUARTZ, DelightfulTiers.GILDED_QUARTZ.material(), properties, Modid.CSA);
 	}
 
 	@Override

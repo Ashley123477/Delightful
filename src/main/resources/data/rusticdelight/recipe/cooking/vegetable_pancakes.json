@@ -6,24 +6,12 @@
   "cookingtime": 400,
   "experience": 2.0,
   "ingredients": [
-    {
-      "tag": "c:batter"
-    },
-    {
-      "tag": "c:buckets/milk"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    }
+    "#c:batter",
+    "#c:buckets/milk",
+    "#c:foods/vegetable",
+    "#c:foods/vegetable",
+    "#c:foods/vegetable",
+    "#c:foods/vegetable"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -31,8 +19,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "rusticdelight:vegetable_pancakes"
+      "type": "neoforge:registered",
+      "value": "rusticdelight:vegetable_pancakes"
     }
   ]
 }

@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
 public class ForgottenKnifeItem extends DKnifeItem {
 
 	public ForgottenKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("forgotten_metal"), DelightfulTiers.FORGOTTEN, properties, Modid.UG);
+		super(DelightfulItemTags.ingot("forgotten_metal"), DelightfulTiers.FORGOTTEN.material(), properties, Modid.UG);
 		NeoForge.EVENT_BUS.addListener(this::onHurt);
 		NeoForge.EVENT_BUS.addListener(this::onDig);
 	}
@@ -57,7 +57,7 @@ public class ForgottenKnifeItem extends DKnifeItem {
 			e.getSource().getEntity() instanceof Player player &&
 			player.getMainHandItem().is(this) &&
 			BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).getNamespace().equals(Modid.UG.get()) &&
-			e.getEntity().canChangeDimensions(e.getEntity().level(), e.getEntity().level())
+			e.getEntity().canUsePortal(true)
 		) {
 			e.setAmount(e.getAmount() * 1.5F);
 		}

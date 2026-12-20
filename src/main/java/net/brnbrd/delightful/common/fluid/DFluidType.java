@@ -1,11 +1,6 @@
 package net.brnbrd.delightful.common.fluid;
 
-import java.util.function.Consumer;
-
-import net.brnbrd.delightful.Util;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidType;
 
@@ -20,23 +15,7 @@ public class DFluidType extends FluidType {
 		this.tint = tint;
 	}
 
-	@Override
-	public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
-		consumer.accept(new IClientFluidTypeExtensions() {
-			@Override
-			public int getTintColor() {
-				return tint;
-			}
-
-			@Override
-			public ResourceLocation getStillTexture() {
-				return Util.rl("block/water_still");
-			}
-
-			@Override
-			public ResourceLocation getFlowingTexture() {
-				return Util.rl("block/water_flow");
-			}
-		});
+	public int tint() {
+		return this.tint;
 	}
 }

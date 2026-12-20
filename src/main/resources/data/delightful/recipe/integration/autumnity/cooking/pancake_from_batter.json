@@ -3,24 +3,12 @@
   "cookingtime": 400,
   "experience": 2.0,
   "ingredients": [
-    {
-      "tag": "c:batter"
-    },
-    {
-      "tag": "c:syrup"
-    },
-    {
-      "tag": "c:syrup"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:batter",
+    "#c:syrup",
+    "#c:syrup",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "misc",
   "result": {
@@ -29,8 +17,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "autumnity:pancake"
+      "type": "neoforge:registered",
+      "value": "autumnity:pancake"
     },
     {
       "type": "neoforge:not",

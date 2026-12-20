@@ -28,29 +28,17 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:glass_bottle"
   },
   "experience": 0.35,
   "ingredients": [
-    {
-      "tag": "c:foods/fruit"
-    },
-    {
-      "tag": "c:foods/fruit"
-    },
-    {
-      "tag": "c:foods/fruit"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruit",
+    "#c:foods/fruit",
+    "#c:foods/fruit",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:jam_jar"
   }
 }

@@ -12,21 +12,21 @@ import org.jetbrains.annotations.NotNull;
 
 public class HolystoneKnifeItem extends AetherKnifeItem {
 	public HolystoneKnifeItem(Properties properties) {
-		super(DelightfulItemTags.HOLYSTONE, DelightfulTiers.HOLYSTONE, properties);
+		super(DelightfulItemTags.HOLYSTONE, DelightfulTiers.HOLYSTONE.material(), properties);
 	}
 
 	@Override
-	public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
+	public void hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
 		if (!(attacker instanceof Player player) || player.getAttackStrengthScale(1F) == 1F) {
-			if (!target.getType().is(DelightfulEntityTags.NO_AMBROSIUM_DROPS) && target.level().getRandom().nextInt(25) == 0) {
+			if (!target.getType().builtInRegistryHolder().is(DelightfulEntityTags.NO_AMBROSIUM_DROPS) && target.level().getRandom().nextInt(25) == 0) {
 				if (Modid.AE.loaded()) {
 					Item ambrosium = Modid.AE.item("ambrosium_shard");
-					if (ambrosium != null) {
-						target.spawnAtLocation(ambrosium);
+					if (ambrosium != null && target.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+						target.spawnAtLocation(serverLevel, ambrosium);
 					}
 				}
 			}
 		}
-		return super.hurtEnemy(stack, target, attacker);
+		super.hurtEnemy(stack, target, attacker);
 	}
 }

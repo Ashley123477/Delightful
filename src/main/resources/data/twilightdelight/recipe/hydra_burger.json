@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "twilightdelight:hydra_meat"
-    },
-    {
-      "tag": "c:foods/vegetable"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:foods/bread",
+    "#twilightdelight:hydra_meat",
+    "#c:foods/vegetable",
+    "#c:crops/tomato",
+    "#c:crops/onion"
   ],
   "result": {
     "id": "twilightdelight:hydra_burger"

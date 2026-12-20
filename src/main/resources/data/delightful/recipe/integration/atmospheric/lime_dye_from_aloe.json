@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "atmospheric:aloe_leaves"
-    }
+    "atmospheric:aloe_leaves"
   ],
   "result": {
     "count": 1,
@@ -11,8 +9,8 @@
   },
   "neoforge:conditions": [
     {
-      "item": "atmospheric:aloe_leaves",
-      "type": "neoforge:item_exists"
+      "type": "neoforge:registered",
+      "value": "atmospheric:aloe_leaves"
     }
   ]
 }

@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import net.brnbrd.delightful.compat.Mods;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import org.jetbrains.annotations.NotNull;
 
 public class LootItemModLoadedCondition implements LootItemCondition {
@@ -17,8 +16,8 @@ public class LootItemModLoadedCondition implements LootItemCondition {
 	}
 
 	@Override
-	public @NotNull LootItemConditionType getType() {
-		return DelightfulLootItemConditions.MOD_LOADED.get();
+	public @NotNull MapCodec<LootItemModLoadedCondition> codec() {
+		return CODEC;
 	}
 
 	@Override

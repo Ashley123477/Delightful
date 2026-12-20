@@ -21,32 +21,29 @@
   ],
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "tag": "c:tea_leaves/green"
-    }
+    "#c:tea_leaves/green"
   ],
   "result": [
     {
       "item": {
-        "count": 1,
         "id": "minecraft:green_dye"
       }
     },
     {
       "chance": 0.5,
       "item": {
-        "count": 1,
         "id": "delightful:matcha"
       }
     }
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "shovel_dig"
-    },
-    {
-      "tag": "minecraft:shovels"
-    }
-  ]
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "shovel_dig"
+      },
+      "#minecraft:shovels"
+    ]
+  }
 }

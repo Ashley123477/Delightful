@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "-": {
-      "tag": "c:rods/wooden"
-    },
-    "i": {
-      "item": "minecraft:ice"
-    },
-    "m": {
-      "item": "delightful:mini_melon"
-    }
+    "-": "#c:rods/wooden",
+    "i": "minecraft:ice",
+    "m": "delightful:mini_melon"
   },
   "pattern": [
     "im",

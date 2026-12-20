@@ -6,18 +6,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:raw_fishes/squid/tentacles"
-    },
-    {
-      "tag": "c:raw_fishes/squid/tentacles"
-    },
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:crops/onion"
-    }
+    "#c:raw_fishes/squid/tentacles",
+    "#c:raw_fishes/squid/tentacles",
+    "#c:foods/dough",
+    "#c:crops/onion"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -25,8 +17,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "minersdelight:stuffed_squid"
+      "type": "neoforge:registered",
+      "value": "minersdelight:stuffed_squid"
     },
     {
       "type": "neoforge:not",

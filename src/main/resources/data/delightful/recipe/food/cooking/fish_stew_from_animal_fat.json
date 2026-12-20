@@ -3,15 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_fish"
-    },
-    {
-      "item": "farmersdelight:tomato_sauce"
-    },
-    {
-      "item": "delightful:animal_fat"
-    }
+    "#c:foods/raw_fish",
+    "farmersdelight:tomato_sauce",
+    "delightful:animal_fat"
   ],
   "recipe_book_tab": "meals",
   "result": {

@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.block;
 
+import net.minecraft.world.InteractionResult;
 import com.mojang.serialization.MapCodec;
 import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.DelightfulItems;
@@ -11,8 +12,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -36,9 +37,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.NotNull;
 
-public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock {
+public class CantaloupePlantBlock extends VegetationBlock implements BonemealableBlock {
 	@Override
-	protected MapCodec<CantaloupePlantBlock> codec() {
+	protected MapCodec<? extends VegetationBlock> codec() {
 		return simpleCodec(CantaloupePlantBlock::new);
 	}
 	public static final int MAX_AGE = 3;
@@ -56,7 +57,7 @@ public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
 		return Util.getStack(this.isMaxAge(state) ? DelightfulItems.CANTALOUPE : DelightfulItems.CANTALOUPE_SEEDS);
 	}
 
@@ -127,11 +128,11 @@ public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock
 			return InteractionResult.PASS;
 		} else if (flag) {
 			popResource(pLevel, pPos, Util.getStack(DelightfulItems.CANTALOUPE));
-			pLevel.playSound(null, pPos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.8F + pLevel.random.nextFloat() * 0.4F);
+			pLevel.playSound(null, pPos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.8F + pLevel.getRandom().nextFloat() * 0.4F);
 			BlockState blockstate = state.setValue(AGE, 0);
 			pLevel.setBlock(pPos, blockstate, 2);
 			pLevel.gameEvent(GameEvent.BLOCK_CHANGE, pPos, GameEvent.Context.of(pPlayer, blockstate));
-			return InteractionResult.sidedSuccess(pLevel.isClientSide);
+			return InteractionResult.SUCCESS;
 		} else {
 			return super.useWithoutItem(state, pLevel, pPos, pPlayer, pHit);
 		}
@@ -162,7 +163,7 @@ public class CantaloupePlantBlock extends BushBlock implements BonemealableBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 		Player player, InteractionHand hand, BlockHitResult hit) {
 		return Util.itemInteraction(interact(state, level, pos, player, hand, hit));
 	}

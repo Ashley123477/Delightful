@@ -1,17 +1,11 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "c:ingots/netherite"
-  },
-  "base": {
-    "item": "delightful:black_opal_knife"
-  },
+  "addition": "#c:ingots/netherite",
+  "base": "delightful:black_opal_knife",
   "result": {
     "id": "delightful:netherite_opal_knife"
   },
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
-  },
+  "template": "minecraft:netherite_upgrade_smithing_template",
   "neoforge:conditions": [
     {
       "type": "delightful:enabled",

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "nirvana:hemp_seeds"
-    },
-    {
-      "tag": "c:crops/wheat"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    }
+    "nirvana:hemp_seeds",
+    "#c:crops/wheat",
+    "minecraft:cocoa_beans"
   ],
   "result": {
     "count": 2,
@@ -18,8 +12,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "nirvana:weed_brownie"
+      "type": "neoforge:registered",
+      "value": "nirvana:weed_brownie"
     },
     {
       "type": "neoforge:tag_empty",

@@ -1,5 +1,6 @@
 package net.brnbrd.delightful.common.item.knife.compat.create_sa;
 
+import net.brnbrd.delightful.Util;
 import java.util.List;
 
 import net.brnbrd.delightful.common.item.DelightfulTiers;
@@ -20,7 +21,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class ExperienceKnifeItem extends DKnifeItem {
 	public ExperienceKnifeItem(Properties properties) {
-		super(DelightfulItemTags.HEAP_EXPERIENCE, DelightfulTiers.EXPERIENCE, properties, Modid.CSA);
+		super(DelightfulItemTags.HEAP_EXPERIENCE, DelightfulTiers.EXPERIENCE.material(), properties, Modid.CSA);
 	}
 
 	@Override
@@ -49,21 +50,11 @@ public class ExperienceKnifeItem extends DKnifeItem {
 
 	@Override
 	public Ingredient getRod() {
-		return Ingredient.of(DelightfulItemTags.ZINC_HANDLE);
+		return Util.ingredient(DelightfulItemTags.ZINC_HANDLE);
 	}
 
 	@Override
 	public boolean isFoil(@NotNull ItemStack pStack) {
 		return true;
-	}
-
-	@Override
-	public boolean isRepairable(@NotNull ItemStack stack) {
-		return false;
-	}
-
-	@Override
-	public boolean isValidRepairItem(@NotNull ItemStack pToRepair, @NotNull ItemStack pRepair) {
-		return false;
 	}
 }

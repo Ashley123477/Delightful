@@ -24,8 +24,8 @@
       "modid": "brewinandchewin"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "hearthandharvest:unripe_cheddar_cheese_wheel"
+      "type": "neoforge:registered",
+      "value": "hearthandharvest:unripe_cheddar_cheese_wheel"
     }
   ],
   "fermenting_time": 9600,

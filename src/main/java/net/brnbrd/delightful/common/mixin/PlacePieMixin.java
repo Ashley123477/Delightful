@@ -1,9 +1,10 @@
 package net.brnbrd.delightful.common.mixin;
 
+import net.minecraft.world.InteractionResult;
 import javax.annotation.Nullable;
 
 import net.brnbrd.delightful.common.events.PieEvents;
-import net.minecraft.world.InteractionResult;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:foods/fruit/cantaloupe"
-    },
-    "i": {
-      "tag": "c:ice_cubes"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "c": "#c:foods/fruit/cantaloupe",
+    "i": "#c:ice_cubes",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     " cc",

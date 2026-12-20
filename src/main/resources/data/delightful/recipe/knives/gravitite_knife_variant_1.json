@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/gravitite"
-    },
-    "s": {
-      "tag": "aether:skyroot_stick"
-    }
+    "m": "#c:ingots/gravitite",
+    "s": "#aether:skyroot_stick"
   },
   "pattern": [
     "m",

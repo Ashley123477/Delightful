@@ -1,19 +1,18 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "biomeswevegone:flower_patch"
-    }
+    "biomeswevegone:flower_patch"
   ],
-  "tool": [
-    {
-      "type": "farmersdelight:item_ability",
-      "action": "knife_dig"
-    },
-    {
-      "tag": "c:tools/knife"
-    }
-  ],
+  "tool": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "farmersdelight:item_ability",
+        "action": "knife_dig"
+      },
+      "#c:tools/knife"
+    ]
+  },
   "result": [
     {
       "item": {
@@ -39,8 +38,8 @@
   ],
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:flower_patch"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:flower_patch"
     }
   ]
 }

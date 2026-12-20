@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "veggiesdelight:vegan_pizza_slice"
-    },
-    {
-      "item": "veggiesdelight:vegan_pizza_slice"
-    },
-    {
-      "item": "veggiesdelight:vegan_pizza_slice"
-    },
-    {
-      "item": "veggiesdelight:vegan_pizza_slice"
-    }
+    "veggiesdelight:vegan_pizza_slice",
+    "veggiesdelight:vegan_pizza_slice",
+    "veggiesdelight:vegan_pizza_slice",
+    "veggiesdelight:vegan_pizza_slice"
   ],
   "result": {
     "id": "veggiesdelight:vegan_pizza"
@@ -21,12 +13,12 @@
   "show_notification": true,
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "veggiesdelight:vegan_pizza"
+      "type": "neoforge:registered",
+      "value": "veggiesdelight:vegan_pizza"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "veggiesdelight:vegan_pizza_slice"
+      "type": "neoforge:registered",
+      "value": "veggiesdelight:vegan_pizza_slice"
     }
   ]
 }

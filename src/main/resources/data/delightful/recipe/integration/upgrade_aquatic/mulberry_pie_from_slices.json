@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "delightful:mulberry_pie_slice"
-    },
-    {
-      "item": "delightful:mulberry_pie_slice"
-    },
-    {
-      "item": "delightful:mulberry_pie_slice"
-    },
-    {
-      "item": "delightful:mulberry_pie_slice"
-    }
+    "delightful:mulberry_pie_slice",
+    "delightful:mulberry_pie_slice",
+    "delightful:mulberry_pie_slice",
+    "delightful:mulberry_pie_slice"
   ],
   "result": {
     "id": "upgrade_aquatic:mulberry_pie"
@@ -23,8 +15,8 @@
       "value": "mulberry_pie_slice"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "upgrade_aquatic:mulberry_pie"
+      "type": "neoforge:registered",
+      "value": "upgrade_aquatic:mulberry_pie"
     }
   ]
 }

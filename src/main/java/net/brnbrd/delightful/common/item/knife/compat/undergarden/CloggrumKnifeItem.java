@@ -7,7 +7,7 @@ import net.brnbrd.delightful.data.tags.DelightfulItemTags;
 
 public class CloggrumKnifeItem extends DKnifeItem {
 	public CloggrumKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("cloggrum"), DelightfulTiers.CLOGGRUM, properties, Modid.UG);
+		super(DelightfulItemTags.ingot("cloggrum"), DelightfulTiers.CLOGGRUM.material(), properties, Modid.UG);
 	}
 
 	@Override

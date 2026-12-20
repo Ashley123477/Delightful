@@ -1,41 +1,23 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "biomeswevegone:blueberries"
-    },
-    {
-      "item": "biomeswevegone:blueberries"
-    }
+    "biomeswevegone:blueberries",
+    "biomeswevegone:blueberries",
+    "biomeswevegone:blueberries",
+    "biomeswevegone:blueberries",
+    "biomeswevegone:blueberries",
+    "biomeswevegone:blueberries",
+    "biomeswevegone:blueberries",
+    "biomeswevegone:blueberries",
+    "biomeswevegone:blueberries"
   ],
   "result": {
     "id": "delightful:blueberry_sack"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:blueberries"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:blueberries"
     },
     {
       "type": "delightful:enabled",

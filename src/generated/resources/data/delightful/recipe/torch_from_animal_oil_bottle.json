@@ -8,12 +8,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "o": {
-      "item": "delightful:animal_oil_bottle"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "o": "delightful:animal_oil_bottle",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "o",

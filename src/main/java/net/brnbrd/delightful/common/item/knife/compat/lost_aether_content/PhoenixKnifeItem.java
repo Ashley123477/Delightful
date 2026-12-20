@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class PhoenixKnifeItem extends AetherKnifeItem {
 	public PhoenixKnifeItem(Properties properties) {
-		super(null, DelightfulTiers.PHOENIX, properties, Modid.LAC);
+		super(null, DelightfulTiers.PHOENIX.material(), properties, Modid.LAC);
 	}
 
 	@Override

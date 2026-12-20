@@ -1,35 +1,21 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/banana"
-    },
-    {
-      "item": "neapolitan:vanilla_ice_cream"
-    },
-    {
-      "tag": "c:chocolate"
-    },
-    {
-      "tag": "c:cooked_nuts"
-    },
-    {
-      "tag": "c:cooked_nuts"
-    },
-    {
-      "tag": "c:foods/fruit/cherry"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "#c:foods/fruit/banana",
+    "neapolitan:vanilla_ice_cream",
+    "#c:chocolate",
+    "#c:cooked_nuts",
+    "#c:cooked_nuts",
+    "#c:foods/fruit/cherry",
+    "minecraft:bowl"
   ],
   "result": {
     "id": "sob:banana_sundae"
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "sob:banana_sundae"
+      "type": "neoforge:registered",
+      "value": "sob:banana_sundae"
     },
     {
       "type": "neoforge:mod_loaded",

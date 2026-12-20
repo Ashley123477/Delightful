@@ -1,5 +1,9 @@
 package net.brnbrd.delightful.common.item.knife.compat.botania;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.server.level.ServerLevel;
+import net.brnbrd.delightful.Util;
 import net.brnbrd.delightful.common.item.knife.DKnifeItem;
 import net.brnbrd.delightful.compat.botania.BotaniaCompat;
 import net.brnbrd.delightful.compat.Modid;
@@ -10,20 +14,20 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import java.util.function.Consumer;
 
 public class ManasteelKnifeItem extends DKnifeItem {
-	public ManasteelKnifeItem(Properties properties, TagKey<Item> tag, Tier tier) {
+	public ManasteelKnifeItem(Properties properties, TagKey<Item> tag, ToolMaterial tier) {
 		super(tag, tier, properties, Modid.BTA);
 	}
 
 	@Override
 	public Ingredient getRod() {
-		return Ingredient.of(DelightfulItemTags.LIVINGWOOD_TWIG);
+		return Util.ingredient(DelightfulItemTags.LIVINGWOOD_TWIG);
 	}
 
 	public int getManaPerDamage() {
@@ -40,7 +44,7 @@ public class ManasteelKnifeItem extends DKnifeItem {
 	}
 
 	@Override
-	public void inventoryTick(@NotNull ItemStack stack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
+	public void inventoryTick(@NotNull ItemStack stack, @NotNull ServerLevel world, @NotNull Entity entity, @Nullable EquipmentSlot slot) {
 		if (
 			this.enabled() &&
 			!world.isClientSide() &&

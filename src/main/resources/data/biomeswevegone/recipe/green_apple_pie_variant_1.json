@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/green_apple"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:eggs"
-    }
+    "#c:foods/fruit/green_apple",
+    "minecraft:sugar",
+    "#c:eggs"
   ],
   "result": {
     "id": "biomeswevegone:green_apple_pie"
@@ -23,8 +17,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "biomeswevegone:green_apple_pie"
+      "type": "neoforge:registered",
+      "value": "biomeswevegone:green_apple_pie"
     }
   ]
 }

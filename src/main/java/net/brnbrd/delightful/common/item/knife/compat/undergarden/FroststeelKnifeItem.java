@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 public class FroststeelKnifeItem extends DKnifeItem {
 	public FroststeelKnifeItem(Properties properties) {
-		super(DelightfulItemTags.ingot("froststeel"), DelightfulTiers.FROSTSTEEL, properties, Modid.UG);
+		super(DelightfulItemTags.ingot("froststeel"), DelightfulTiers.FROSTSTEEL.material(), properties, Modid.UG);
 		NeoForge.EVENT_BUS.addListener(this::onHurt);
 	}
 
@@ -36,7 +36,7 @@ public class FroststeelKnifeItem extends DKnifeItem {
 			e.getSource().getEntity() instanceof Player player &&
 			player.getMainHandItem().is(this)
 		) {
-			e.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600, 1));
+			e.getEntity().addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 600, 1));
 		}
 	}
 }

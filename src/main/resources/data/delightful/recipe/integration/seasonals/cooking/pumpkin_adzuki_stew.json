@@ -1,24 +1,12 @@
 {
   "type": "farmersdelight:cooking",
   "ingredients": [
-    {
-      "item": "seasonals:pumpkin_puree"
-    },
-    {
-      "item": "neapolitan:adzuki_beans"
-    },
-    {
-      "item": "neapolitan:adzuki_beans"
-    },
-    {
-      "tag": "c:crops/beetroot"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    }
+    "seasonals:pumpkin_puree",
+    "neapolitan:adzuki_beans",
+    "neapolitan:adzuki_beans",
+    "#c:crops/beetroot",
+    "#c:crops/tomato",
+    "minecraft:brown_mushroom"
   ],
   "recipe_book_tab": "meals",
   "result": {
@@ -31,12 +19,12 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "seasonals:pumpkin_puree"
+      "type": "neoforge:registered",
+      "value": "seasonals:pumpkin_puree"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "seasonals:pumpkin_adzuki_stew"
+      "type": "neoforge:registered",
+      "value": "seasonals:pumpkin_adzuki_stew"
     },
     {
       "type": "neoforge:mod_loaded",

@@ -33,19 +33,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/fiery"
-    },
-    "s": {
-      "item": "minecraft:blaze_rod"
-    }
+    "m": "#c:ingots/fiery",
+    "s": "minecraft:blaze_rod"
   },
   "pattern": [
     "m",
     "s"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:fiery_knife"
   }
 }

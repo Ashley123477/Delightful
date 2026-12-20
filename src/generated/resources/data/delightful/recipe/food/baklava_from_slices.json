@@ -8,21 +8,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "delightful:baklava_slice"
-    },
-    {
-      "item": "delightful:baklava_slice"
-    },
-    {
-      "item": "delightful:baklava_slice"
-    },
-    {
-      "item": "delightful:baklava_slice"
-    }
+    "delightful:baklava_slice",
+    "delightful:baklava_slice",
+    "delightful:baklava_slice",
+    "delightful:baklava_slice"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:baklava"
   }
 }

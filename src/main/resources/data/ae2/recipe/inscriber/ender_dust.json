@@ -11,8 +11,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "ae2:inscriber"
+      "type": "neoforge:registered",
+      "value": "ae2:inscriber"
     },
     {
       "type": "neoforge:not",
@@ -22,8 +22,8 @@
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "thermal:ender_pearl_dust"
+      "type": "neoforge:registered",
+      "value": "thermal:ender_pearl_dust"
     }
   ]
 }

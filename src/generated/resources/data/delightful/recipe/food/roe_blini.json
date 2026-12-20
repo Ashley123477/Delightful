@@ -37,21 +37,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:pancakes"
-    },
-    {
-      "tag": "c:cheese/mild/cream"
-    },
-    {
-      "tag": "delightful:aged_roes"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    }
+    "#c:pancakes",
+    "#c:cheese/mild/cream",
+    "#delightful:aged_roes",
+    "minecraft:dried_kelp"
   ],
   "result": {
-    "count": 1,
     "id": "delightful:roe_blini"
   }
 }
