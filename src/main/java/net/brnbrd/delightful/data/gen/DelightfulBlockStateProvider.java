@@ -100,7 +100,8 @@ public class DelightfulBlockStateProvider extends ModelProvider {
 		this.bigSlicedMelonBlock(DelightfulBlocks.SLICED_PUMPKIN.get(),
 				this.resourceBlock("pumpkin_inside_rind"), Modid.MC.rl("block/pumpkin_side"), Modid.MC.rl("block/pumpkin_top"));
 		this.bigSlicedMelonBlock(DelightfulBlocks.SLICED_GLOOMGOURD.get(),
-				this.resourceBlock("gloomgourd_inside_rind"), Modid.UG.rl("block/gloomgourd_side"), Modid.UG.rl("block/gloomgourd_top"));
+				this.resourceBlock("gloomgourd_inside_rind"), Identifier.withDefaultNamespace("block/pumpkin_side"), Identifier.withDefaultNamespace("block/pumpkin_top"));
+		// Real textures are in builtin/undergarden
 		this.pieBlock(DelightfulBlocks.SALMONBERRY_PIE);
 		this.pieBlock(DelightfulBlocks.SOURCE_BERRY_PIE);
 		this.pieBlock(DelightfulBlocks.GLOOMGOURD_PIE);

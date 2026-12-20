@@ -36,8 +36,8 @@
   ],
   "textures": {
     "inside": "delightful:block/gloomgourd_inside_rind",
-    "particle": "undergarden:block/gloomgourd_side",
-    "side": "undergarden:block/gloomgourd_side",
-    "top": "undergarden:block/gloomgourd_top"
+    "particle": "minecraft:block/pumpkin_side",
+    "side": "minecraft:block/pumpkin_side",
+    "top": "minecraft:block/pumpkin_top"
   }
 }

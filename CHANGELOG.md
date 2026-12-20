@@ -1,15 +1,11 @@
 # Changelog
 
 ## 26.1.2-3.8.8 (2026-12-20)
-- Ported to Minecraft 26.1.2 and NeoForge 26.1.2.130. Requires Java 25 and Farmer's Delight 26.1.2-1.3.4.
-- Same content as 1.21.1-3.8.8. All item, block and recipe ids are unchanged.
-- Food effects now use the consumable component, so they show and apply the same way as vanilla foods.
-- Wandering trader trades are now a data pack (`data/delightful/villager_trade`) and can be changed or removed with data packs.
-- Recipes, tags, loot tables, models and item definitions were converted to the 26.1 formats. Optional recipe conditions now use `neoforge:registered` in place of `neoforge:item_exists`.
-- Integrations that are off until their mods have a 26.1.2 release: Botania (Vazkii's original; Botania Revived works), Deep Aether knives, Brewin' and Chewin' drinks and fluids, and Neapolitan milkshake cauldrons. Their items stay registered and recipes and tags stay in place, so nothing is lost from worlds.
-- Works with JEI, Jade, AppleSkin, The Undergarden, Every Compat and Botania Revived on 26.1.2.
-- Fixed the marshmallow stick cooking recipes not accepting slime balls (they named a tag that does not exist).
-- Wild salmonberries and mini melons generate on grass, podzol, mud and moss again. In 26.1 the dirt tag no longer includes those blocks.
+- Ported to NeoForge 26.1.2. Needs Java 25 and Farmer's Delight 26.1.2-1.3.4.
+- Same content as 1.21.1-3.8.8.
+- Wandering trader trades can now be changed with data packs.
+- Off until the mods update: Botania (Botania Revived works), Deep Aether knives, Brewin' and Chewin' drinks and Neapolitan milkshake cauldrons. The items are still in the game so you won't lose any from your world.
+- Fixed marshmallow sticks not accepting slime balls.
 
 ## 1.21.1-3.8.8 (2026-12-02)
 - Fixed the Rose Gold Knife being impossible to craft with Additional Additions on 1.21.1, which no longer has Rose Gold Alloy or the Rose Gold Upgrade template. It is now crafted from an iron knife and a rose gold ingot, the same way Additional Additions makes its other rose gold tools.

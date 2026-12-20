@@ -161,5 +161,9 @@ public class ModEvents {
 		event.addPackFinders(Util.delight("builtin/overhauls"), PackType.CLIENT_RESOURCES,
 			Component.literal("Delightful ").append(Component.translatable("delightful.overhauls")),
 			PackSource.BUILT_IN, false, Pack.Position.TOP);
+		if (Modid.UG.loaded()) {
+			event.addPackFinders(Util.delight("builtin/undergarden"), PackType.CLIENT_RESOURCES,
+				Component.literal("Delightful Undergarden"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+		}
 	}
 }
