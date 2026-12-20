@@ -2,6 +2,9 @@
 
 All releases of the unofficial NeoForge 1.21.1 port of [brnbrd's Delightful](https://github.com/brnbrd/Delightful), newest first. Forge versions for older Minecraft releases are on this repository's other branches.
 
+## 1.21.1-3.8.9 (2026-12-20)
+- Fixed the marshmallow stick cooking recipes not accepting slime balls. They named a `c:slimeballs` tag that does not exist instead of `c:slime_balls`.
+
 ## 1.21.1-3.8.8 (2026-12-02)
 - Fixed the Rose Gold Knife being impossible to craft with Additional Additions on 1.21.1, which no longer has Rose Gold Alloy or the Rose Gold Upgrade template. It is now crafted from an iron knife and a rose gold ingot, the same way Additional Additions makes its other rose gold tools.
 
