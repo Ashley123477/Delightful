@@ -66,8 +66,13 @@ configurations {
 }
 
 dependencies {
-    implementation files(project.farmers_delight_jar)
-    // Botania Revived (VelronDevs' NeoForge port): same 'botania' mod id, classes under velrondevs.botania
+    def fdFileId = project.findProperty('farmers_delight_file_id')?.toString()?.trim()
+    if (fdFileId) {
+        implementation "curse.maven:farmers-delight-neoforge-unofficial-port-1890043:${fdFileId}"
+    } else {
+        implementation files(project.farmers_delight_jar)
+    }
+    // Botania Revived, uses the same mod id as Botania
     compileOnly('curse.maven:botania-revived-1725641:10478223') { transitive = false }
     compileOnly 'maven.modrinth:jei:dptdI3yM'
     compileOnly 'maven.modrinth:jade:Pr1h4azo'
@@ -139,6 +144,6 @@ publishMods {
         client = true
         server = true
         changelogType = 'markdown'
-        requires('farmers-delight')
+        requires('farmers-delight-neoforge-unofficial-port')
     }
 }

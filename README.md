@@ -14,7 +14,7 @@ Requires Java 25, NeoForge 26.1.2.130 or newer, and Farmer's Delight 26.1.2-1.3.
 
 Build with `./gradlew build`, the jar ends up in `build/libs`.
 
-Farmer's Delight is currently built against a local jar, set by `farmers_delight_jar` in `gradle.properties`.
+Farmer's Delight comes from CurseForge when `farmers_delight_file_id` is set in `gradle.properties`. While it is empty, the build uses the local jar set by `farmers_delight_jar`.
 
 Code integrations for mods that have no 26.1.2 release yet are switched off and their
 sources are excluded from the build in `build.gradle` (the `sourceSets` block). Recipes
