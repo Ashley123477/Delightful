@@ -1,15 +1,15 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="MIT"
-issueTrackerURL="https://github.com/brnbrd/Delightful/issues"
+issueTrackerURL="https://github.com/Ashley123477/Delightful/issues"
 
 [[mods]]
 modId="delightful"
 version="${version}"
 displayName="Delightful"
-displayURL="https://www.curseforge.com/minecraft/mc-mods/delightful"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/delightful-neoforge-unofficial-port"
 authors="brnbrd"
-credits="championhestu (artist), vectorwing"
+credits="championhestu (artist), vectorwing; NeoForge 26.1.2 port by Ashley123477"
 logoFile="delightful.png"
 logoBlur=false
 description='''Farmer's Delight addon with immersive new content.'''
