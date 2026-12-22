@@ -1,7 +1,7 @@
 # Delightful
 
-<a href="https://www.curseforge.com/minecraft/mc-mods/delightful">
-  <img src="https://cf.way2muchnoise.eu/637529.svg" alt="CurseForge Downloads">
+<a href="https://www.curseforge.com/minecraft/mc-mods/delightful-neoforge-unofficial-port">
+  <img src="https://cf.way2muchnoise.eu/1725251.svg" alt="CurseForge Downloads">
 </a>
 <br>
 <img src="https://i.imgur.com/sC7sSiQ.png" width="50%">
